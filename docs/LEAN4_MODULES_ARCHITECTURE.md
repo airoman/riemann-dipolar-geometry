@@ -1,6 +1,6 @@
 # Lean 4 & Mathlib4 Formal Architecture (42 Modules, 43,906 Lines)
 
-**Author:** Mariano Martín Ramírez Tamayo — Development Engineering at Free Range XR · Independent Researcher · **ORCID:** [0009-0005-6194-1845](https://orcid.org/0009-0005-6194-1845)  
+**Author:** Mariano Martín Ramírez Tamayo — Computer Engineering (*Ingeniería en Computación*), Universidad Autónoma Metropolitana (UAM) Azcapotzalco, Mexico · **ORCID:** [0009-0005-6194-1845](https://orcid.org/0009-0005-6194-1845)  
 **Date:** November 26, 2026  
 **Project:** `RiemannDipolar` (`lean_mathlib4_project/`)  
 **Toolchain:** Lean 4 v4.36.0 + Mathlib4  

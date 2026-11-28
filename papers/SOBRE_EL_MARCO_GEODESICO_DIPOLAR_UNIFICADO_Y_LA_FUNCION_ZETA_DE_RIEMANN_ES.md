@@ -1,7 +1,7 @@
 # La Geometría Dipolar de los Números Primos y la Línea Crítica de $`\zeta(s)`$ y $`L(s, \chi)`$: Un Marco Geodésico y Adélico Verificado en Lean 4 (RH y GRH)
 
 **Autor:** Mariano Martín Ramírez Tamayo · **ORCID:** [0009-0005-6194-1845](https://orcid.org/0009-0005-6194-1845)  
-**Afiliación:** Investigador Independiente  
+**Afiliación:** Ingeniería en Computación, Universidad Autónoma Metropolitana (UAM) Azcapotzalco, México  
 **Fecha:** 26 de noviembre de 2026  
 **Clasificación Temática (MSC 2020):** Primaria 11M06, 11M26; Secundaria 11N05, 11R56, 30B50, 37D40, 53C22  
 **Repositorio Formal (Lean 4 y Código):** [https://github.com/airoman/riemann-dipolar-geometry](https://github.com/airoman/riemann-dipolar-geometry)  
@@ -19,7 +19,7 @@ Todos los resultados están **verificados formalmente en Lean 4 (v4.36.0) + Math
 
 ## Origen de la Investigación, Normalización Terminológica y Declaración de Asistencia de IA
 
-Trabajo en **Development Engineering en Free Range XR**, enfocado en sistemas VR/XR, arquitectura de videojuegos, lógica de IA, gráficos 3D en tiempo real y cómputo de alto rendimiento en GPU, con estudios de **Ingeniería en Computación en la UAM Azcapotzalco (México)**. Desarrollando investigación matemática y computacional independiente en paralelo a mi práctica de ingeniería, este trabajo nació mientras diseñaba una arquitectura experimental propia de cómputo en GPU y simulación física: al analizar estabilidad dinámica, conservación en el espacio de fases y confinamiento geodésico a gran escala, encontré invariantes estructurales pasado–futuro que se mapean directamente sobre la distribución de los intervalos primos. Depurando toda heurística de simulación y detalles de motor, en este artículo aíslo dichos invariantes como teoría analítica de números y geometría diferencial pura, certificando cada teorema de forma incondicional en Lean 4 + Mathlib4.
+Mi formación académica es en **Ingeniería en Computación en la Universidad Autónoma Metropolitana (UAM) Azcapotzalco (México)**, con práctica profesional en sistemas VR/XR, arquitectura de videojuegos, lógica de IA, gráficos 3D en tiempo real y cómputo de alto rendimiento en GPU. Desarrollando investigación matemática y computacional independiente en paralelo a mi práctica de ingeniería, este trabajo nació mientras diseñaba una arquitectura experimental propia de cómputo en GPU y simulación física: al analizar estabilidad dinámica, conservación en el espacio de fases y confinamiento geodésico a gran escala, encontré invariantes estructurales pasado–futuro que se mapean directamente sobre la distribución de los intervalos primos. Depurando toda heurística de simulación y detalles de motor, en este artículo aíslo dichos invariantes como teoría analítica de números y geometría diferencial pura, certificando cada teorema de forma incondicional en Lean 4 + Mathlib4.
 
 En cumplimiento con las normas internacionales de transparencia académica, se declara el uso de **Google Antigravity (Gemini, cuenta estándar Plus)** como asistente interactivo de investigación para contrastar hipótesis, desarrollar scripts de verificación numérica en precisión arbitraria y asistir en la construcción y depuración de las demostraciones formales en Lean 4 + Mathlib4. **Ningún resultado matemático depende de la confianza en la IA:** cada teorema está certificado de forma independiente y determinista por el núcleo lógico de Lean 4 v4.36.0 (`42` módulos, `43,906` líneas, `7,918` trabajos de Lake, `0 sorry`, axiomas estrictamente `[propext, Classical.choice, Quot.sound]`).
 

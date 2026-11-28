@@ -1,7 +1,7 @@
 # The Dipolar Geometry of the Primes: Geodesic Confinement, Adelic Sieves, and Machine-Verified Equivalences to RH and GRH
 
 **Author:** Mariano Martín Ramírez Tamayo · **ORCID:** [0009-0005-6194-1845](https://orcid.org/0009-0005-6194-1845)  
-**Affiliation:** Independent Researcher  
+**Affiliation:** Computer Engineering (*Ingeniería en Computación*), Universidad Autónoma Metropolitana (UAM) Azcapotzalco, Mexico  
 **Date:** November 26, 2026  
 **Subject Classification (MSC 2020):** Primary 11M06, 11M26, 68V20; Secondary 11N05, 11R56, 30B50, 53C22  
 **Companion Formal Repository:** [https://github.com/airoman/riemann-dipolar-geometry](https://github.com/airoman/riemann-dipolar-geometry) — Open-source Lean 4 (v4.36.0) + Mathlib4 project (`42` modules, `43,906` lines, `7,918` Lake build jobs, `0 sorry`, axioms strictly `[propext, Classical.choice, Quot.sound]`, dual Apache-2.0 / CC-BY-4.0 license)
@@ -41,7 +41,7 @@ Before entering the formal proofs, the complete chain from prime intervals to $`
 
 ### 1.3 Research Provenance, Terminology Normalization, and AI-Assistance Disclosure
 
-I work in **Development Engineering at Free Range XR**, focusing on VR/XR systems, video game architecture, AI logic, real-time 3D graphics, and high-performance GPU computing, with formal studies in Computer Engineering (*Ingeniería en Computación*) at UAM Azcapotzalco, Mexico. Pursuing independent mathematical and computational research alongside my engineering practice, this work originated while I was designing an experimental custom GPU computing and physical simulation architecture: investigating dynamical stability, phase-space conservation, and geodesic confinement in large-scale simulations revealed exact past–future structural invariants that mapped directly onto the distribution of prime intervals. Stripping away all simulation heuristics and engine internals, this paper isolates those invariants as pure analytic number theory and differential geometry, certifying every theorem unconditionally in Lean 4 + Mathlib4.
+My academic background is in Computer Engineering (*Ingeniería en Computación*) at **Universidad Autónoma Metropolitana (UAM) Azcapotzalco, Mexico**, with engineering practice in VR/XR systems, video game architecture, AI logic, real-time 3D graphics, and high-performance GPU computing. Pursuing independent mathematical and computational research alongside my engineering practice, this work originated while I was designing an experimental custom GPU computing and physical simulation architecture: investigating dynamical stability, phase-space conservation, and geodesic confinement in large-scale simulations revealed exact past–future structural invariants that mapped directly onto the distribution of prime intervals. Stripping away all simulation heuristics and engine internals, this paper isolates those invariants as pure analytic number theory and differential geometry, certifying every theorem unconditionally in Lean 4 + Mathlib4.
 
 In accordance with contemporary academic transparency standards, **Google Antigravity (Gemini, standard Plus account)** was utilized as an interactive research assistant to stress-test hypotheses, draft arbitrary-precision verification scripts, and assist in constructing and debugging the Lean 4 + Mathlib4 formal proofs. **No mathematical claim relies on AI trust:** every theorem is independently and deterministically certified by the Lean 4 v4.36.0 kernel (`42` modules, `43,906` lines, `7,918` Lake jobs, `0 sorry`, axioms strictly `[propext, Classical.choice, Quot.sound]`).
 
