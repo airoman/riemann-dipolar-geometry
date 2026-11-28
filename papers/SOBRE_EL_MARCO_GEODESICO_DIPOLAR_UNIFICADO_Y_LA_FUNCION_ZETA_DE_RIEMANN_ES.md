@@ -1,7 +1,7 @@
 # La Geometría Dipolar de los Números Primos y la Línea Crítica de $`\zeta(s)`$ y $`L(s, \chi)`$: Un Marco Geodésico y Adélico Verificado en Lean 4 (RH y GRH)
 
 **Autor:** Mariano Martín Ramírez Tamayo · **ORCID:** [0009-0005-6194-1845](https://orcid.org/0009-0005-6194-1845)  
-**Afiliación:** Ingeniería en Computación, Universidad Autónoma Metropolitana (UAM) Azcapotzalco, México  
+**Afiliación:** Investigador Independiente (estudios de Ingeniería en Computación, Universidad Autónoma Metropolitana (UAM) Azcapotzalco, México)  
 **Fecha:** 26 de noviembre de 2026  
 **Clasificación Temática (MSC 2020):** Primaria 11M06, 11M26; Secundaria 11N05, 11R56, 30B50, 37D40, 53C22  
 **Repositorio Formal (Lean 4 y Código):** [https://github.com/airoman/riemann-dipolar-geometry](https://github.com/airoman/riemann-dipolar-geometry)  

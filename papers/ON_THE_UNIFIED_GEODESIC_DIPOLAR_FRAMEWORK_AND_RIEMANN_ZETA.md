@@ -1,7 +1,7 @@
 # The Dipolar Geometry of the Primes and the Critical Line of the Riemann Zeta Function: A Machine-Verified Geodesic and Adelic Framework
 
 **Author:** Mariano Martín Ramírez Tamayo · **ORCID:** [0009-0005-6194-1845](https://orcid.org/0009-0005-6194-1845)  
-**Affiliation:** Computer Engineering (*Ingeniería en Computación*), Universidad Autónoma Metropolitana (UAM) Azcapotzalco, Mexico  
+**Affiliation:** Independent Researcher (Computer Engineering studies, Universidad Autónoma Metropolitana (UAM) Azcapotzalco, Mexico)  
 **Date:** November 26, 2026  
 **Subject Classification (MSC 2020):** Primary 11M06, 11M26; Secondary 11N05, 11R56, 30B50, 37D40, 53C22  
 **Formal Repository (Lean 4 & Code):** [https://github.com/airoman/riemann-dipolar-geometry](https://github.com/airoman/riemann-dipolar-geometry)  

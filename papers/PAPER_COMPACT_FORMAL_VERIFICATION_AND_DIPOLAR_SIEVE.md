@@ -1,7 +1,7 @@
 # The Dipolar Geometry of the Primes: Geodesic Confinement, Adelic Sieves, and Machine-Verified Equivalences to RH and GRH
 
 **Author:** Mariano Martín Ramírez Tamayo · **ORCID:** [0009-0005-6194-1845](https://orcid.org/0009-0005-6194-1845)  
-**Affiliation:** Computer Engineering (*Ingeniería en Computación*), Universidad Autónoma Metropolitana (UAM) Azcapotzalco, Mexico  
+**Affiliation:** Independent Researcher (Computer Engineering studies, Universidad Autónoma Metropolitana (UAM) Azcapotzalco, Mexico)  
 **Date:** November 26, 2026  
 **Subject Classification (MSC 2020):** Primary 11M06, 11M26, 68V20; Secondary 11N05, 11R56, 30B50, 53C22  
 **Companion Formal Repository:** [https://github.com/airoman/riemann-dipolar-geometry](https://github.com/airoman/riemann-dipolar-geometry) — Open-source Lean 4 (v4.36.0) + Mathlib4 project (`42` modules, `43,906` lines, `7,918` Lake build jobs, `0 sorry`, axioms strictly `[propext, Classical.choice, Quot.sound]`, dual Apache-2.0 / CC-BY-4.0 license)
