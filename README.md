@@ -9,7 +9,6 @@
 [![License](https://img.shields.io/badge/License-Apache%202.0%20%2F%20CC--BY%204.0-lightgrey.svg)](LICENSE)
 [![Contributing](https://img.shields.io/badge/Contributions-Welcome%20%26%20Guidelines-orange.svg)](CONTRIBUTING.md)
 
-**Author:** Mariano Martín Ramírez Tamayo — Independent Researcher (Computer Engineering studies, Universidad Autónoma Metropolitana (UAM) Azcapotzalco, Mexico) · **ORCID:** [0009-0005-6194-1845](https://orcid.org/0009-0005-6194-1845)  
 **Date:** November 27, 2026  
 **Formal Verification:** Lean 4 v4.36.0 + Mathlib4 (`42` modules, `43,906` module lines / `44,710` total lines, `7,918` Lake jobs passed, `0 sorry`, strictly `[propext, Classical.choice, Quot.sound]`)  
 **License:** Code under [Apache-2.0](LICENSE); papers & documentation under CC-BY-4.0
