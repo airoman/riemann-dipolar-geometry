@@ -94,13 +94,13 @@ def run_dipolar_verification():
     sum_d2_7_11 = sum(((next_prime(n) - n) - (n - prev_prime(n)))**2 for n in gap_7_11)
     g = 4
     quadrupole_expected = (g * (g - 1) * (g - 2)) // 3
-    print(f" Gap [7, 11] (g={g}): sum(D) = {sum_d_7_11} (Exact Neutrality, Lean certified)")
+    print(f" Gap [7, 11] (g={g}): sum(D) = {sum_d_7_11} (Exact Neutrality)")
     print(f" Gap [7, 11] (g={g}): 3 * sum(D^2) = {3 * sum_d2_7_11} == g*(g-1)*(g-2) = {g*(g-1)*(g-2)}: {3 * sum_d2_7_11 == g*(g-1)*(g-2)}")
 
     # Gap [13, 17] (g=4)
     gap_13_17 = [n for n in range(14, 17)]
     sum_d_13_17 = sum((next_prime(n) - n) - (n - prev_prime(n)) for n in gap_13_17)
-    print(f" Gap [13, 17] (g={g}): sum(D) = {sum_d_13_17} (Exact Neutrality, Lean certified)")
+    print(f" Gap [13, 17] (g={g}): sum(D) = {sum_d_13_17} (Exact Neutrality)")
 
     # Pentagonal identity & golden regulator
     phi = (1 + math.sqrt(5)) / 2
@@ -108,7 +108,9 @@ def run_dipolar_verification():
     print(f" Pentagonal identity: 2*cos(pi/5) = {2 * cos_pi_5:.10f}, phi = {phi:.10f}, diff = {abs(2*cos_pi_5 - phi):.2e}")
     print(f" Golden regulator: ln(phi) = {math.log(phi):.10f} > 0: {math.log(phi) > 0}")
     print("=" * 78)
-    print(" ALL 42 LEAN 4 MODULES FULLY COMPILED WITH 0 SORRY / 0 ERRORS.")
+    print(" NUMERICAL TABLE (N = 2..23) AND INVARIANT CHECKS PASSED.")
+    print(" To compile and verify the Lean 4 modules directly, run:")
+    print("   cd lean_mathlib4_project && lake build")
     print("=" * 78)
 
 if __name__ == "__main__":

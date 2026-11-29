@@ -4,7 +4,7 @@ Thank you for your interest in auditing, reviewing, and extending this work. We 
 
 ## Guiding Principles
 
-1. **Democratic Auditability:** The mathematical architecture is designed to be accessible. Anyone should be able to verify every step using open-source tools without proprietary software or massive supercomputers.
+1. **Local Reproducibility:** Every module is structured to build locally with standard open-source Lean 4 and Python tooling.
 2. **Zero-Trust Kernel Guarantee:** No paper claim, informal intuition, or AI-generated reasoning is accepted without deterministic verification by the Lean 4 kernel.
 3. **Strict Axiomatic Discipline:** All theorems must depend strictly on standard Lean 4 / Mathlib4 foundation axioms:
    - Propositional Extensionality (`propext`)

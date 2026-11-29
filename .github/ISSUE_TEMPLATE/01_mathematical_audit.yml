@@ -6,8 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for contributing to the academic scrutiny and verification of this repository.
-        All 42 Lean 4 modules are designed for transparent, democratic auditability.
+        Thank you for reviewing and auditing this repository.
+        Use this template to report formalization issues, definition questions, or verification feedback on the 42 Lean 4 modules.
   - type: input
     id: module_name
     attributes:

@@ -1,35 +1,34 @@
 # Lean 4 & Mathlib4 Formal Architecture (42 Modules, 43,906 Lines)
 
-**Author:** Mariano Martín Ramírez Tamayo — Computer Engineering (*Ingeniería en Computación*), Universidad Autónoma Metropolitana (UAM) Azcapotzalco, Mexico · **ORCID:** [0009-0005-6194-1845](https://orcid.org/0009-0005-6194-1845)  
+**Author:** Mariano Martín Ramírez Tamayo — Independent Researcher (Computer Engineering studies, Universidad Autónoma Metropolitana (UAM) Azcapotzalco, Mexico) · **ORCID:** [0009-0005-6194-1845](https://orcid.org/0009-0005-6194-1845)  
 **Date:** November 26, 2026  
 **Project:** `RiemannDipolar` (`lean_mathlib4_project/`)  
 **Toolchain:** Lean 4 v4.36.0 + Mathlib4  
-**Verification Status:** 100% machine-checked (`0 errors`, `0 sorry`, `0 admit`, `0 custom axioms`, `0 native_decide`; `7,918` Lake jobs passed; axioms strictly `[propext, Classical.choice, Quot.sound]`)  
-**Target Audience:** Human mathematicians, peer reviewers, and automated AI verification agents auditing definitions, dependencies, and logical claims.
+**Verification Status:** Machine-checked (`0 errors`, `0 sorry`, `0 admit`, `0 custom axioms`, `0 native_decide`; `7,918` Lake jobs passed; axioms strictly `[propext, Classical.choice, Quot.sound]`; `43,906` module lines including generated finite interval-certificate arithmetic)  
+**Target Audience:** Mathematicians, peer reviewers, and automated verification tools auditing definitions, dependencies, and logical claims.
 
 ---
 
 ## 1. Epistemological Boundary & Definition Audit
 
-To ensure zero ambiguity for human and AI auditors, every formal declaration in this repository is strictly classified into two categories:
+To ensure zero ambiguity for auditors, every formal declaration in this repository falls into two categories:
 
-1. **Unconditionally Proved Theorems (Modules #1–#42):** Every theorem compiled in `RiemannDipolar/*.lean` is proved unconditionally from the standard Lean 4 / Mathlib4 axioms `[propext, Classical.choice, Quot.sound]`.
-2. **Exact Bidirectional Equivalences to Mathlib4's Official `RiemannHypothesis`:** The Millennium Riemann Hypothesis (`RiemannHypothesis` in `Mathlib.NumberTheory.LSeries.RiemannZeta`) is **not** assumed as an axiom, nor claimed to be unconditionally proved in isolation. Instead, this repository proves exact, non-vacuous bidirectional equivalences (`A ↔ RiemannHypothesis`) binding Mathlib4's official `riemannZeta` to six concrete geometric, spectral, and adelic formulations:
+1. **Unconditionally Proved Theorems (Modules #1–#42):** Every theorem compiled in `RiemannDipolar/*.lean` is proved unconditionally from the standard Lean 4 / Mathlib4 axioms `[propext, Classical.choice, Quot.sound]`. Sixteen modules reference `RiemannHypothesis` / `GRH` directly; the other 26 provide supporting arithmetic, analytic, geometric, and matrix machinery.
+2. **Bidirectional Logical Reformulations of Mathlib4's `RiemannHypothesis`:** `RiemannHypothesis` (`Mathlib.NumberTheory.LSeries.RiemannZeta`) is **not** assumed as an axiom, nor claimed to be proved unconditionally here. Instead, this repository verifies six bidirectional logical reformulations (`A ↔ RiemannHypothesis`) defined on the critical-strip zero set:
    - `SpectralBridgeTarget (GlobalMonopolarBounded primeGapWeight)` (`EulerAdelicBridge.lean`) — boundedness of the discrete complex monopolar prime-gap sum.
-   - `AdelicDipolarWeilPositivity` (`EulerAdelicBridge.lean`) — non-negativity of the dipolar Weil kernel across all non-trivial zeros.
+   - `AdelicDipolarWeilPositivity` (`EulerAdelicBridge.lean`) — non-negativity of the dipolar Weil kernel quantified over non-trivial zeros (distinct from the full Schwartz test-function Weil explicit formula).
    - `ModularScatteringPoleFree` (`XiConvexityLaguerre.lean`) — pole exclusion of the unitary Lax–Phillips modular scattering matrix $`\varphi(w) = \xi(2w - 1)/\xi(2w)`$ on $`1/4 < \mathrm{Re}(w) < 1/2`$.
    - `∀ α > 0, ∀ z ∈ cl(ℂ_+), xiShiftE α z ≠ 0` (`CriticalStripCollarAllOrderConvexityAndSchurGram.lean`) — all $`\alpha`$ Hermite–Biehler zero exclusion.
    - `CliffordTorusEquatorialZeroTarget` (`CliffordSieveAdelicClosure.lean`) — equatorial phase-energy equilibrium $`\mathcal{E}(\mathrm{Re} s, \tau) = 1`$ ($`\forall \tau > 0`$) on $`\mathbb{T}^2 \subset S^3`$.
    - `GlobalUniformCollarTarget` (`Manifold5DHolomorphyAndAsymptoticConfinement.lean`) — uniform zero-free open collars $`(0, \delta) \cup (1 - \delta, 1)`$ across all $`\delta \in (0, 1/2)`$ and all imaginary heights $`\gamma \in \mathbb{R}`$.
 
-> **Logical Implication (*Modus Ponens*):** In formal proof theory, establishing that `RiemannHypothesis` is true does *not* automatically validate unrelated unverified prose manuscripts (whose internal steps must stand on their own). By contrast, because our six bidirectional equivalences `A ↔ RiemannHypothesis` are unconditionally machine-checked by the Lean 4 kernel with zero gaps, *Modus Ponens* applies immediately and automatically to this repository: any independently audited unconditional proof of `RiemannHypothesis` (such as the November 20, 2026 Lean formalization announced by Alpöge, once community definition audits confirm completeness) immediately elevates all six geometric-dynamical prime-sieve formulations (`RH → A`) into unconditional theorems governing prime distribution and $`\zeta(s)`$. Conversely, an independent proof of the remaining North-Pole logarithmic-decay bound (`geodesic_log_gronwall_implies_strict_pos`) closes `RiemannHypothesis` directly (`A → RH`).
+> **Conditional Corollaries (*Modus Ponens*):** Because these bidirectional reformulations (`A ↔ RiemannHypothesis`) are verified by the Lean 4 kernel, any externally verified Lean 4 proof of `RiemannHypothesis` automatically instantiates the forward implications (`RH → A`). Conversely, an independent proof of the open North-Pole relative decay bound (`geodesic_log_gronwall_implies_strict_pos`) instantiated on the concrete Weil operator would yield `RiemannHypothesis` (`A → RH`).
 
-### 1.0 Design Philosophy: Universal Auditability Across PCs, Human Mathematicians, and AI Systems
+### 1.0 Local Reproducibility & Modular Layout
 
-This architecture is intentionally engineered as the **first machine-verified geometric-dynamical model of the primes and $`\zeta(s)`$** whose formal rigor serves as a practical accessibility advantage rather than a barrier:
-* **Desktop-Scale Reproducibility:** Compiles and verifies end-to-end on **any standard personal computer** (`lake build`, `7,918` jobs, `43,906` module lines across 42 modules / `44,710` net Lean 4 lines across 44 `.lean` files), complementing contemporary large-scale formalization efforts.
-* **Human-Centric Modularity:** Factored into 42 self-contained files with explicit Layer I / Layer II separation covering both classical `RiemannHypothesis` and the full `GeneralizedRiemannHypothesis` (all primitive and imprimitive Dirichlet $`L`$-functions $`L(s, \chi)`$) so any mathematician can inspect definitions and proof dependencies transparently.
-* **AI-Native Machine Readability:** Encoded in Lean 4's dependently typed kernel with zero informal leaps, allowing any AI agent or automated theorem prover to parse, audit, and extend every theorem deterministically.
+* **Desktop Build:** Compiles locally via `lake build` (`7,918` jobs, `43,906` module lines including generated finite interval-certificate arithmetic / `44,710` total lines across 44 `.lean` files).
+* **Modular Separation:** Factored into 42 files with explicit Layer I / Layer II separation covering both `RiemannHypothesis` and `GeneralizedRiemannHypothesis` (primitive and imprimitive Dirichlet $`L`$-functions $`L(s, \chi)`$).
+* **Kernel Verification:** Encoded in Lean 4's dependently typed kernel with standard axioms only (`[propext, Classical.choice, Quot.sound]`).
 
 ### 1.1 Direct Mathlib4 Binding vs. Abstract Structural Theorems (Audit Transparency)
 
