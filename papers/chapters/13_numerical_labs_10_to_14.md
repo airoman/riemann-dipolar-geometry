@@ -19,7 +19,7 @@ An eighth zero-dependency 65-digit arbitrary-precision laboratory (`verify_route
 
 2. **Route A — Infinite-Dimensional Hilbert Schur Certification Crossing $`p = 5`$ (All Four Prime Powers $`\{2, 3, 4, 5\}`$ Active, `[PART 2]`):** Combining Theorem 6.17.2's refined split prime-shift bound ($`\Vert W_{\text{prime}}\Vert  \le 2.6809`$ on $`\{2, 3, 4, 5\}`$) with exact 65-digit unit lower-triangular $`LDL^T`$ Cholesky factorization of the infinite-dimensional Schur complement certifies strict infinite-dimensional positivity past $`\ln 5 \approx 1.6094`$ up to $`L = 1.65`$:
 
-   | Support $`L`$ | Active $`\mathrm{card}(p^m)`$ | Refined $`\Vert W_{\text{prime}}\Vert `$ | ODD ($`r`$) $`\lambda_\perp`$ / $`LDL^T`$ $`d_{\min}`$ | EVEN ($`r`$) $`\lambda_\perp`$ / $`LDL^T`$ $`d_{\min}`$ | Inf.-Dim. Status |
+   | Support $`L`$ | Active $`\mathrm{card}(p^m)`$ | Refined $`\Vert W_{\text{prime}}\Vert`$ | ODD ($`r`$) $`\lambda_\perp`$ / $`LDL^T`$ $`d_{\min}`$ | EVEN ($`r`$) $`\lambda_\perp`$ / $`LDL^T`$ $`d_{\min}`$ | Inf.-Dim. Status |
    | :---: | :---: | :---: | :---: | :---: | :--- |
    | 1.62 | **4 ($`2, 3, 4, 5`$)** | 2.6809 | ($`r=44`$) +0.6028 / $`+1.779 \times 10^{-4}`$ | ($`r=46`$) +0.6355 / $`+1.761 \times 10^{-6}`$ | **PASS ($`p=2,3,4,5`$)** |
    | **1.65** | **4 ($`2, 3, 4, 5`$)** | **2.6809** | **($`r=48`$) +0.6695 / $`+5.457 \times 10^{-5}`$** | **($`r=50`$) +0.6996 / $`+8.014 \times 10^{-7}`$** | **PASS ($`p=2,3,4,5`$)** |
@@ -58,7 +58,7 @@ A ninth zero-dependency 65-digit arbitrary-precision laboratory (`verify_geodesi
 
 3. **Route B — Symmetric Jacobi Diagonal Clipper $`\widehat{P} = D^{-1/2} P D^{-1/2} = I - T_J`$ & $`O(N^2)`$ Damped-Jacobi Universal Solver on Pick–Nevanlinna Matrices (`[PART 3]`):** Diagonal preconditioning normalizes every diagonal entry to 1, immediately certifying strict Pick positive definiteness in pure $`O(N^2)`$ arithmetic ($`\Vert T_J\Vert _\infty < 1`$) on both Euler half-plane nodes and critical-edge nodes $`\gamma_1 \dots \gamma_4`$ ($`\sigma = 0.50`$), while the $`O(N^2)`$ Gershgorin damping scale $`\mu = 1 + \Vert T_J\Vert _\infty`$ eliminates period-2 oscillations on clustered remote pinch matrices without any eigensolve and detects the post-collision $`t = -0.475`$ violation cleanly:
 
-   | Pick Matrix Regime | Raw $`\lambda_{\min}`$ (cond) | Clip $`\lambda_{\min}`$ (cond) | $`\Vert T_J\Vert _\infty`$ | $`\lambda_{\max}(T_J)`$ | Damped-Jacobi Univ ($`\mu = 1 + \Vert T_J\Vert _\infty`$): $`\Vert s^{\ast}\Vert `$ / res / $`s^T \widehat{P} s`$ |
+   | Pick Matrix Regime | Raw $`\lambda_{\min}`$ (cond) | Clip $`\lambda_{\min}`$ (cond) | $`\Vert T_J\Vert _\infty`$ | $`\lambda_{\max}(T_J)`$ | Damped-Jacobi Univ ($`\mu = 1 + \Vert T_J\Vert _\infty`$): $`\Vert s^{\ast}\Vert`$ / res / $`s^T \widehat{P} s`$ |
    | :--- | :---: | :---: | :---: | :---: | :---: |
    | Euler half-plane ($`\sigma=8`$, gap 80) | $`+3.727\times 10^{-2}`$ (6.62) | $`+6.268\times 10^{-1}`$ (2.33) | **$`0.5741 < 1`$** | 0.373187 | 0 / 0 / 0 (**$`O(N^2)`$ PD!**) |
    | Crit-edge $`\gamma_1 \dots \gamma_4`$ ($`\sigma=0.50`$) | $`+2.770\times 10^0`$ (2.08) | $`+6.659\times 10^{-1}`$ (2.07) | **$`0.5172 < 1`$** | 0.334124 | $`7.21\times 10^{-70}`$ / 0 / $`+3.68\times 10^{-139}`$ (**$`O(N^2)`$ PD!**) |
@@ -75,7 +75,7 @@ A tenth zero-dependency 65-digit arbitrary-precision laboratory (`verify_compact
    - *Prime Kuramoto order parameter $`\mathcal{K}_L(t)`$ and $`r_L(t)`$ at $`L = 5.0`$ ($`N = 148, B_0 = 21.275789`$):* At $`t = 0`$, $`r_L(0) = 1.000000000000`$ (exact constructive synchronization peak canceled by $`W_{\text{pole}}`$); at **all eight first Riemann zeros $`\gamma_1 \dots \gamma_8`$**, prime phases decohere strongly ($`r_L \in [0.155, 0.246]`$) with **strictly negative real part** $`\mathrm{Re}\mathcal{K}_L(\gamma_k) \in [-5.222, -3.299] < 0`$, actively reinforcing positivity of $`W_{\text{total}} = W_{\text{pole}} + W_\infty - W_{\text{prime}}`$. On `oddSinMode L` at $`\Theta = 1/2`$ ($`M_{1/2} = 1.4142`$), $`|E_{\text{Cheb}}| = 4.4455 \le 9.8887`$ ($`L = 3.0`$) and $`7.9461 \le 18.2276`$ ($`L = 5.0`$).
    - *Infinite-dimensional Hilbert Schur + exact 65-digit $`LDL^T`$ Cholesky crossing $`p = 7`$ (all five active prime powers $`\{2, 3, 4, 5, 7\}`$, 72-node Gauss–Legendre quadrature):*
 
-   | Support $`L`$ | Active Prime Powers | Refined $`\Vert W_{\text{prime}}\Vert `$ | ODD ($`r`$) $`\lambda_\perp`$ / $`LDL^T`$ $`d_{\min}`$ | EVEN ($`r`$) $`\lambda_\perp`$ / $`LDL^T`$ $`d_{\min}`$ | Inf.-Dim. Status |
+   | Support $`L`$ | Active Prime Powers | Refined $`\Vert W_{\text{prime}}\Vert`$ | ODD ($`r`$) $`\lambda_\perp`$ / $`LDL^T`$ $`d_{\min}`$ | EVEN ($`r`$) $`\lambda_\perp`$ / $`LDL^T`$ $`d_{\min}`$ | Inf.-Dim. Status |
    | :---: | :---: | :---: | :---: | :---: | :--- |
    | 1.90 | $`\{2, 3, 4, 5\}`$ | 2.68088 | ($`r=76`$) +0.9801 / $`+6.0586 \times 10^{-6}`$ | ($`r=76`$) +0.9736 / $`+3.7716 \times 10^{-7}`$ | **PASS ($`\{2,3,4,5\}`$)** |
    | **1.96** | **$`\{2, 3, 4, 5, 7\}`$** | **3.41636** | **($`r=96`$) +0.4443 / $`+3.5911 \times 10^{-6}`$** | **($`r=96`$) +0.4391 / $`+6.3850 \times 10^{-8}`$** | **PASS ($`p = 7`$ crossed!)** |

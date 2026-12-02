@@ -216,7 +216,7 @@ Every dynamical quantity governing the bifurcation between equatorial confinemen
 | $`K(\beta)`$ | Sectional curvature of $`\mathbb{R}^+\!\times\!\mathbb{T}^2`$ | $`-(\beta - 1/2)^2`$ | **0 (Flat)** | $`< 0`$ (Hyperbolic) |
 | $`\mathrm{div}(\mathbf{J})`$ | Symplectic Liouville divergence | $`2(\beta - 1/2)`$ | **0 (Haar inv.)** | $`\neq 0`$ (Non-unitary) |
 | $`\Delta \mathcal{C}(\beta)`$ | $`\mathfrak{sl}(2, \mathbb{R})`$ Casimir deficit | $`\mathcal{C}(1/2,\gamma) - \mathcal{C}(\beta,\gamma) = (\beta - 1/2)^2`$ | **0** | $`> 0`$ |
-| $`\lambda(\beta)`$ | Radial Jacobi–Lyapunov exponent | $`\vert \beta - 1/2\vert `$ | **0** | $`> 0`$ (Escape) |
+| $`\lambda(\beta)`$ | Radial Jacobi–Lyapunov exponent | $`\vert \beta - 1/2\vert`$ | **0** | $`> 0`$ (Escape) |
 | $`H_{\text{rad}}(\beta, \tau)`$ | Radial drift factor | $`\sinh((\beta - 1/2)\tau)`$ | **0** | $`\neq 0`$ |
 
 Furthermore, applying the discrete iterated Riesz–Cesàro smoothing integrals $`M_1(f)(n) = \sum_{k=0}^{n-1} f(k)`$ and $`M_2(f)(n) = \sum_{j=0}^{n-1} M_1(f)(j)`$ yields the exact discrete Riesz convolution identity (certified in Lean 4 Part IX as `M2_riesz_convolution_identity`):

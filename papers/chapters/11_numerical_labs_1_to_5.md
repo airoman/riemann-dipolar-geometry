@@ -10,7 +10,7 @@ Complementing the Lean 4 formal verification, high-performance numerical solvers
 #### 1. Complex Oscillatory Partial Sums Across 5,132 Inter-Prime Basins ($`X \le 25{,}000`$)
 Evaluating the full oscillatory sums (preserving all phase cancellations $`e^{-i\gamma_1 \ln N}`$) confirms with IEEE 754 double precision ($`\epsilon < 2.22 \times 10^{-16}`$) that the monopolar scale drift vanishes identically at $`\beta = 1/2`$ and diverges off the critical line:
 
-| $`\beta`$ | $`\sigma`$ | $`X = 1{,}000`$ ($`\Vert \sum\mathcal{D}\Vert  / \Vert \sum\mathcal{M}\Vert `$) | $`X = 5{,}000`$ | $`X = 10{,}000`$ | $`X = 25{,}000`$ | Equilibrium Status |
+| $`\beta`$ | $`\sigma`$ | $`X = 1{,}000`$ ($`\Vert \sum\mathcal{D}\Vert  / \Vert \sum\mathcal{M}\Vert`$) | $`X = 5{,}000`$ | $`X = 10{,}000`$ | $`X = 25{,}000`$ | Equilibrium Status |
 | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **0.50** | **0.00** | `7.346` / **`0.000`** | `8.713` / **`0.000`** | `7.851` / **`0.000`** | `7.982` / **`0.000`** | **Exact ($`\mathcal{M} \equiv 0`$)** |
 | 0.55 | +0.05 | `7.533` / `10.11` | `9.009` / `43.18` | `8.065` / `30.26` | `8.203` / `54.46` | $`\mathcal{D}`$ bdd; $`\mathcal{M}`$ div. |
@@ -20,7 +20,7 @@ Evaluating the full oscillatory sums (preserving all phase cancellations $`e^{-i
 #### 2. Clifford Torus Geodesic Invariants and Lyapunov Drift Across 9,592 Primes ($`N \le 100{,}000`$)
 Across all 9,591 inter-prime gaps up to $`N = 100{,}000`$, the cumulative discrete dipolar defect is verified to be **identically zero** ($`\sum_{m=1}^{9591} \sum_{k=1}^{g_m-1} (g_m - 2k) = 0`$), identifying exactly 1,224 Twin Prime minimal-energy ground states ($`E = 2`$) and 9,590 symmetric Goldbach centers ($`D = 0`$). The differential-geometric invariants on $`\mathbb{T}^2 \subset S^3`$ satisfy:
 
-| $`\beta`$ | $`\Delta \beta`$ | $`\Delta \mathcal{C}`$ | Curv. $`K`$ | $`\lambda`$ | $`\mathrm{div}(\mathbf{J})`$ | Max Drift $`\Vert M_{\max}\Vert `$ | Geodesic Status |
+| $`\beta`$ | $`\Delta \beta`$ | $`\Delta \mathcal{C}`$ | Curv. $`K`$ | $`\lambda`$ | $`\mathrm{div}(\mathbf{J})`$ | Max Drift $`\Vert M_{\max}\Vert`$ | Geodesic Status |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | 0.10 | -0.40 | $`1.60\times 10^{-1}`$ | $`-1.60\times 10^{-1}`$ | 0.40 | -0.80 | $`8.42\times 10^{+1}`$ | Escape ($`\lambda>0`$) |
 | 0.25 | -0.25 | $`6.25\times 10^{-2}`$ | $`-6.25\times 10^{-2}`$ | 0.25 | -0.50 | $`1.53\times 10^{+1}`$ | Escape ($`\lambda>0`$) |
@@ -71,7 +71,7 @@ W(f) = \underbrace{\int_{-L}^L f(u)(e^{u/2} + e^{-u/2})\,du}_{W_{\text{pole}}(f)
 
 calibrated first to 15 digits against the zeros from $`\Phi(u)`$ on $`f(u) = e^{-10 u^2}`$ (discrepancy $`-5.15 \times 10^{-16}`$, matching the sixth-zero tail), the exact $`6 \times 6`$ Hermitian Weil–Adelic matrices $`W^{(L)} = W_{\text{pole}}^{(L)} + W_\infty^{(L)} - W_{\text{prime}}^{(L)}`$ were assembled on the smooth orthonormal Dirichlet basis of $`L^2([-L/2, L/2])`$ (which block-diagonalizes identically into EVEN modes $`m = 1, 3, 5, 7, 9, 11`$ and ODD modes $`m = 2, 4, 6, 8, 10, 12`$) and diagonalized via 65-digit Jacobi rotation across $`L \in [0.5, 7.0]`$ ($`e^7 \approx 1096.6`$, incorporating all 209 exact prime powers $`p^m \le e^7`$):
 
-| Support $`L`$ | $`e^L`$ | Exact $`\mathrm{card}(p^m)`$ | Even $`\Vert W_{\text{pole}}\Vert `$ | Even $`\Vert W_{\text{prime}}\Vert `$ | Even $`\lambda_{\min}(W^{(L)})`$ | Odd $`\lambda_{\min}(W^{(L)})`$ | Exact Cancellation | PSD? |
+| Support $`L`$ | $`e^L`$ | Exact $`\mathrm{card}(p^m)`$ | Even $`\Vert W_{\text{pole}}\Vert`$ | Even $`\Vert W_{\text{prime}}\Vert`$ | Even $`\lambda_{\min}(W^{(L)})`$ | Odd $`\lambda_{\min}(W^{(L)})`$ | Exact Cancellation | PSD? |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 0.5 | 1.6 | 0 | $`9.71 \times 10^{-1}`$ | 0 | $`+3.828 \times 10^{-2}`$ | $`+4.316 \times 10^{-1}`$ | 1.4 orders | **YES** |
 | 1.0 | 2.7 | 1 | $`1.97 \times 10^{0}`$ | $`8.45 \times 10^{-1}`$ | $`+1.292 \times 10^{-6}`$ | $`+2.545 \times 10^{-4}`$ | 6.2 orders | **YES** |
