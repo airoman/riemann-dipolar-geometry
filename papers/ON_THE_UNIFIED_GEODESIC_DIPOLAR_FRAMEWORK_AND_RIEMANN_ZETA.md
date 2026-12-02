@@ -24,6 +24,12 @@ All results are **formally verified in Lean 4 (v4.36.0) + Mathlib4** across **42
 
 ---
 
+## Background, Computational Origin & Scope of Lean 4 Formalization
+
+Born from the branchless dipolar and compact Clifford Torus ($`\mathbb{T}^2 \subset S^3`$) mathematics of our unified [`dipolar-geometry`](https://github.com/airoman/dipolar-geometry) program—originally forged to eliminate division-by-zero poles and `if`-branch warp divergence in high-performance GPU/SIMD computing while preserving 100% algebraic conservation—this repository lifts discrete prime-interval imbalances onto compact geodesic manifolds and formalizes the resulting architecture in **Lean 4**.
+
+> **What Lean 4 Formalizes vs. What Remains Open:** Viewed as a deductive rule system over Mathlib4 (`42` modules, `0 sorry`, strictly `[propext, Classical.choice, Quot.sound]`), Lean 4 certifies with 100% mathematical certainty all non-circular prime-sieve identities, exact inter-prime dipolar neutrality laws, outer half-plane $\mathrm{Re}(s) \ge 1$ zero-freeness, seven-prime continuous Weil positivity, limit-barrier no-go theorems, and **exact bidirectional equivalences** (`A ↔ RiemannHypothesis` and `AllDirichletGRH ↔ GeneralizedRiemannHypothesis`). Crucially, Lean 4 does **not** claim an unconditional standalone proof of `RiemannHypothesis` itself: Module #39 explicitly isolates the preconditioned North-Pole Gronwall spectral gate as the exact remaining analytic condition separating the unconditional geometric theorems from full closure of RH/GRH.
+
 ---
 
 ## Chapter-by-Chapter GitHub Web Edition (100% MathJax-Rendered)
