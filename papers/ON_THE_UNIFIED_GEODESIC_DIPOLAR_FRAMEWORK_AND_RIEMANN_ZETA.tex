@@ -49,21 +49,6 @@
 % Allow footnotes in longtable head/foot
 \IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
 \makesavenoteenv{longtable}
-\usepackage{graphicx}
-\makeatletter
-\newsavebox\pandoc@box
-\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
-  \sbox\pandoc@box{#1}%
-  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
-  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
-  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
-  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
-  \else\usebox{\pandoc@box}%
-  \fi%
-}
-% Set default figure placement to htbp
-\def\fps@figure{htbp}
-\makeatother
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
@@ -85,8 +70,10 @@ Framework}\label{the-dipolar-geometry-of-the-primes-and-the-critical-line-of-the
 
 \textbf{Author:} Mariano Martín Ramírez Tamayo · \textbf{ORCID:}
 \href{https://orcid.org/0009-0005-6194-1845}{0009-0005-6194-1845}\\
-\textbf{Affiliation:} Computer Engineering (\emph{Ingeniería en Computación}), Universidad Autónoma Metropolitana (UAM) Azcapotzalco, Mexico\\
-\textbf{Date:} November 26, 2026\\
+\textbf{Affiliation:} Independent Researcher (Computer Engineering
+studies, Universidad Autónoma Metropolitana (UAM) Azcapotzalco,
+Mexico)\\
+\textbf{Date:} November 25, 2026\\
 \textbf{Subject Classification (MSC 2020):} Primary 11M06, 11M26;
 Secondary 11N05, 11R56, 30B50, 37D40, 53C22\\
 \textbf{Formal Repository (Lean 4 \& Code):}
@@ -109,55 +96,57 @@ centers} identically by \(D(N) = 0\) and \textbf{Twin Prime intervals}
 by the minimal-energy ground state \(E(N) = k_r(N)^2 + k_i(N)^2 = 2\),
 while discrete boundary-reset jumps \(\Delta\widetilde{D}(N) + 2\)
 recover the \textbf{von Mangoldt function} \(\Lambda(N)\) and generate
-\(-\zeta'(s)/\zeta(s)\). Lifting this past--future dipolar sieve into
-the Gaussian integers \(\mathbb{Z}[i]\), the split-quaternion algebra
-\(\mathbb{H}_{\text{split}}\), the flat Clifford Torus
-\(\mathbb{T}^2 \subset S^3\), the compact five-dimensional quotient
-manifold \(\mathcal{M}^5 = (S^3/\Gamma_{120}) \times \mathbb{T}^2\), the
-Bohr Torus \(\mathbb{T}^\infty\), and the rational Adele Ring
-\(\mathbb{A}_{\mathbb{Q}}\) maps prime-interval dynamics directly onto
-the critical line \(\operatorname{Re}(s) = 1/2\) of both the Riemann
-Zeta function \(\zeta(s)\) (\textbf{RH}) and every primitive and
-imprimitive Dirichlet \(L\)-function \(L(s, \chi)\) (\textbf{GRH}).
+\(-\zeta'(s)/\zeta(s)\).
 
 All results are \textbf{formally verified in Lean 4 (v4.36.0) +
-Mathlib4} across \textbf{42 self-contained modules} (\texttt{43,906}
-module lines / \texttt{44,710} net Lean 4 lines across 44 \texttt{.lean}
-files, \texttt{7,918} Lake build jobs, \texttt{0\ sorry}, axioms
-strictly \texttt{{[}propext,\ Classical.choice,\ Quot.sound{]}}): (i)
-unconditional off-line monopolar divergence for all \(\beta \neq 1/2\);
-(ii) \textbf{complete unconditional closure of
-\(\operatorname{Re}(s) \ge 1\) (including \(\operatorname{Re}(s) = 1\))
-for all \(\gamma \in \mathbb{R}\)}, open critical-strip collars
-\((0, \delta(T)] \cup [1-\delta(T), 1)\) for every height \(T > 0\), and
-the zero-free strip rectangle \((0,1)\times[-4,4]\) directly on
-Mathlib4's \texttt{riemannZeta}; (iii) zero-discretization continuous
-arithmetic Weil positivity crossing all seven first prime powers
-\(\{2,3,4,5,7,8,9\}\) (\(L \le 11/5 > \ln 9\)), all-horizon
-Hilbert--Schur reduction, exact limit-barrier no-go theorems
+Mathlib4} across \textbf{42 self-contained modules} (\texttt{43,906} raw
+/ \texttt{42,208} non-blank module lines, compile-time
+\texttt{\#guard\_msgs} axiom locks strictly
+\texttt{{[}propext,\ Classical.choice,\ Quot.sound{]}},
+\texttt{0\ sorry}) and separate cleanly into three deductive blocks: -
+\textbf{(a) Unconditional Finite \& Half-Plane Theorems:} Complete
+closure of \(\operatorname{Re}(s) \ge 1\) (including
+\(\operatorname{Re}(s) = 1\)) for all \(\gamma \in \mathbb{R}\); open
+critical-strip collars \((0, \delta(T)] \cup [1-\delta(T), 1)\) for
+every height \(T > 0\); an explicit zero-free strip rectangle
+\((0,1)\times[-4,4]\) on Mathlib4's \texttt{riemannZeta} certified via
+51 rational moment slabs; zero-discretization continuous arithmetic Weil
+positivity crossing all seven first prime powers \(\{2,3,4,5,7,8,9\}\)
+(\(L \le 11/5 > \ln 9\), coercive floor \(\ge 1/10\)); unconditional
+off-line monopolar divergence for \(\beta \neq 1/2\); golden-ratio
+(\(\varphi = 2\cos(\pi/5)\)) icosian \(\Gamma_{120}\) coordinates and
+Hurwitz--KAM Diophantine non-resonance
+\(|q\varphi - p| \ge 1/(\sqrt{5}q+1)\) on
+\(\mathbb{T}^2 \subset \mathcal{M}^5\); primitive character \(\chi_5\)
+(\(L(1,\chi_5)\ne 0\)); and exact analytic limit-barrier no-go theorems
 (\(K_{\text{wall}}(u) = (5+2u^2+u^4)e^{-u^2}\) and
-reparametrization-invariance for \(\lambda_{\min}(S_L)\to 0^+\)),
-arbitrary-dimension \(n \times n\) block-Schur Cholesky--Gram induction,
-explicit golden-ratio (\(\varphi = 2\cos(\pi/5)\)) icosian
-\(\Gamma_{120}\) coordinates on \(S^3 \subset \mathcal{M}^5\),
-unconditional Hurwitz--KAM Diophantine spiral non-resonance
-\(|q\varphi - p| \ge 1/(\sqrt{5}q+1)\) on \(\mathbb{T}^2\), primitive
-quadratic character \(\chi_5\) (\(L(1,\chi_5)\ne 0\)), stereographic
-North-Pole compactification \(\theta(L) = 2\arctan(L) \to \pi\), and
-preconditioned spectral congruence Gronwall barriers; (iv) \textbf{six
-exact bidirectional equivalences} binding Mathlib4's official
-\texttt{RiemannHypothesis} to the monopolar bridge, adelic Weil
-positivity, Lax--Phillips modular scattering, all-\(\alpha\)
-Hermite--Biehler zero exclusion, \(\mathbb{T}^2\) equatorial rigidity,
-and uniform open collars; and (v) an \textbf{eight-way global
-bidirectional equivalence for the Generalized Riemann Hypothesis
-(\texttt{AllDirichletGRH\ ↔\ GeneralizedRiemannHypothesis})} over
-Mathlib4's \texttt{DirichletCharacter.LFunction} across all moduli
-\(N \ge 1\) and all primitive and imprimitive characters
-\(\chi \pmod N\), together with zero-Lyapunov quasiperiodic order and
-formal \emph{Modus Ponens} elevation. Designed to compile and verify on
-any standard personal computer, the 42-module suite is corroborated by
-twelve 65-to-220-digit arbitrary-precision computational laboratories.
+reparametrization-invariance for \(\lambda_{\min}(S_L)\to 0^+\),
+complemented on finite-order Pólya--Jensen--Turán moments by companion
+archive \texttt{dipolar-past-future-algebra}, DOI
+\texttt{10.5281/zenodo.24639811}). - \textbf{(b) Substantive Analytic
+Reformulation \& Conditional North-Pole Reduction:} Exact equivalence
+between \texttt{RiemannHypothesis} and pole exclusion of the
+Lax--Phillips modular scattering matrix
+\(\varphi(w) = \xi(2w-1)/\xi(2w)\)
+(\texttt{ModularScatteringPoleFree\ ↔\ RiemannHypothesis}, combining
+functional reflection with outer zero-freeness), all-horizon
+Hilbert--Schur reduction to finite \(n\times n\) Cholesky--Gram blocks,
+and isolation of the spectrally preconditioned North-Pole Gronwall gate
+(\(\tilde{\mu}'(\theta) \ge -C\tilde{\mu}(\theta)\) for
+\(S_L = B_L^T \widetilde{S}_L B_L\), Module \#39) as the open analytic
+condition separating finite-horizon theorems from RH/GRH. - \textbf{(c)
+Zero-Set Logical Re-Encodings (\texttt{RH} \&
+\texttt{AllDirichletGRH}):} Five zero-set logical re-encodings of
+\texttt{RiemannHypothesis} (monopolar bridge, zero-set dipolar Weil
+kernel \texttt{AdelicDipolarWeilPositivity}, all-\(\alpha\)
+Hermite--Biehler zero exclusion, \(\mathbb{T}^2\) equatorial energy
+\(\mathcal{E}=1\), and uniform open collars) together with their
+extension to Mathlib4's \texttt{GeneralizedRiemannHypothesis}
+(\texttt{AllDirichletGRH\ ↔\ GeneralizedRiemannHypothesis} across all
+primitive and imprimitive characters \(\chi \pmod N\)) and formal
+\emph{Modus Ponens} corollaries. Designed to compile and verify on any
+standard personal computer, the 42-module suite is corroborated by 16
+Python and C99 verification scripts (65-to-220-digit precision).
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -167,20 +156,14 @@ twelve 65-to-220-digit arbitrary-precision computational laboratories.
 AI-Assistance
 Disclosure}\label{research-provenance-terminology-normalization-and-ai-assistance-disclosure}
 
-My academic background is in Computer Engineering (\emph{Ingeniería en
-Computación}) at \textbf{Universidad Autónoma Metropolitana (UAM)
-Azcapotzalco, Mexico}, with engineering practice in VR/XR systems, video
-game architecture, AI logic, real-time 3D graphics, and high-performance
-GPU computing. Pursuing independent mathematical and computational research
-alongside my engineering practice, this work originated while I was
-designing an experimental custom GPU computing and physical simulation
-architecture: investigating dynamical stability, phase-space
-conservation, and geodesic confinement in large-scale simulations
-revealed exact past--future structural invariants that mapped directly
-onto the distribution of prime intervals. Stripping away all simulation
-heuristics and engine internals, this paper isolates those invariants as
-pure analytic number theory and differential geometry, certifying every
-theorem unconditionally in Lean 4 + Mathlib4.
+This work grew out of independent research in high-speed GPU computing
+and advanced physical simulation. While studying dynamical stability,
+phase-space conservation, and geodesic confinement in large-scale
+numerical simulations, several structural invariants emerged that mapped
+naturally onto the distribution of prime intervals. Stripping away all
+physical heuristics, this paper isolates those invariants as pure
+analytic number theory and geometry, and certifies every theorem
+unconditionally in Lean 4 + Mathlib4.
 
 In accordance with academic transparency standards, \textbf{Google
 Antigravity (Gemini, standard Plus account)} was used as an interactive
@@ -202,12 +185,10 @@ differential geometry. Consider any natural number \(N \ge 2\) on the
 real line. It sits between two bounding primes: the \textbf{past prime}
 \(p_{\text{prev}}(N) \le N\) and the \textbf{future prime}
 \(p_{\text{next}}(N) \ge N\). Define two non-negative integer distances:
-
 \[k_r(N) = N - p_{\text{prev}}(N) \quad (\text{distance to the past prime}), \qquad k_i(N) = p_{\text{next}}(N) - N \quad (\text{distance to the future prime}).\]
 
 Place these two distances on the imaginary axis of the Gaussian integer
 ring \(\mathbb{Z}[i]\) as a conjugate pair:
-
 \[\mathcal{Z}_+(N) = N + i k_i(N), \qquad \mathcal{Z}_-(N) = N - i k_r(N).\]
 
 From this single elementary construction, five exact mathematical laws
@@ -262,9 +243,7 @@ follow immediately:
 
 The distribution of the non-trivial zeros \(\rho = \beta + i\gamma\) of
 the Riemann Zeta function:
-
 \[\zeta(s) = \sum_{N=1}^\infty \frac{1}{N^s} = \prod_{p \in \mathbb{P}} \frac{1}{1 - p^{-s}} \qquad (\operatorname{Re}(s) > 1)\]
-
 governs the fine error term in the prime counting function
 \(\pi(x) = \operatorname{Li}(x) + \mathcal{O}(x^\Theta \ln x)\), where
 \(\Theta = \sup \{\operatorname{Re}(\rho) : \zeta(\rho) = 0\}\). The
@@ -278,9 +257,7 @@ local geometric coordinates measuring how far each composite number lies
 from its bounding primes. When an integer \(N\) lies strictly between
 two consecutive primes \(p_m < N < p_{m+1}\), its distances to the
 surrounding primes:
-
 \[k_r(N) \triangleq N - p_m, \qquad k_i(N) \triangleq p_{m+1} - N\]
-
 provide an orthogonal coordinate system in the Gaussian integer ring
 \(\mathbb{Z}[i]\).
 
@@ -688,12 +665,9 @@ Coordinates}\label{non-circular-definition-of-defect-coordinates}
 
 Let \(\mathbb{P} = \{2, 3, 5, 7, 11, \dots\}\). For any
 \(N \in \mathbb{N}_{\ge 2}\), let:
-
 \[p_{\text{prev}}(N) \triangleq \max \{p \in \mathbb{P} : p \le N\}, \qquad p_{\text{next}}(N) \triangleq \min \{p \in \mathbb{P} : p \ge N\}\]
-
 The backward defect \(k_r(N)\) and forward defect \(k_i(N)\) are defined
 as:
-
 \[k_r(N) \triangleq N - p_{\text{prev}}(N) \ge 0, \qquad k_i(N) \triangleq p_{\text{next}}(N) - N \ge 0\]
 
 \subsubsection{\texorpdfstring{2.1 The Trigonometric Rotor
@@ -701,9 +675,7 @@ as:
 
 For any integer shift \(\delta \in \mathbb{Z}\) such that
 \(N + \delta \ge 2\):
-
 \[\Psi_N(\delta) \triangleq \prod_{q=2}^{\lfloor\sqrt{N+\delta}\rfloor} \sin^2\left(\frac{\pi (N + \delta)}{q}\right)\]
-
 \emph{(with the empty product for \(N+\delta \in \{2, 3\}\) equal to
 \(1\)).}
 
@@ -714,7 +686,6 @@ Primes)}\label{lemma-2.1-non-circular-characterization-of-primes}
 consecutive integers
 \(q \in \{2, 3, \dots, \lfloor\sqrt{N+\delta}\rfloor\}\). For all
 \(N+\delta \ge 2\):}
-
 \[\Psi_N(\delta) > 0 \iff N + \delta \in \mathbb{P}, \qquad \Psi_N(\delta) = 0 \iff N + \delta \notin \mathbb{P}\]
 
 \emph{Proof:}\\
@@ -737,12 +708,9 @@ Series}\label{primorial-coprime-filtering-and-closed-distance-series}
 
 Let \(M_j = \prod_{k=1}^j p_k\) be a fixed primorial modulus. Using
 Stein's binary GCD algorithm:
-
 \[\Phi_{M_j}(N, \delta) \triangleq \delta_{1, \, \gcd\left((N+\delta)\bmod M_j, \, M_j\right)} \in \{0, 1\}\]
-
 For \(N + \delta > p_j\), \(\Phi_{M_j}(N, \delta) = 1\) is a necessary
 condition for primality. Define the exact indicator:
-
 \[\Omega_N(\delta) \triangleq \lim_{\epsilon \to 0^+} \frac{\Psi_N(\delta)}{\Psi_N(\delta) + \epsilon} = \begin{cases} 1 & \text{if } N+\delta \in \mathbb{P}, \\ 0 & \text{if } N+\delta \notin \mathbb{P}. \end{cases}\]
 
 \paragraph{Theorem 2.1 (Closed Evaluation of Defect
@@ -751,11 +719,8 @@ Coordinates)}\label{theorem-2.1-closed-evaluation-of-defect-coordinates}
 \emph{For every integer \(N \in \mathbb{N}_{\ge 2}\), the forward defect
 \(k_i(N)\) and backward defect \(k_r(N)\) are given by the closed
 telescoping series:}
-
 \[k_i(N) = \sum_{d=0}^{\infty} \prod_{m=0}^{d} \big(1 - \Omega_N(+m)\big), \qquad k_r(N) = \sum_{d=0}^{N-2} \prod_{m=0}^{d} \big(1 - \Omega_N(-m)\big)\]
-
 \emph{yielding directly:}
-
 \[p_{\text{next}}(N) = N + k_i(N), \qquad p_{\text{prev}}(N) = N - k_r(N)\]
 
 \emph{Proof:}\\
@@ -777,9 +742,7 @@ Intervals}{3. Embedding in \textbackslash mathbb\{Z\}{[}i{]} and Symmetries of I
 
 For each \(N \in \mathbb{N}_{\ge 2}\), define the conjugate pair of
 Gaussian integers:
-
 \[\mathcal{Z}_+(N) \triangleq N + i \, k_i(N), \qquad \mathcal{Z}_-(N) \triangleq N - i \, k_r(N) \quad \in \mathbb{Z}[i]\]
-
 The forward complex argument is
 \(\theta_+(N) \triangleq \arctan(k_i(N)/N) = \frac{1}{2i}\ln\big(\frac{N + i k_i(N)}{N - i k_i(N)}\big)\).
 
@@ -787,11 +750,8 @@ The forward complex argument is
 Vanishing)}\label{proposition-3.1-characterization-of-primality-by-phase-vanishing}
 
 \emph{For every \(N \ge 2\):}
-
 \[N \in \mathbb{P} \iff k_i(N) = 0 \iff k_r(N) = 0 \iff \theta_+(N) = 0\]
-
 \emph{Inside any interval where \(p_{\text{next}}\) is constant:}
-
 \[\frac{d\theta_+}{dN} = -\frac{p_{\text{next}}}{N^2 + k_i(N)^2} = -\frac{p_{\text{next}}}{|\mathcal{Z}_+(N)|^2} < 0\]
 
 \subsubsection{3.1 Invariants of Inter-Prime
@@ -800,18 +760,11 @@ Intervals}\label{invariants-of-inter-prime-intervals}
 Let \([p_m, p_{m+1}]\) be an interval between consecutive primes, with
 gap \(g_m = p_{m+1} - p_m \ge 2\). For any interior integer
 \(N \in \{p_m + 1, \dots, p_{m+1} - 1\}\), the conservation identity
-holds:
-
-\[k_r(N) + k_i(N) = (N - p_m) + (p_{m+1} - N) = g_m\]
-
-Define the four local basin invariants:
-
+holds: \[k_r(N) + k_i(N) = (N - p_m) + (p_{m+1} - N) = g_m\] Define the
+four local basin invariants:
 \[\text{Squared Norm Potential:} \quad E(N) \triangleq k_r(N)^2 + k_i(N)^2 = 2\left(k_r - \frac{g_m}{2}\right)^2 + \frac{g_m^2}{2}\]
-
 \[\text{Dipolar Defect:} \quad D(N) \triangleq k_i(N) - k_r(N) = g_m - 2k_r(N)\]
-
 \[\text{Hyperbolic Defect:} \quad \Delta H(N) \triangleq k_i(N)^2 - k_r(N)^2 = g_m \cdot D(N)\]
-
 \[\text{Normalized Coordinate:} \quad \chi(N) \triangleq \frac{k_r(N)}{g_m} \quad (\chi \equiv 1/2 \text{ at prime nodes})\]
 
 \paragraph{\texorpdfstring{Proposition 3.2 (Stationary Equilibrium at
@@ -819,12 +772,9 @@ Define the four local basin invariants:
 
 \emph{The first derivative of \(E(N)\) with respect to \(k_r\)
 satisfies:}
-
 \[\frac{\partial E}{\partial k_r} = 4\left(k_r - \frac{g_m}{2}\right) = -2 D(N) = -\frac{2}{g_m} \Delta H(N)\]
-
 \emph{Therefore, the unique stationary point inside the interval occurs
 when dipolar and hyperbolic defects simultaneously vanish:}
-
 \[\frac{\partial E}{\partial k_r} = 0 \iff D(N) = 0 \iff \Delta H(N) = 0 \iff k_r = k_i = \frac{g_m}{2} \iff \boxed{\chi = \frac{1}{2}}\]
 
 \paragraph{Theorem 3.2 (Exact Dipolar Neutrality
@@ -832,21 +782,16 @@ Law)}\label{theorem-3.2-exact-dipolar-neutrality-law}
 
 \emph{In every inter-prime interval \([p_m, p_{m+1}]\), the integrated
 dipolar defect and hyperbolic defect vanish identically:}
-
 \[\sum_{N = p_m + 1}^{p_{m+1} - 1} \big(k_i(N) - k_r(N)\big) = 0, \qquad \sum_{N = p_m + 1}^{p_{m+1} - 1} \Delta H(N) = 0\]
-
 \emph{Moreover, the arithmetic mean of \(\chi(N)\) over the interior
 integers is identically \(1/2\):}
-
 \[\langle \chi \rangle_{[p_m, p_{m+1}]} \triangleq \frac{1}{g_m - 1}\sum_{N = p_m + 1}^{p_{m+1} - 1} \chi(N) = \frac{1}{2}\]
 
 \emph{Proof:}\\
 As \(N\) increases from \(p_m + 1\) to \(p_{m+1} - 1\), \(k_r\) runs
 over \(\{1, \dots, g_m - 1\}\) while \(k_i = g_m - k_r\) runs over the
 same set in reverse order. By symmetry:
-
 \[\sum_{k_r=1}^{g_m-1} (g_m - 2k_r) = g_m(g_m - 1) - 2 \frac{(g_m - 1)g_m}{2} = 0\]
-
 Multiplying by \(g_m\) yields \(\sum \Delta H = 0\). Averaging
 \(\chi(N) = k_r/g_m\) gives
 \(\frac{1}{g_m - 1} \frac{(g_m-1)g_m}{2 g_m} = 1/2\). \emph{(Certified
@@ -873,9 +818,7 @@ Theorem)}\label{corollary-3.3-exact-dipolar-goldbach-partition-theorem}
 vanishes identically if and only if
 \((p_{\text{prev}}(N), p_{\text{next}}(N))\) forms a symmetric Goldbach
 partition of the even integer \(2N\):}
-
 \[D(N) = k_i(N) - k_r(N) = 0 \iff p_{\text{prev}}(N) + p_{\text{next}}(N) = 2N\]
-
 \emph{Proof:} Expanding
 \((p_{\text{next}}(N) - N) - (N - p_{\text{prev}}(N)) = 0\) yields
 \(p_{\text{prev}}(N) + p_{\text{next}}(N) = 2N\) directly. Hence, every
@@ -891,9 +834,7 @@ State)}\label{corollary-3.4-twin-primes-as-the-unique-minimal-energy-ground-stat
 (\(k_r(N) \ge 1, k_i(N) \ge 1\)), the Euclidean lattice energy
 \(E(N) = k_r(N)^2 + k_i(N)^2\) attains its global minimum value
 \(E(N) = 2\) if and only if \((N - 1, N + 1)\) is a Twin Prime pair:}
-
 \[E(N) = 2 \iff k_r(N) = 1 \land k_i(N) = 1 \iff (N - 1, N + 1) \in \mathbb{P} \times \mathbb{P}\]
-
 \emph{Proof:} If \(k_r \ge 2\), then
 \(k_r^2 + k_i^2 \ge 4 + 1 = 5 > 2\), and symmetrically if \(k_i \ge 2\).
 Therefore \(k_r^2 + k_i^2 = 2\) forces \(k_r = k_i = 1\), which implies
@@ -909,9 +850,7 @@ Density)}\label{proposition-3.5-primorial-coprime-survival-density}
 deterministically eliminates all integers divisible by
 \(p_1, \dots, p_m\), leaving an exact coprime survival density given by
 the Mertens--Euler product:}
-
 \[\frac{\varphi(P_m)}{P_m} = \prod_{j=1}^m \left(1 - \frac{1}{p_j}\right)\]
-
 \emph{In particular, the canonical 64-bit hardware primorial
 \(P_{10} = 6{,}469{,}693{,}230\) deterministically rejects \(84.2\%\) of
 all composite integers in \(O(1)\) bit-shift operations prior to
@@ -928,7 +867,6 @@ without losing directional sign, lift \(N\) simultaneously into the
 Euclidean quaternion algebra \(\mathbb{H}\) (\(i^2 = j^2 = -1\)) and the
 split-quaternionic Minkowski algebra \(\mathbb{H}_{\text{split}}\)
 (\(i^2 = -1, j^2 = +1, k = ij = -ji, k^2 = +1\)):
-
 \[\mathbf{Q}(N) = N + i k_i(N) - j k_r(N), \qquad \mathcal{Z}_{\text{dual}}(N) = N + i k_i(N) + j k_r(N).\]
 
 \paragraph{\texorpdfstring{Theorem 3.6 (Minkowski Null-Cone
@@ -940,9 +878,7 @@ Characterization of
 term factors identically as
 \(k_i^2 - k_r^2 = (k_i - k_r)(k_i + k_r) = g_m D(N)\). For any positive
 gap \(g_m > 0\):}
-
 \[Q(\mathcal{Z}_{\text{dual}}(N)) = N^2 \iff k_i(N) = k_r(N) \iff \chi(N) = \frac{1}{2} \iff \alpha(N) = \arctan\!\left(\frac{k_i}{k_r}\right) = \frac{\pi}{4}\]
-
 \emph{(Machine-verified unconditionally in Lean 4 Part XI as
 \texttt{minkowski\_null\_cone\_iff\_midpoint}.)}
 
@@ -951,9 +887,7 @@ bidirectional scale evolution between forward exponent
 \(s = \beta + i\gamma\) and reflected exponent
 \(1 - s = (1-\beta) - i\gamma\) is governed by the
 \textbf{Split-Quaternionic Dual Phasor}:
-
 \[\mathcal{Z}(\tau) \triangleq e^{(i\gamma + j(\beta - 1/2))\tau} = e^{i\gamma \tau} \left[ \cosh\left(\left(\beta - \frac{1}{2}\right)\tau\right) + j \sinh\left(\left(\beta - \frac{1}{2}\right)\tau\right) \right]\]
-
 This phasor exhibits an exact bifurcation between its Lorentzian
 pseudo-norm and its Euclidean phase-space energy (both certified on
 \(\mathbb{R}\) in Mathlib4 as \texttt{minkowski\_pseudonorm\_eq\_one},
@@ -964,13 +898,10 @@ pseudo-norm and its Euclidean phase-space energy (both certified on
 \def\labelenumi{\arabic{enumi}.}
 \item
   \textbf{Conserved Minkowski Pseudo-Norm:}
-
   \[|\mathcal{Z}(\tau)|^2_{\text{Minkowski}} = \cosh^2\left(\left(\beta - \frac{1}{2}\right)\tau\right) - \sinh^2\left(\left(\beta - \frac{1}{2}\right)\tau\right) \equiv 1 \qquad (\forall \beta, \tau \in \mathbb{R})\]
 \item
   \textbf{Euclidean Phase-Space Energy:}
-
   \[\mathcal{E}(N, \beta) = \cosh^2\left(\left(\beta - \frac{1}{2}\right)\ln N\right) + \sinh^2\left(\left(\beta - \frac{1}{2}\right)\ln N\right) = 1 + 2\sinh^2\left(\left(\beta - \frac{1}{2}\right)\ln N\right) \ge 1\]
-
   For any scale \(N > 1\), \(\mathcal{E}(N, \beta) = 1\) holds if and
   only if \(\beta = 1/2\); off the critical line (\(\beta \neq 1/2\)),
   \(\mathcal{E}(N, \beta) \sim \frac{1}{2}N^{2|\beta - 1/2|}\) grows
@@ -1006,12 +937,6 @@ unit 3-sphere
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\begin{figure}
-\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 1: Past-Future Dipolar Prime Lattice}]{../figures/fig1_dipolar_prime_lattice.pdf}}
-\caption{Figure 1: Past-Future Dipolar Prime Lattice}
-\end{figure}
-
 \subsection{\texorpdfstring{4. Exact Operator Identity with the von
 Mangoldt Function
 \(\Lambda(N)\)}{4. Exact Operator Identity with the von Mangoldt Function \textbackslash Lambda(N)}}\label{exact-operator-identity-with-the-von-mangoldt-function-lambdan}
@@ -1026,7 +951,6 @@ Identity)}\label{theorem-4.1-boundary-jump-identity}
 \emph{Let
 \(\Delta \widetilde{D}(N) \triangleq \widetilde{D}(N+1) - \widetilde{D}(N)\)
 denote the forward finite difference. For all \(N \ge 2\):}
-
 \[\Delta \widetilde{D}(N) + 2 = (g_m + g_{m+1}) \cdot \Omega_{N+1}(0) = (g_m + g_{m+1}) \cdot \delta_{p_{\text{next}}(N+1), \, N+1}\]
 
 \emph{Proof:}\\
@@ -1047,12 +971,9 @@ so \(\Delta \widetilde{D}(p_{m+1}-1) + 2 = g_m + g_{m+1}\).
 
 \emph{The von Mangoldt function \(\Lambda(N)\) satisfies the exact
 representation:}
-
 \[\Lambda(N) \equiv \sum_{k=1}^{\lfloor\log_2 N\rfloor} \frac{\ln N}{k} \, \delta_{p_{\text{next}}(N^{1/k}), \, N^{1/k}}\]
-
 \emph{Consequently, for \(\operatorname{Re}(s) > 1\) and by analytic
 continuation:}
-
 \[-\frac{\zeta'(s)}{\zeta(s)} = \sum_{N=2}^\infty \frac{\Lambda(N)}{N^s} \equiv \sum_{N=2}^\infty \frac{\ln N}{N^s} \, \delta_{p_{\text{next}}(N), \, N} \left(\frac{1}{1 - N^{-s}}\right)\]
 
 \emph{Proof:}\\
@@ -1085,7 +1006,6 @@ to the logarithmic derivative of \(\zeta(s)\) proceeds in four steps:
   By Theorem 4.1, the prime indicator \(\delta_{p_{\text{next}}(N), N}\)
   is an exact pointwise algebraic function of the discrete first
   difference of the dipolar defect on \(\mathbb{Z}[i]\):
-
   \[\delta_{p_{\text{next}}(N), N} = \frac{\Delta \widetilde{D}(N-1) + 2}{g_{m-1} + g_m}\]
 \item
   \textbf{Mellin--Perron Dirichlet Transform:}\\
@@ -1094,9 +1014,7 @@ to the logarithmic derivative of \(\zeta(s)\) proceeds in four steps:
   has simple poles precisely at the non-trivial zeros
   \(\rho = \beta + i\gamma\) of \(\zeta(s)\) in
   \(0 < \operatorname{Re}(s) < 1\):
-
   \[\operatorname{Res}_{s = \rho} \left( -\frac{\zeta'(s)}{\zeta(s)} \right) = -m_\rho\]
-
   where \(m_\rho \ge 1\) is the multiplicity of the zero.
 \item
   \textbf{Functional Equation and Exact Adjoint Coupling:}\\
@@ -1107,9 +1025,7 @@ to the logarithmic derivative of \(\zeta(s)\) proceeds in four steps:
   \(\bar{\rho} = \beta - i\gamma\), and
   \(1 - \bar{\rho} = (1-\beta) + i\gamma\) are zeros. Taking the
   logarithmic derivative of the functional equation yields:
-
   \[-\frac{\zeta'(s)}{\zeta(s)} = \frac{\zeta'(1-s)}{\zeta(1-s)} - \ln \pi + \frac{1}{2}\psi\left(\frac{s}{2}\right) + \frac{1}{2}\psi\left(\frac{1-s}{2}\right) + \frac{1}{s} + \frac{1}{s-1}\]
-
   where \(\psi(z) = \Gamma'(z)/\Gamma(z)\) is the digamma function.
 \item
   \textbf{Projection onto the Basin Spectral Functional
@@ -1141,9 +1057,7 @@ analytic number theory:
   \(h(t) = \int_{-\infty}^{\infty} g(u) e^{itu}\,du\), the sum over
   non-trivial zeros \(\rho = \frac{1}{2} + i\gamma_\rho\) and the sum
   over prime powers \(\Lambda(N) N^{-1/2}\) satisfy:
-
   \[\sum_{\rho} h(\gamma_\rho) = h\!\left(\frac{i}{2}\right) + h\!\left(-\frac{i}{2}\right) + \frac{1}{2\pi}\int_{-\infty}^{\infty} h(t)\,\frac{\Gamma'}{\Gamma}\!\left(\frac{1}{4}+\frac{it}{2}\right) dt - g(0)\ln\pi - \sum_{N=2}^{\infty} \frac{\Lambda(N)}{\sqrt{N}}\big(g(\ln N) + g(-\ln N)\big)\]
-
   Substituting Theorem 4.2 directly embeds the discrete dipolar boundary
   jumps into Weil's explicit formula, where the Riemann Hypothesis is
   equivalent to Weil's positivity criterion \(W(g * \tilde{g}) \ge 0\).
@@ -1151,9 +1065,7 @@ analytic number theory:
   \textbf{Hardy's \(Z(t)\) Function on the Critical Line:}\\
   Rotating \(\zeta(1/2 + it)\) by the Riemann--Siegel theta phase
   \(\vartheta(t)\) yields Hardy's strictly real function:
-
   \[Z(t) \triangleq e^{i\vartheta(t)}\,\zeta\!\left(\frac{1}{2} + it\right) \in \mathbb{R} \qquad (\forall t \in \mathbb{R})\]
-
   whose real zeros \(Z(t_n) = 0\) coincide with critical-line zeros of
   \(\zeta(s)\). On \(\beta = 1/2\), \(\operatorname{Im}(Z(t)) \equiv 0\)
   mirrors the exact vanishing of the monopolar drift
@@ -1172,7 +1084,6 @@ Let \(\xi(s) \triangleq \frac{1}{2}s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)\)
 be the completed Riemann Xi function, satisfying \(\xi(s) = \xi(1-s)\).
 For each inter-prime interval \([p_m, p_{m+1}]\), define the basin
 spectral functional:
-
 \[\mathcal{J}_m(\beta, \gamma) \triangleq \sum_{N = p_m + 1}^{p_{m+1} - 1} \Big[ k_i(N) \, N^{-\beta} - k_r(N) \, N^{-(1-\beta)} \Big] e^{-i\gamma \ln N}\]
 
 \paragraph{Theorem 5.1 (Exact Hyperbolic
@@ -1180,13 +1091,9 @@ Decomposition)}\label{theorem-5.1-exact-hyperbolic-decomposition}
 
 \emph{Let \(\sigma \triangleq \beta - \frac{1}{2}\). The functional
 \(\mathcal{J}_m(\beta, \gamma)\) decomposes identically as:}
-
 \[\mathcal{J}_m(\beta, \gamma) = \mathcal{D}_m(\beta, \gamma) - \mathcal{M}_m(\beta, \gamma)\]
-
 \emph{where:}
-
 \[\mathcal{D}_m(\beta, \gamma) \triangleq \sum_{N = p_m + 1}^{p_{m+1} - 1} \frac{e^{-i\gamma \ln N}}{\sqrt{N}} \big(k_i(N) - k_r(N)\big) \cosh\left(\left(\beta - \frac{1}{2}\right)\ln N\right) \quad (\text{Antisymmetric Dipolar Component})\]
-
 \[\mathcal{M}_m(\beta, \gamma) \triangleq \sum_{N = p_m + 1}^{p_{m+1} - 1} \frac{e^{-i\gamma \ln N}}{\sqrt{N}} \, g_m \, \sinh\left(\left(\beta - \frac{1}{2}\right)\ln N\right) \quad (\text{Monopolar Scale Drift})\]
 
 \emph{Proof:}\\
@@ -1208,12 +1115,12 @@ midpoint of \([p_m, p_{m+1}]\), and let \(u \triangleq N - N_m^*\).}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{The dipolar defect is strictly odd: \(D(N) = -2u\). Hence, the
   zero-order term in the Taylor expansion of
   \(\mathcal{D}_m(\beta, \gamma)\) around \(N_m^*\) vanishes identically
   by Theorem 3.2 (\(\sum u = 0\)), yielding:}
-
   \[|\mathcal{D}_m(\beta, \gamma)| \le C(\beta, \gamma) \frac{g_m^3}{(N_m^*)^{3/2 - |\beta - 1/2|}}\]
 \item
   \emph{The local decay exponent satisfies
@@ -1257,17 +1164,12 @@ Nullity)}\label{theorem-5.2-local-order-of-magnitude-separation-and-exact-local-
 \emph{In the monopolar scale drift \(\mathcal{M}_m(\beta, \gamma)\), the
 factor \(k_i(N) + k_r(N) = g_m > 0\) is strictly positive and even in
 \(u\). Therefore, its leading zero-order term does not vanish:}
-
 \[\mathcal{M}_m(\beta, \gamma) = \frac{g_m(g_m - 1)}{\sqrt{N_m^*}} \sinh\left(\left(\beta - \frac{1}{2}\right)\ln N_m^*\right) e^{-i\gamma \ln N_m^*} \left[ 1 + \mathcal{O}\left(\frac{(1+|\gamma|)g_m}{N_m^*}\right) \right]\]
-
 \emph{For every \(\beta \neq 1/2\), the local basin ratio between the
 monopolar drift and the dipolar remainder grows unboundedly with scale:}
-
 \[\left| \frac{\mathcal{M}_m(\beta, \gamma)}{\mathcal{D}_m(\beta, \gamma)} \right| \asymp \frac{N_m^*}{g_m} \left| \tanh\left(\left(\beta - \frac{1}{2}\right)\ln N_m^*\right) \right| \xrightarrow{N_m^* \to \infty} \infty\]
-
 \emph{Consequently, the local monopolar drift vanishes identically
 across all basins \(m \ge 1\) if and only if \(\beta = 1/2\):}
-
 \[\mathcal{M}_m(\beta, \gamma) = 0 \quad (\forall m \ge 1) \iff \sinh\left(\left(\beta - \frac{1}{2}\right)\ln N_m^*\right) = 0 \quad (\forall m \ge 1) \iff \boxed{\beta = \frac{1}{2}}\]
 
 \emph{Proof:}\\
@@ -1308,15 +1210,12 @@ Discrete Global Monopolar Sum for All
 \(p_{\text{next}}(N) - p_{\text{prev}}(N) \ge 2\) on every composite
 integer \(N \ge 4\). Let the concrete global monopolar partial sum up to
 cutoff \(K \in \mathbb{N}\) be:}
-
 \[M(K; \beta, \gamma) \triangleq \sum_{N=0}^{K} g(N)\,\frac{\sinh\!\big((\beta - \frac{1}{2})\ln N\big)}{\sqrt{N}}\,e^{-i\gamma \ln N} \in \mathbb{C}\]
-
 \emph{(which coincides identically with
 \(\sum_{m=1}^{M-1} \mathcal{M}_m(\beta, \gamma)\) at every prime cutoff
 \(K = p_M\)). Then for \textbf{every} \(\beta \neq \frac{1}{2}\) and
 \textbf{every} \(\gamma \in \mathbb{R}\), the sequence
 \(M(K; \beta, \gamma)\) is \textbf{unbounded}:}
-
 \[\forall \beta \neq \frac{1}{2},\; \forall \gamma \in \mathbb{R},\qquad \neg\Big(\exists C \in \mathbb{R},\; \forall K \in \mathbb{N},\; \big|M(K; \beta, \gamma)\big| \le C\Big)\]
 
 \emph{Proof (Certified 100\% unconditionally in Lean 4 + Mathlib4 as
@@ -1327,9 +1226,7 @@ Assume for contradiction that \(|M(K; \beta, \gamma)| \le C\) for all
 \(K \in \mathbb{N}\), and set \(C' = \max(C, 0)\) and
 \(\delta = |\beta - 1/2| > 0\). By the triangle inequality, for any
 integers \(4 \le A \le B\):
-
 \[\left|\operatorname{Re}\big(M(B; \beta, \gamma) - M(A; \beta, \gamma)\big)\right| \le \big|M(B; \beta, \gamma) - M(A; \beta, \gamma)\big| \le 2C'\]
-
 Factoring out \(\operatorname{sgn}(\beta - 1/2) \in \{\pm 1\}\) gives
 \(\operatorname{sgn}(\beta - 1/2)\sinh((\beta - 1/2)\ln N) = \sinh(\delta \ln N) \ge \frac{1}{2}\delta \ln N\)
 for all \(N \ge 1\) (since \(e^x \ge 1 + x\) and \(e^{-x} \le 1\) for
@@ -1341,38 +1238,27 @@ even composite integers \(N = 2j \in (A, B]\) (each of which satisfies
 \(\ln(2j) \ge \ln 2\), and \(\sqrt{2j} \le \sqrt{B}\)) yields the
 unconditional block lower bound
 (\texttt{coherent\_block\_lower\_bound}):
-
 \[\left(\left\lfloor\frac{B}{2}\right\rfloor - \left\lfloor\frac{A}{2}\right\rfloor\right) \cdot \frac{\delta \ln 2}{2\sqrt{B}} \le \big|M(B; \beta, \gamma) - M(A; \beta, \gamma)\big| \le 2C'\]
-
-\begin{itemize}
-\item
-  \textbf{Case \(\gamma = 0\):} \(\cos(0) = 1 \ge \frac{1}{2}\)
-  everywhere. Taking \(A = 4\) and \(B = 2m + 4\) gives
-  \(\frac{m\,\delta \ln 2}{2\sqrt{2m+4}} \ge \frac{\delta \ln 2}{4}\sqrt{m} \xrightarrow{m \to \infty} \infty\),
-  contradicting \(2C'\).
-\item
-  \textbf{Case \(\gamma \neq 0\):} Set \(\omega = |\gamma| > 0\) and
-  \(q = e^{2\pi/(3\omega)} > 1\). For each \(k \in \mathbb{N}\), define
-  the coherent logarithmic phase window:
-
-  \[a_k \triangleq \exp\!\left(\frac{2\pi k - \pi/3}{\omega}\right), \qquad b_k \triangleq \exp\!\left(\frac{2\pi k + \pi/3}{\omega}\right) = q\,a_k, \qquad A_k \triangleq \lceil a_k \rceil,\quad B_k \triangleq \lfloor b_k \rfloor\]
-
-  For every integer \(N \in (A_k, B_k]\),
-  \(2\pi k - \frac{\pi}{3} \le \omega \ln N \le 2\pi k + \frac{\pi}{3}\),
-  hence
-  \(\cos(\gamma \ln N) = \cos(\omega \ln N - 2\pi k) \ge \cos(\pi/3) = \frac{1}{2}\).
-  For \(k\) sufficiently large (\(a_k \ge 4\) and \((q-1)a_k \ge 16\)),
-  \(\lfloor B_k/2 \rfloor - \lfloor A_k/2 \rfloor \ge \frac{q-1}{4}a_k\)
-  and \(\sqrt{B_k} \le \sqrt{q}\sqrt{a_k}\), yielding:
-
-  \[\frac{(q - 1)\,\delta \ln 2}{8\sqrt{q}}\,\sqrt{a_k} \le \big|M(B_k; \beta, \gamma) - M(A_k; \beta, \gamma)\big| \le 2C'\]
-
-  Since \(a_k \to \infty\) as \(k \to \infty\), choosing \(k\)
-  sufficiently large contradicts \(2C'\). (Replacing
-  \(\sinh(\delta\ln N) \ge \frac{1}{2}\delta\ln 2\) by
-  \(\sinh(\delta\ln N) \ge \frac{1}{4}N^\delta\) strengthens the lower
-  bound to \(\Omega(a_k^{1/2 + |\beta - 1/2|})\).) \(\blacksquare\)
-\end{itemize}
+- \textbf{Case \(\gamma = 0\):} \(\cos(0) = 1 \ge \frac{1}{2}\)
+everywhere. Taking \(A = 4\) and \(B = 2m + 4\) gives
+\(\frac{m\,\delta \ln 2}{2\sqrt{2m+4}} \ge \frac{\delta \ln 2}{4}\sqrt{m} \xrightarrow{m \to \infty} \infty\),
+contradicting \(2C'\). - \textbf{Case \(\gamma \neq 0\):} Set
+\(\omega = |\gamma| > 0\) and \(q = e^{2\pi/(3\omega)} > 1\). For each
+\(k \in \mathbb{N}\), define the coherent logarithmic phase window:
+\[a_k \triangleq \exp\!\left(\frac{2\pi k - \pi/3}{\omega}\right), \qquad b_k \triangleq \exp\!\left(\frac{2\pi k + \pi/3}{\omega}\right) = q\,a_k, \qquad A_k \triangleq \lceil a_k \rceil,\quad B_k \triangleq \lfloor b_k \rfloor\]
+For every integer \(N \in (A_k, B_k]\),
+\(2\pi k - \frac{\pi}{3} \le \omega \ln N \le 2\pi k + \frac{\pi}{3}\),
+hence
+\(\cos(\gamma \ln N) = \cos(\omega \ln N - 2\pi k) \ge \cos(\pi/3) = \frac{1}{2}\).
+For \(k\) sufficiently large (\(a_k \ge 4\) and \((q-1)a_k \ge 16\)),
+\(\lfloor B_k/2 \rfloor - \lfloor A_k/2 \rfloor \ge \frac{q-1}{4}a_k\)
+and \(\sqrt{B_k} \le \sqrt{q}\sqrt{a_k}\), yielding:
+\[\frac{(q - 1)\,\delta \ln 2}{8\sqrt{q}}\,\sqrt{a_k} \le \big|M(B_k; \beta, \gamma) - M(A_k; \beta, \gamma)\big| \le 2C'\]
+Since \(a_k \to \infty\) as \(k \to \infty\), choosing \(k\)
+sufficiently large contradicts \(2C'\). (Replacing
+\(\sinh(\delta\ln N) \ge \frac{1}{2}\delta\ln 2\) by
+\(\sinh(\delta\ln N) \ge \frac{1}{4}N^\delta\) strengthens the lower
+bound to \(\Omega(a_k^{1/2 + |\beta - 1/2|})\).) \(\blacksquare\)
 
 \paragraph{\texorpdfstring{Remark (Smooth Prime Number Theorem Surrogate
 \& \(L^2\) Parseval
@@ -1419,29 +1305,20 @@ with exact prime-gap weight
   \(\forall \beta, \gamma \in \mathbb{R},\; \operatorname{IsNonTrivialZetaZero}(\beta, \gamma) \implies \operatorname{GlobalMonopolarBounded}(\beta, \gamma)\).
 \end{itemize}
 
-\emph{Then:}
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  \emph{(Sufficiency at \(\beta = 1/2\), Unconditional):} If
-  \(\beta = 1/2\), then \(M(K; 1/2, \gamma) \equiv 0\) identically for
-  all \(K \in \mathbb{N}\), and
-  \(\mathcal{J}(1/2 + i\gamma) = \sum_{m=1}^\infty \mathcal{D}_m(1/2, \gamma)\)
-  converges absolutely.
-\item
-  \emph{(Unconditional Divergence Off \(\beta = 1/2\), Certified in
-  Mathlib4 as \texttt{monopolar\_omega\_divergence\_target\_proved}):}
-  For every \(\beta \neq 1/2\) and \(\gamma \in \mathbb{R}\),
-  \(\neg\,\operatorname{GlobalMonopolarBounded}(\beta, \gamma)\).
-\item
-  \emph{(Single-Target Formal Reduction, Certified in Mathlib4 as
-  \texttt{riemann\_hypothesis\_from\_single\_spectral\_bridge}):}
-  Assuming solely \texttt{SpectralBridgeTarget}, every non-trivial zero
-  \(\rho = \beta + i\gamma\) of \texttt{riemannZeta} satisfies
-  \(\beta = \frac{1}{2}\). \(\blacksquare\)
-\end{enumerate}
+\emph{Then:} 1. \emph{(Sufficiency at \(\beta = 1/2\), Unconditional):}
+If \(\beta = 1/2\), then \(M(K; 1/2, \gamma) \equiv 0\) identically for
+all \(K \in \mathbb{N}\), and
+\(\mathcal{J}(1/2 + i\gamma) = \sum_{m=1}^\infty \mathcal{D}_m(1/2, \gamma)\)
+converges absolutely. 2. \emph{(Unconditional Divergence Off
+\(\beta = 1/2\), Certified in Mathlib4 as
+\texttt{monopolar\_omega\_divergence\_target\_proved}):} For every
+\(\beta \neq 1/2\) and \(\gamma \in \mathbb{R}\),
+\(\neg\,\operatorname{GlobalMonopolarBounded}(\beta, \gamma)\). 3.
+\emph{(Single-Target Formal Reduction, Certified in Mathlib4 as
+\texttt{riemann\_hypothesis\_from\_single\_spectral\_bridge}):} Assuming
+solely \texttt{SpectralBridgeTarget}, every non-trivial zero
+\(\rho = \beta + i\gamma\) of \texttt{riemannZeta} satisfies
+\(\beta = \frac{1}{2}\). \(\blacksquare\)
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -1452,12 +1329,9 @@ Projecting the strictly convex basin potential
 \(E(N) = k_r(N)^2 + k_i(N)^2\) onto the dual scaling pair
 \((N^{-\beta}, N^{-(1-\beta)})\) yields the effective scaled basin
 potential:
-
 \[V_{\beta}(N) \triangleq k_i(N)^2 N^{-2\beta} + k_r(N)^2 N^{-2(1-\beta)}\]
-
 Differentiating with respect to \(u = N - N_m^*\) at the midpoint
 \(u = 0\) (where \(k_i = k_r = g_m/2\)):
-
 \[\frac{\partial V_\beta}{\partial u}\bigg|_{u=0} = -2 g_m (N_m^*)^{-1} \sinh\left(2\left(\beta - \frac{1}{2}\right)\ln N_m^*\right)\]
 
 \begin{itemize}
@@ -1516,12 +1390,9 @@ reflection involution of the Riemann functional equation
 \(\beta = \operatorname{Re}(s)\) as \(\beta \mapsto 1 - \beta\). Define
 the anti-symmetric dual scale defect operator for any real scale
 \(N > 1\):}
-
 \[W(N, \beta) \triangleq N^{-\beta} - N^{-(1-\beta)} = e^{-\beta \ln N} - e^{-(1-\beta)\ln N} = -2 N^{-1/2} \sinh\left(\left(\beta - \frac{1}{2}\right)\ln N\right)\]
-
 \emph{Then for every real scale \(N > 1\), the following four conditions
 are mathematically equivalent:}
-
 \[1 - \beta = \beta \iff W(N, \beta) = 0 \iff \mathcal{E}(N, \beta) = 1 \iff \beta = \frac{1}{2}\]
 
 \emph{Proof (Certified in Lean 4 + Mathlib4 as
@@ -1546,9 +1417,7 @@ Four Differential-Geometric Invariants on
 \emph{Consider the logarithmic phase trajectory \(\tau = \ln N\) on the
 unwrapped Riemannian phase cylinder \(\mathbb{R}^+ \times \mathbb{T}^2\)
 endowed with the metric induced by the dual scaling deformation:}
-
 \[ds^2 = d\tau^2 + e^{2(\beta - 1/2)\tau}\,d\theta_1^2 + d\theta_2^2\]
-
 \emph{Define the four canonical geometric and Lie-algebraic invariants
 of the flow:}
 
@@ -1572,9 +1441,7 @@ of the flow:}
 
 \emph{Then all four invariants vanish simultaneously if and only if the
 trajectory lies on the critical line \(\beta = 1/2\):}
-
 \[\Delta \mathcal{C}(\beta) = 0 \iff K(\beta) = 0 \iff \operatorname{div}(\mathbf{J})(\beta) = 0 \iff \lambda(\beta) = 0 \iff \boxed{\beta = \frac{1}{2}}\]
-
 \emph{Conversely, for every \(\beta \neq 1/2\), the manifold has
 strictly negative sectional curvature \(K(\beta) < 0\) and a strictly
 positive Lyapunov exponent \(\lambda(\beta) = |\beta - 1/2| > 0\).}
@@ -1652,12 +1519,10 @@ integrals \(M_1(f)(n) = \sum_{k=0}^{n-1} f(k)\) and
 \(M_2(f)(n) = \sum_{j=0}^{n-1} M_1(f)(j)\) yields the exact discrete
 Riesz convolution identity (certified in Lean 4 Part IX as
 \texttt{M2\_riesz\_convolution\_identity}):
-
-\[M_2(f)(n) = \sum_{k=0}^{n-1} (n - 1 - k)\,f(k)\]
-
-whose second difference \(\Delta^2 M_2(f)(n) = f(n)\) recovers the local
-impulse while accelerating spectral convergence in Mellin--Perron
-contour integrals to \(\mathcal{O}(|\gamma|^{-3})\).
+\[M_2(f)(n) = \sum_{k=0}^{n-1} (n - 1 - k)\,f(k)\] whose second
+difference \(\Delta^2 M_2(f)(n) = f(n)\) recovers the local impulse
+while accelerating spectral convergence in Mellin--Perron contour
+integrals to \(\mathcal{O}(|\gamma|^{-3})\).
 
 \paragraph{\texorpdfstring{Geodesic Interpretation of the Single
 Remaining Target
@@ -1709,12 +1574,6 @@ In this differential-geometric representation on
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\begin{figure}
-\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 2: Clifford Torus T2 and Compact 5D Manifold M5}]{../figures/fig2_clifford_torus_and_M5.pdf}}
-\caption{Figure 2: Clifford Torus T2 and Compact 5D Manifold M5}
-\end{figure}
-
 \subsection{\texorpdfstring{6. Coupling the Clifford Torus
 \(\mathbb{T}^2\) to the Bohr Torus \(\mathbb{T}^\infty\) and the
 Rational Adele Ring
@@ -1765,12 +1624,11 @@ every zero of \(\zeta(s)\) outside the trivial zeros
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Analytic Continuation of Dirichlet's \(\eta\)-Function):}
   Define the paired alternating Dirichlet series
-
   \[\eta(s) \triangleq \sum_{k=0}^{\infty} \left(\frac{1}{(2k+1)^s} - \frac{1}{(2k+2)^s}\right)\]
-
   By the mean-value bound
   \(\left|(2k+1)^{-s} - (2k+2)^{-s}\right| \le |s|(2k+1)^{-(\operatorname{Re}(s)+1)}\),
   the series converges locally uniformly to a holomorphic function on
@@ -1779,9 +1637,7 @@ every zero of \(\zeta(s)\) outside the trivial zeros
   (\texttt{differentiableOn\_dirichletEta}). By the complex identity
   theorem on the path-connected punctured half-plane
   \(\{s : \operatorname{Re}(s) > 0 \land s \neq 1\}\),
-
   \[\eta(s) = \big(1 - 2^{1-s}\big)\,\zeta(s) \qquad (\operatorname{Re}(s) > 0,\; s \neq 1)\]
-
   (\texttt{dirichletEta\_eq\_mul\_riemannZeta\_of\_re\_pos}).
 \item
   \emph{(Strict Negativity on \((0, 1)\)):} For every real
@@ -1801,7 +1657,6 @@ every zero of \(\zeta(s)\) outside the trivial zeros
   line (\texttt{globalMonopolarBounded\_at\_half}) yields the exact
   biconditional equivalence
   (\texttt{spectralBridge\_iff\_mathlib\_riemannHypothesis}):
-
   \[\texttt{SpectralBridgeTarget (GlobalMonopolarBounded primeGapWeight)} \;\Longleftrightarrow\; \texttt{RiemannHypothesis}\]
 \item
   \emph{(Zero Symmetry Group \& Hardy \(Z(t)\) Bridge):} Directly on
@@ -1827,7 +1682,6 @@ product of unit circles
 (\texttt{OnBohrTorus}), and define the canonical
 \textbf{Archimedean-to-Bohr diagonal geodesic flow}
 \(\Theta_\infty : \mathbb{R} \to \mathbb{T}^\infty\) by:
-
 \[\Theta_\infty(\gamma)(p) \triangleq e^{-i\gamma \ln p} \in S^1_p \qquad (p \in \mathbb{P})\]
 
 \paragraph{\texorpdfstring{Theorem 6.2 (Unique-Factorization Lifting,
@@ -1836,6 +1690,7 @@ Product)}{Theorem 6.2 (Unique-Factorization Lifting, \textbackslash mathbb\{Q\}-
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Exact \(\mathbb{T}^2 \leftrightarrow \mathbb{T}^\infty\)
   Factorization --- \texttt{archimedean\_phasor\_eq\_bohr\_prod}):} For
@@ -1843,7 +1698,6 @@ Product)}{Theorem 6.2 (Unique-Factorization Lifting, \textbackslash mathbb\{Q\}-
   \(s = \beta + i\gamma \in \mathbb{C}\), the Archimedean
   \(\mathbb{T}^2\) phasor factors identically over the finite prime
   coordinates of \(\Theta_\infty(\gamma)\):
-
   \[N^{-(\beta + i\gamma)} = \prod_{p \mid N} \Big(p^{-\beta}\,\Theta_\infty(\gamma)(p)\Big)^{v_p(N)}\]
 \item
   \emph{(Non-Resonance of Prime Frequencies ---
@@ -1884,7 +1738,6 @@ critical line \(\beta = \frac{1}{2}\) is the \textbf{unique} real
 abscissa at which neither the forward \(L^2(\mathbb{T}^\infty)\)
 prime-phase energy nor the functional-dual energy at \(1 - \beta\)
 converges (\texttt{bohr\_L2\_dual\_energy\_critical\_line\_iff}):}
-
 \[\left(\sum_{p \in \mathbb{P}} \big|p^{-(\beta + i\gamma)}\big|^2 = \infty\right) \;\land\; \left(\sum_{p \in \mathbb{P}} \big|p^{-(1-\beta + i\gamma)}\big|^2 = \infty\right) \iff \boxed{\beta = \frac{1}{2}}\]
 
 \emph{Proof:} Since \(|\Theta_\infty(\gamma)(p)| = 1\),
@@ -1917,10 +1770,10 @@ Duality)}{Theorem 6.4 (Adelic Logarithmic Conservation, the Adelic--\textbacksla
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Global Adelic Logarithmic Conservation ---
   \texttt{adelic\_log\_product\_conservation}):} For every \(N \ge 1\),
-
   \[\ln \|N_\infty\|_\infty + \ln \|N_{\text{fin}}\|_{\mathbb{A}_f} = 0\]
 \item
   \emph{(Exact Adelic--\(\mathbb{T}^2\) Bridge Identity ---
@@ -1929,7 +1782,6 @@ Duality)}{Theorem 6.4 (Adelic Logarithmic Conservation, the Adelic--\textbacksla
   monopolar hyperbolic radial drift is \textbf{identically} half the
   scale imbalance between the finite-adelic norm raised to \(1 - \beta\)
   and the Archimedean norm raised to \(-\beta\):
-
   \[N^{-1/2}\sinh\!\left(\left(\beta - \frac{1}{2}\right)\ln N\right) = \frac{1}{2}\Big(\|N_{\text{fin}}\|_{\mathbb{A}_f}^{1-\beta} - \|N_\infty\|_\infty^{-\beta}\Big)\]
 \item
   \emph{(Archimedean Fiber of the Adelic \(\theta\)-Function ---
@@ -1937,10 +1789,8 @@ Duality)}{Theorem 6.4 (Adelic Logarithmic Conservation, the Adelic--\textbacksla
   \(t > 0\), Mathlib4's Jacobi theta function
   \(\theta(\tau) = \sum_{n \in \mathbb{Z}} e^{i\pi n^2 \tau}\) satisfies
   exact modular Poisson duality along the imaginary axis:
-
-  \[\theta\!\left(\frac{i}{t}\right) = \sqrt{t}\;\theta(it)\]
-
-  governing the Archimedean Mellin transform
+  \[\theta\!\left(\frac{i}{t}\right) = \sqrt{t}\;\theta(it)\] governing
+  the Archimedean Mellin transform
   \(\Gamma_\mathbb{R}(s) = \pi^{-s/2}\Gamma(s/2)\) of
   \(\Lambda(s) = \Lambda(1-s)\). \(\blacksquare\)
 \end{enumerate}
@@ -1954,7 +1804,6 @@ Weil's positivity criterion (Weil, 1952), define for any scale
 \(a \in \mathbb{R}\) and ordinate \(\gamma \in \mathbb{R}\) the
 \textbf{anti-symmetric dipolar Weil wavepacket} and its \textbf{paired
 quadratic spectral kernel}:
-
 \[H_{a,\gamma}(z) \triangleq \sin\!\big(a(z - \gamma)\big), \qquad Q_{a,\gamma}(z) \triangleq H_{a,\gamma}(z)\,\overline{H_{a,\gamma}(\bar{z})}\]
 
 \paragraph{Theorem 6.5 (Dipolar Weil Positivity \& Three-Way Master
@@ -1963,6 +1812,7 @@ Mathlib4)}\label{theorem-6.5-dipolar-weil-positivity-three-way-master-equivalenc
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Non-Negativity on the Critical Line ---
   \texttt{dipolarWeilKernel\_critical\_line}):} For every real spectral
@@ -1975,9 +1825,7 @@ Mathlib4)}\label{theorem-6.5-dipolar-weil-positivity-three-way-master-equivalenc
   \texttt{dipolarWeilKernel\_nonneg\_iff\_half}):} At the spectral
   coordinate \(z_\rho = \gamma - i(\beta - \frac{1}{2})\) of any zero
   \(\rho = \beta + i\gamma\),
-
   \[Q_{a,\gamma}\!\left(\gamma - i\!\left(\beta - \frac{1}{2}\right)\right) = -\sinh^2\!\left(a\!\left(\beta - \frac{1}{2}\right)\right)\]
-
   which is purely real, vanishes at \(\beta = 1/2\), and is strictly
   negative for all \(a \neq 0\) and \(\beta \neq 1/2\).
 \item
@@ -1988,7 +1836,6 @@ Mathlib4)}\label{theorem-6.5-dipolar-weil-positivity-three-way-master-equivalenc
   \(\forall \beta, \gamma \in \mathbb{R},\; \operatorname{IsNonTrivialZetaZero}(\beta, \gamma) \implies \forall a \in \mathbb{R},\; \operatorname{Re}\big(Q_{a,\gamma}(\gamma - i(\beta - 1/2))\big) \ge 0\).
   Then the following three propositions are \textbf{100\% logically
   equivalent} in Mathlib4: \(\blacksquare\)
-
   \[\boxed{\texttt{RiemannHypothesis} \;\Longleftrightarrow\; \texttt{SpectralBridgeTarget (GlobalMonopolarBounded primeGapWeight)} \;\Longleftrightarrow\; \texttt{AdelicDipolarWeilPositivity}}\]
 \end{enumerate}
 
@@ -2032,12 +1879,6 @@ modern adelic \(\theta\)-function programs):
 \(\Phi(u)\) of \texttt{completedRiemannZeta₀} and \(\xi(s)\) in
 Mathlib4}{6.5 Exact Past--Future Geodesic Kernel \textbackslash Phi(u) of completedRiemannZeta₀ and \textbackslash xi(s) in Mathlib4}}\label{exact-pastfuture-geodesic-kernel-phiu-of-completedriemannzetaux2080-and-xis-in-mathlib4}
 
-\begin{figure}
-\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 3: Past-Future Geodesic Duality and Adelic Balance}]{../figures/fig3_past_future_xi_duality.pdf}}
-\caption{Figure 3: Past-Future Geodesic Duality and Adelic Balance}
-\end{figure}
-
 Embedding the continuous Mellin time parameter \(t > 0\) along the
 geodesic logarithmic coordinate \(t = e^{2u}\) (\(u > 0\) corresponding
 to the future ray \(t > 1\), \(u = 0\) to the reflection point
@@ -2049,7 +1890,6 @@ theta tail \(\psi(t) \triangleq \sum_{n=1}^\infty e^{-\pi n^2 t}\), the
 symmetrized past--future amplitude
 \(F(u) \triangleq \psi(e^{2u}) e^{u/2}\), and Riemann's Fourier--Laplace
 kernel:
-
 \[\Phi(u) \triangleq F''(u) - \frac{1}{4}F(u) = \sum_{n=1}^\infty \left(4\pi^2 n^4 e^{4u} - 6\pi n^2 e^{2u}\right) e^{\frac{u}{2} - \pi n^2 e^{2u}}\]
 
 \paragraph{\texorpdfstring{Theorem 6.6 (Machine-Verified Past--Future
@@ -2061,6 +1901,7 @@ strictly \texttt{{[}propext,\ Classical.choice,\ Quot.sound{]}}):}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Exact Past--Future Split of \texttt{completedRiemannZeta₀} ---
   \texttt{completedRiemannZeta₀\_eq\_past\_future\_integral},
@@ -2069,7 +1910,6 @@ strictly \texttt{{[}propext,\ Classical.choice,\ Quot.sound{]}}):}
   \(t = 1\), applying the change of variable \(t \mapsto 1/t\) on
   \((0, 1)\), and substituting \(t = e^{2u}\) yields, for every complex
   \(s = \beta + i\gamma \in \mathbb{C}\):
-
   \[\Lambda_0(\beta + i\gamma) = 4 \int_0^\infty \psi(e^{2u}) e^{u/2} \cosh\!\left(u\left(\beta - \frac{1}{2} + i\gamma\right)\right) du\]
 \item
   \emph{(Boundary Derivative \& Global Past--Future Symmetry of
@@ -2093,7 +1933,6 @@ strictly \texttt{{[}propext,\ Classical.choice,\ Quot.sound{]}}):}
   \(B(0) = -F'(0) = +\frac{1}{4}\) and super-exponential decay
   \(B(u) \to 0\) cancels the polar \(+1\) term identically and proves,
   for every \(s = \beta + i\gamma \in \mathbb{C}\):
-
   \[\xi(\beta + i\gamma) = 2 \int_0^\infty \Phi(u) \Big[\cosh\!\left(\left(\beta - \tfrac{1}{2}\right)u\right)\cos(\gamma u) + i\,\sinh\!\left(\left(\beta - \tfrac{1}{2}\right)u\right)\sin(\gamma u)\Big]\,du\]
 \item
   \emph{(Exact Coupled Past--Future Zero System \& Critical-Line Reality
@@ -2105,7 +1944,6 @@ strictly \texttt{{[}propext,\ Classical.choice,\ Quot.sound{]}}):}
   \(\beta + i\gamma\) if and only if \textbf{both} the even
   \(\cosh\)--\(\cos\) integral and the odd \(\sinh\)--\(\sin\) integral
   vanish simultaneously: \(\blacksquare\)
-
   \[\zeta(\beta + i\gamma) = 0 \iff \left(\int_0^\infty \Phi(u)\cosh\!\left(\left(\beta - \tfrac{1}{2}\right)u\right)\cos(\gamma u)\,du = 0\right) \;\land\; \left(\int_0^\infty \Phi(u)\sinh\!\left(\left(\beta - \tfrac{1}{2}\right)u\right)\sin(\gamma u)\,du = 0\right)\]
 \end{enumerate}
 
@@ -2119,6 +1957,7 @@ positivity and non-vanishing theorems are formally certified in
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Strict Non-Vanishing of Finite Euler Products ---
   \texttt{finite\_eulerProduct\_ne\_zero}):} For every cutoff
@@ -2135,7 +1974,6 @@ positivity and non-vanishing theorems are formally certified in
   inequality \(b_{k+1}^2 \le b_k b_{k+2}\) for all \(k \in \mathbb{N}\),
   and defines a positive semi-definite Hankel matrix of \textbf{every
   finite order \(N \in \mathbb{N}\)}:
-
   \[\forall c \in \mathbb{R}^N, \qquad \sum_{i,j=0}^{N-1} c_i c_j\, b_{i+j} = \int_0^\infty \Phi(u)\left(\sum_{i=0}^{N-1} c_i u^{2i}\right)^2 du \ge 0\]
 \item
   \emph{(Route A --- Positive Semi-Definiteness of Finite-Place
@@ -2154,9 +1992,7 @@ To simplify the analytic verification criteria for the critical line
 beyond indirect discrete sums or tempered distributions, define the
 transverse energy potential on the critical strip and its real-valued
 critical-line profile:
-
 \[V(\sigma, \gamma) \triangleq \left\|\xi\!\left(\tfrac{1}{2} + \sigma + i\gamma\right)\right\|^2, \qquad \Xi(\gamma) \triangleq \operatorname{Re}\!\left(\xi\!\left(\tfrac{1}{2} + i\gamma\right)\right) \qquad (\sigma, \gamma \in \mathbb{R}).\]
-
 All properties below are established unconditionally in Lean 4 +
 Mathlib4 (\texttt{XiConvexityLaguerre.lean},
 \texttt{UnconditionalCorridorAndProlate.lean}, and
@@ -2169,6 +2005,7 @@ Corridor)}\label{theorem-6.8-transverse-differential-hierarchy-2d-light-cone-lag
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Symmetries, Stationarity, and Subharmonicity ---
   \texttt{riemannXi\_conj}, \texttt{xiNormSq\_even\_sigma},
@@ -2180,7 +2017,6 @@ Corridor)}\label{theorem-6.8-transverse-differential-hierarchy-2d-light-cone-lag
   derivative vanishes identically along \(\beta = 1/2\)
   (\(\partial_\sigma V(0, \gamma) = 0\;\forall\gamma \in \mathbb{R}\)),
   and \(V\) satisfies the exact subharmonic Laplacian identity:
-
   \[\frac{\partial^2 V}{\partial \sigma^2}(\sigma, \gamma) + \frac{\partial^2 V}{\partial \gamma^2}(\sigma, \gamma) = 4\left\|\xi'\!\left(\tfrac{1}{2} + \sigma + i\gamma\right)\right\|^2 \ge 0.\]
 \item
   \emph{(Critical-Line Hessian = Laguerre Curvature \& 2D Light-Cone
@@ -2191,9 +2027,7 @@ Corridor)}\label{theorem-6.8-transverse-differential-hierarchy-2d-light-cone-lag
   twice Laguerre's expression \(L_1(\Xi)(\gamma)\) (Csordas \&
   Vishnyakova, 2013), together with its exact 2D past--future light-cone
   integral in sum/difference coordinates \((r = u+v,\; w = u-v)\):
-
   \[\left.\frac{\partial^2 V}{\partial \sigma^2}\right|_{\sigma = 0} = 2\Big((\Xi'(\gamma))^2 - \Xi(\gamma)\,\Xi''(\gamma)\Big) = 2\int_0^\infty\!\!\int_0^\infty \Phi(u)\Phi(v)\Big[(u+v)^2\cos(\gamma(u-v)) + (u-v)^2\cos(\gamma(u+v))\Big]\,dv\,du.\]
-
   Consequently, the critical line is automatically a strict convex
   valley (\(\partial_\sigma^2 V(0, \gamma) > 0\)) at every simple
   critical zero
@@ -2220,9 +2054,7 @@ Corridor)}\label{theorem-6.8-transverse-differential-hierarchy-2d-light-cone-lag
   (\(\partial_\sigma^2 V(0, \gamma) \ge 0 \land \partial_\sigma^3 V > 0\)
   on \((0, 1/2) \times \mathbb{R}\)), Mathlib4 certifies the
   unconditional implication chain:
-
   \[\texttt{XiTransverseJerkPos} \;\Longrightarrow\; \texttt{XiTransverseHessianPos} \;\Longrightarrow\; \texttt{XiTransverseForcePos} \;\Longrightarrow\; \texttt{XiModulusStrictMono} \;\Longrightarrow\; \texttt{RiemannHypothesis}.\]
-
   Conversely, for any finite family of real zeros \(\{r_j\}\), the
   squared modulus \(P(\sigma) = \prod_j ((\gamma - r_j)^2 + \sigma^2)\)
   is proved via the Leibniz rule to satisfy
@@ -2259,15 +2091,13 @@ of rectangular complex tori
 self-dual square torus \(\tau = i\) (\(u = 0\)), define the
 Lax--Phillips modular scattering matrix on
 \(\mathbb{H}/\operatorname{SL}_2(\mathbb{Z})\) (Lax \& Phillips, 1976):}
-
-\[\varphi(s) \triangleq \frac{\xi(2s - 1)}{\xi(2s)}.\]
-
-\emph{In Lean 4 + Mathlib4 (\texttt{XiConvexityLaguerre.lean},
-\texttt{0\ sorry},
+\[\varphi(s) \triangleq \frac{\xi(2s - 1)}{\xi(2s)}.\] \emph{In Lean 4 +
+Mathlib4 (\texttt{XiConvexityLaguerre.lean}, \texttt{0\ sorry},
 \texttt{{[}propext,\ Classical.choice,\ Quot.sound{]}}):}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Exact Continuous-Spectrum Unitarity ---
   \texttt{modularScattering\_norm\_on\_half}):}
@@ -2285,7 +2115,6 @@ Lax--Phillips modular scattering matrix on
   \texttt{ModularScatteringPoleFree\ :=\ ∀\ w,\ 1/4\ \textless{}\ w.re\ →\ w.re\ \textless{}\ 1/2\ →\ riemannXi\ (2\ *\ w)\ ≠\ 0},
   the following four global statements are \textbf{100\% logically
   equivalent} in Mathlib4: \(\blacksquare\)
-
   \[\texttt{RiemannHypothesis} \;\Longleftrightarrow\; \texttt{SpectralBridgeTarget} \;\Longleftrightarrow\; \texttt{AdelicDipolarWeilPositivity} \;\Longleftrightarrow\; \texttt{ModularScatteringPoleFree}.\]
 \end{enumerate}
 
@@ -2298,7 +2127,6 @@ differential comparison operator (Connes \& Consani, 2021) and exact
 finite-dimensional algebraic certificates, define on \([-a, a]\)
 (\(a > 0\), \(c \in \mathbb{R}\)) the \textbf{Prolate Spheroidal
 Differential Operator}:
-
 \[H_{\text{prolate}}(a, c, f)(x) \triangleq -\frac{d}{dx}\Big((a^2 - x^2)\,f'(x)\Big) + c^2 x^2 f(x) = -(a^2 - x^2) f''(x) + 2x f'(x) + c^2 x^2 f(x).\]
 
 \paragraph{Theorem 6.10 (Machine-Verified Prolate--Darboux Spectral
@@ -2312,6 +2140,7 @@ Certificates)}\label{theorem-6.10-machine-verified-prolatedarboux-spectral-theor
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Boundary-Free Integration by Parts \& Formal Self-Adjointness
   --- \texttt{prolate\_integration\_by\_parts},
@@ -2319,7 +2148,6 @@ Certificates)}\label{theorem-6.10-machine-verified-prolatedarboux-spectral-theor
   identically at both endpoints \(x = \pm a\), every pair of \(C^2\)
   real functions \(f, g\) satisfies---with \textbf{zero boundary
   conditions}---
-
   \[\int_{-a}^{a} f(x)\,H_{\text{prolate}}(a, c, g)(x)\,dx = \int_{-a}^{a} \Big[(a^2 - x^2)\,f'(x)\,g'(x) + c^2 x^2 f(x)\,g(x)\Big]\,dx = \int_{-a}^{a} H_{\text{prolate}}(a, c, f)(x)\,g(x)\,dx.\]
 \item
   \emph{(Strict Positive-Definiteness, Positive Eigenvalues, \&
@@ -2340,7 +2168,6 @@ Certificates)}\label{theorem-6.10-machine-verified-prolatedarboux-spectral-theor
   Weil--Adelic ground eigenfunction \(v_0^{(L)} > 0\)) and any \(C^2\)
   perturbation \(f\) with \(f(-a) = f(a) = 0\), the effective potential
   \(V_{\text{eff}}(x) = v_0''(x)/v_0(x)\) satisfies
-
   \[\int_{-a}^{a} f(x)\Big(-f''(x) + V_{\text{eff}}(x)\,f(x)\Big)\,dx = \int_{-a}^{a} \left(f'(x) - \frac{v_0'(x)}{v_0(x)} f(x)\right)^2 dx \ge 0.\]
 \item
   \emph{(Exact \(LDL^T\) Cholesky \& Prolate-Comparison Positivity
@@ -2375,9 +2202,7 @@ Certificates)}\label{theorem-6.11-route-a-infinite-dimensional-continuous-weilar
 
 \emph{Define the exact continuous Archimedean Weil spectral weight on
 \(\mathbb{R}\) via Mathlib4's \texttt{Real.eulerMascheroniConstant},}
-
 \[C_\infty \triangleq \gamma_{\text{E}} + \ln(8\pi) + \frac{\pi}{2}, \qquad \psi_{\text{arch}}(t) \triangleq -C_\infty + \sum_{n=0}^\infty \frac{t^2/4}{\big(n + \tfrac{1}{4}\big)\big((n + \tfrac{1}{4})^2 + t^2/4\big)},\]
-
 \emph{and its closed-form one-term plus integral-test lower envelope
 \(\psi_{\text{lb}1}(t) \triangleq -C_\infty + \frac{4t^2}{1/4 + t^2} + \frac{1}{2}\ln\!\left(1 + \frac{4t^2}{25}\right)\).
 For any continuous complex test function
@@ -2390,6 +2215,7 @@ Then in Lean 4 + Mathlib4:}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Exact Spectral Weight Properties \& Antiderivative ---
   \texttt{archimedeanWeilConst\_lt}, \texttt{psiArch\_summable},
@@ -2400,7 +2226,6 @@ Then in Lean 4 + Mathlib4:}
   increasing on \([0, \infty)\), satisfies
   \(\psi_{\text{arch}}(t) \ge \psi_{\text{lb}1}(t)\) everywhere, and its
   cutoff deficit has the exact closed-form antiderivative
-
   \[\int_0^T \big(\psi_{\text{lb}1}(T) - \psi_{\text{lb}1}(t)\big)\,dt = 2\arctan(2T) - \frac{T}{1/4 + T^2} + T - \frac{5}{2}\arctan\!\left(\frac{2T}{5}\right).\]
 \item
   \emph{(Paley--Wiener \(L^2\) Bound \& Polar Even/Odd Decoupling ---
@@ -2421,7 +2246,6 @@ Then in Lean 4 + Mathlib4:}
   with the cutoff estimate at \(T = 30\) yields, \textbf{with zero
   discretization and no finite-basis truncation}, for every
   \(0 < L \le 1/12\) and every continuous \(g\) on \([-L/2, L/2]\):
-
   \[W_{\text{pole}}(g) + \frac{1}{2\pi}\int_{-\infty}^\infty \psi_{\text{arch}}(t)\,\|\widehat{g}(t)\|^2\,dt \ge \frac{1}{10}\,\|g\|_{L^2([-L/2, L/2])}^2 > 0 \qquad (\text{whenever } g \not\equiv 0).\]
 \item
   \emph{(Infinite-Dimensional Schur-Complement \& Bandlimited Prolate
@@ -2449,6 +2273,7 @@ Tube Lemma (Theorem 6.8.4) by explicit rational moment bounds:}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Exact 2D Past--Future Light-Cone Formula \& Algebraic
   Odd-Moment Cancellation ---
@@ -2456,9 +2281,7 @@ Tube Lemma (Theorem 6.8.4) by explicit rational moment bounds:}
   \texttt{xiNormSq\_deriv2\_ge\_moment\_quadratic},
   \texttt{xiCritical\_ge\_moment\_quadratic}):} For every
   \((\sigma, \gamma) \in \mathbb{R}^2\),
-
   \[\frac{\partial^2 V}{\partial \sigma^2}(\sigma, \gamma) = 2\int_0^\infty\!\!\int_0^\infty \Phi(u)\Phi(v)\Big[(u+v)^2\cosh(\sigma(u+v))\cos(\gamma(u-v)) + (u-v)^2\cosh(\sigma(u-v))\cos(\gamma(u+v))\Big]\,dv\,du.\]
-
   Applying \(\cos\theta \ge 1 - \theta^2/2\) triggers the exact
   algebraic factorization
   \((u+v)^2(u-v)^2 = (u^2 - v^2)^2 = u^4 - 2u^2v^2 + v^4\) together with
@@ -2466,9 +2289,7 @@ Tube Lemma (Theorem 6.8.4) by explicit rational moment bounds:}
   \textbf{eliminating all odd moments identically} and yielding
   uniformly for all \(\sigma \in [0, 1/2]\) and
   \(\gamma \in \mathbb{R}\):
-
   \[\frac{\partial^2 V}{\partial \sigma^2}(\sigma, \gamma) \ge 8\,I_0(0)\,I_2(0) - 4\gamma^2\Big(I_0\!\left(\tfrac{1}{2}\right) I_4\!\left(\tfrac{1}{2}\right) - I_2(0)^2\Big), \qquad \Xi(\gamma) \ge 2\,I_0(0) - \gamma^2 I_2(0),\]
-
   where
   \(I_{2k}(\sigma) \triangleq \int_0^\infty u^{2k}\cosh(\sigma u)\Phi(u)\,du\).
 \item
@@ -2487,7 +2308,6 @@ Tube Lemma (Theorem 6.8.4) by explicit rational moment bounds:}
   \(\partial_\sigma^2 V(\sigma, \gamma) > 0\),
   \(\partial_\sigma V(\sigma, \gamma) > 0\) (\(\sigma > 0\)),
   \(\Xi(\gamma) > 0\), and consequently:
-
   \[\forall s \in \mathbb{C}, \qquad 0 < \operatorname{Re}(s) < 1 \;\land\; |\operatorname{Im}(s)| \le \frac{1}{5} \;\Longrightarrow\; \zeta(s) \neq 0. \qquad \blacksquare\]
 \end{enumerate}
 
@@ -2554,15 +2374,14 @@ Positivity)}{Theorem 6.14 (Route A --- Exact Continuous Arithmetic Weil Function
 supported on \([-L/2, L/2]\), define the exact continuous prime-shift
 functional and total arithmetic Weil quadratic functional using
 Mathlib4's \texttt{ArithmeticFunction.vonMangoldt}:}
-
 \[W_{\text{prime}}(L, g) \triangleq 2\sum_{2 \le n \le \lfloor e^L \rfloor} \frac{\Lambda(n)}{\sqrt{n}}\,\operatorname{Re}\!\left(\int_{-L/2 + \ln n}^{L/2} g(u)\,\overline{g(u - \ln n)}\,du\right), \qquad W_{\text{total}}(L, g) \triangleq W_{\text{pole}}(L, g) + W_\infty(L, g) - W_{\text{prime}}(L, g).\]
-
 \emph{Define also the closed-form \(K = 3\) digamma lower envelope
 \(\psi_{\text{lb}3}(t) \triangleq -C_\infty + \frac{4t^2}{1/4 + t^2} + \frac{(4/5)t^2}{25/4 + t^2} + \frac{(4/9)t^2}{81/4 + t^2} + \frac{1}{2}\ln\!\left(1 + \frac{4t^2}{169}\right)\).
 Then in Lean 4 + Mathlib4:}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Exact Zero-Prime Cutoff \& Disjoint-Strip \(1/2\)-Factor Shift
   Bound --- \texttt{weilPrime\_eq\_zero\_of\_le\_log\_two},
@@ -2574,9 +2393,7 @@ Then in Lean 4 + Mathlib4:}
   \(\delta \in [L/2, L]\), the strips \([-L/2, L/2 - \delta]\) and
   \([-L/2 + \delta, L/2]\) are disjoint, cutting the standard
   Cauchy--Schwarz overlap bound cleanly in half via AM--GM:
-
   \[\left|\operatorname{Re}\int_{-L/2 + \delta}^{L/2} g(u)\,\overline{g(u - \delta)}\,du\right| \le \frac{1}{2}\int_{-L/2}^{L/2} \|g(u)\|^2\,du \qquad (L/2 \le \delta \le L).\]
-
   Consequently, throughout the entire single-prime regime
   \(\ln 2 < L < \ln 3\) (and indeed for the \(p = 2\) term on all
   \(L \in (\ln 2, \ln 4]\)), the prime functional obeys the sharp
@@ -2596,7 +2413,6 @@ Then in Lean 4 + Mathlib4:}
   \(T = 25\) certifies \textbf{with zero discretization} for all
   \(0 < L \le 1/8\) (\(1.5\times\) wider than Theorem 6.11.3) and every
   continuous \(g\) on \([-L/2, L/2]\):
-
   \[W_{\text{total}}(L, g) \ge \frac{1}{20}\,\|g\|_{L^2([-L/2, L/2])}^2 > 0 \qquad (\text{whenever } g \not\equiv 0).\]
 \item
   \emph{(Prime-Active Infinite-Dimensional Hilbert Schur Complement ---
@@ -2627,6 +2443,7 @@ establishes unconditionally:}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Spectral-Flow Concavity \& Convexity of the Positivity Coupling
   Set --- \texttt{spectral\_flow\_min\_concave},
@@ -2646,9 +2463,7 @@ establishes unconditionally:}
   \(\eta \ge 0\) restoring global positivity \(Q_\eta \ge 0\) forces
   \(Q_{\text{prime}}(v_-) < 0\) and traps \(\eta\) strictly inside the
   two-sided pinch:
-
   \[\frac{Q_{\text{arch}}(v_-)}{Q_{\text{prime}}(v_-)} \;\le\; \eta \;\le\; \frac{Q_{\text{arch}}(v_+)}{Q_{\text{prime}}(v_+)}.\]
-
   In particular, positivity of the full Weil form (\(\eta = 1\)) cannot
   arise from any positive-definite norm bound on \(W_{\text{prime}}\):
   the indefinite prime operator must cancel every negative Archimedean
@@ -2678,6 +2493,7 @@ hierarchy (Theorems 6.8 and 6.13):}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Exact Closed-Form Boundary Moment \& Antitonicity of \(\Phi\)
   --- \texttt{integral\_phi\_cosh\_half\_eq\_quarter},
@@ -2685,9 +2501,7 @@ hierarchy (Theorems 6.8 and 6.13):}
   \texttt{riemannXi\_re\_im\_pastFuture\_phi} at \(s = 1\)
   (\(\xi(1) = 1/2 = 2 I_0(1/2)\)) proves the \textbf{exact closed-form
   identity}
-
   \[I_0\!\left(\tfrac{1}{2}\right) = \int_0^\infty \Phi(u)\cosh\!\left(\tfrac{u}{2}\right) du = \frac{1}{4}\]
-
   with zero approximation loss. Furthermore, differentiating
   term-by-term shows that every summand \(\Phi_n(u)\) satisfies
   \(\Phi_n'(u) = X(-8X^2 + 30X - 15)\theta_n(u) \le 0\) whenever
@@ -2709,7 +2523,6 @@ hierarchy (Theorems 6.8 and 6.13):}
   \([0, 1/2] \times [-2, 2]\), \(\partial_\sigma V(\sigma, \gamma) > 0\)
   on \((0, 1/2] \times [-2, 2]\), \(\Xi(\gamma) > 0\) for all
   \(|\gamma| \le 4\), and directly on Mathlib4's \texttt{riemannZeta}:
-
   \[\forall s \in \mathbb{C}, \qquad 0 < \operatorname{Re}(s) < 1 \;\land\; |\operatorname{Im}(s)| \le 2 \;\Longrightarrow\; \zeta(s) \neq 0.\]
 \item
   \emph{(Sharp Hyperbolic-Type Decay \& Logarithmic Potential Force
@@ -2764,15 +2577,14 @@ Then in Lean 4 + Mathlib4
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Unit-Circle Complex Taylor Remainder \& Moment-Orthogonal
   Fourier Suppression --- \texttt{norm\_exp\_neg\_I\_sub\_taylor\_le},
   \texttt{exists\_pow\_div\_factorial\_lt},
   \texttt{compactFourier\_norm\_sq\_le\_of\_moment\_orthog}):} For every
   \(N \in \mathbb{N}\) and \(x \in \mathbb{R}\),
-
   \[\left\|e^{-ix} - \sum_{m=0}^{N-1} \frac{(-ix)^m}{m!}\right\| \le \frac{|x|^N}{N!}.\]
-
   Consequently, whenever a continuous function
   \(g : \mathbb{R} \to \mathbb{C}\) on \([-L/2, L/2]\) is orthogonal to
   the finite polynomial subspace
@@ -2780,7 +2592,6 @@ Then in Lean 4 + Mathlib4
   (\(\int_{-L/2}^{L/2} g(u)\,u^m\,du = 0\) for all \(m < N\)), its
   compact Fourier transform is super-exponentially suppressed on every
   low-frequency band \(|t| \le T\):
-
   \[\|\widehat{g}(t)\|^2 \le L\left(\frac{(L T / 2)^N}{N!}\right)^2 \int_{-L/2}^{L/2} \|g(u)\|^2\,du \qquad (|t| \le T).\]
 \item
   \emph{(Refined Split Prime-Shift Bound ---
@@ -2801,10 +2612,8 @@ Then in Lean 4 + Mathlib4
   and \textbf{every coercivity level \(c \in \mathbb{R}\)}, there exists
   an explicit finite codimension \(N \in \mathbb{N}\) such that every
   continuous \(g\) orthogonal to \(V_N\) obeying Plancherel satisfies:
-
-  \[W_{\text{total}}(L, g) \ge c \int_{-L/2}^{L/2} \|g(u)\|^2\,du,\]
-
-  and in particular \(W_{\text{total}}(L, g) > 0\) whenever
+  \[W_{\text{total}}(L, g) \ge c \int_{-L/2}^{L/2} \|g(u)\|^2\,du,\] and
+  in particular \(W_{\text{total}}(L, g) > 0\) whenever
   \(\|g\|_{L^2} > 0\). This proves unconditionally with zero
   discretization that the essential high-frequency spectrum of the full
   arithmetic Weil operator is \(+\infty\) for \textbf{every} \(L > 0\),
@@ -2821,14 +2630,13 @@ Detection)}{Theorem 6.18 (Spectral Resolvent \textbackslash mathcal\{R\}\_\textb
 \emph{Define the spectral resolvent of Mathlib4's completed Xi function
 on the upper half-plane
 \(\mathbb{H} = \{z = \gamma + i\sigma : \sigma > 0\}\) by:}
-
 \[\mathcal{R}_\xi(z) \triangleq i\,\frac{\xi'}{\xi}\!\left(\frac{1}{2} - i z\right).\]
-
 \emph{Then in Lean 4 + Mathlib4
 (\texttt{UniversalWeilAndHerglotzResolvent.lean}):}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Exact Logarithmic-Force \& Cauchy--Riemann Phase-Derivative
   Duality --- \texttt{xiResolvent\_im\_eq\_logForce\_half},
@@ -2836,9 +2644,7 @@ on the upper half-plane
   \texttt{riemannHypothesis\_of\_xiResolventHerglotz}):} At every point
   \(z = \gamma + i\sigma\) where
   \(\xi(\frac{1}{2} + \sigma + i\gamma) \neq 0\),
-
   \[\operatorname{Im}\mathcal{R}_\xi(\gamma + i\sigma) = \operatorname{Re}\!\left(\frac{\xi'}{\xi}\!\left(\frac{1}{2} + \sigma + i\gamma\right)\right) = \frac{1}{2}\,\partial_\sigma\ln V(\sigma, \gamma) = \partial_\gamma \Theta(\sigma, \gamma),\]
-
   where
   \(\partial_\gamma \Theta \triangleq \frac{\operatorname{Re}(\xi)\,\partial_\gamma\operatorname{Im}(\xi) - \operatorname{Im}(\xi)\,\partial_\gamma\operatorname{Re}(\xi)}{\|\xi\|^2}\)
   is the exact unwrapped phase derivative along the vertical line
@@ -2860,6 +2666,7 @@ on the upper half-plane
   \(c \in \mathbb{C}^n\):
 
   \begin{itemize}
+  \tightlist
   \item
     Herglotz positivity \(\operatorname{Im} G(z) > 0\) and exact
     \textbf{Schwarz--Pick hyperbolic contraction}
@@ -2867,12 +2674,10 @@ on the upper half-plane
   \item
     \textbf{All-order Hermitian Pick--Nevanlinna Matrix PSD} (Pick,
     1916; Herglotz, 1911):
-
     \[\operatorname{Re}\sum_{j, k} \overline{c_j}\,c_k\,\frac{G(z_j) - \overline{G(z_k)}}{z_j - \overline{z_k}} = \sum_{m \in I} w_m\left\|\sum_j \frac{c_j}{\gamma_m - z_j}\right\|^2 \ge 0;\]
   \item
     \textbf{Exact Stieltjes--Perron Integrated Density of States (IDOS)
     Integral} (Stieltjes, 1894):
-
     \[\frac{1}{\pi}\int_{-\infty}^\infty \operatorname{Im} G(\gamma + i\sigma)\,d\gamma = \sum_{m \in I} w_m \qquad (\forall \sigma > 0).\]
   \end{itemize}
 \item
@@ -2890,7 +2695,6 @@ on the upper half-plane
   \(\operatorname{Im} G_{\text{off}} > 0\) and \(m_2 > 0\) are blind)}
   it strictly violates Schwarz--Pick hyperbolic contraction with the
   exact ratio:
-
   \[\frac{\sigma\,\|G_{\text{off}}'(\gamma_0 + i\sigma)\|}{\operatorname{Im} G_{\text{off}}(\gamma_0 + i\sigma)} = \frac{\sigma^2 + \delta^2}{\sigma^2 - \delta^2} > 1 \qquad (\forall \sigma > \delta). \qquad \blacksquare\]
 \end{enumerate}
 
@@ -2905,17 +2709,16 @@ all-order light-cone and angular-coordinate formalization of Route B:}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(All-Order 2D Light-Cone Parity Separation Identity ---
   \texttt{lightCone\_even\_power\_parity\_identity}):} Generalizing
   Theorem 6.12.1's \(k = 1\) identity to every even order
-  \(2k \in 2\mathbb{N}\), \[\begin{aligned}
-      &(u + v)^2 (u - v)^{2k}\cosh(\sigma(u + v)) + (u - v)^2 (u + v)^{2k}\cosh(\sigma(u - v)) \\
-      &\quad = \Big[(u + v)^2(u - v)^{2k} + (u - v)^2(u + v)^{2k}\Big]\cosh(\sigma u)\cosh(\sigma v) + \Big[(u + v)^2(u - v)^{2k} - (u - v)^2(u + v)^{2k}\Big]\sinh(\sigma u)\sinh(\sigma v),
-      \end{aligned}\] reducing every Taylor coefficient
-  \(\mu_{2k}(\sigma)\) of \(m_2(\sigma, \gamma)\) identically to a
-  finite bilinear combination of 1D \(\cosh\)- and \(\sinh\)-moments of
-  \(\Phi(u)\).
+  \(2k \in 2\mathbb{N}\),
+  \[(u + v)^2 (u - v)^{2k}\cosh(\sigma(u + v)) + (u - v)^2 (u + v)^{2k}\cosh(\sigma(u - v)) = \Big[(u + v)^2(u - v)^{2k} + (u - v)^2(u + v)^{2k}\Big]\cosh(\sigma u)\cosh(\sigma v) + \Big[(u + v)^2(u - v)^{2k} - (u - v)^2(u + v)^{2k}\Big]\sinh(\sigma u)\sinh(\sigma v),\]
+  reducing every Taylor coefficient \(\mu_{2k}(\sigma)\) of
+  \(m_2(\sigma, \gamma)\) identically to a finite bilinear combination
+  of 1D \(\cosh\)- and \(\sinh\)-moments of \(\Phi(u)\).
 \item
   \emph{(Local RH \& Strict Zero-Simplicity Theorem ---
   \texttt{riemannHypothesis\_local\_and\_simple\_of\_hessianPos}):} For
@@ -2948,9 +2751,7 @@ all-order light-cone and angular-coordinate formalization of Route B:}
   maps functional reflection cleanly to
   \(\beta(\pi - \theta) = 1 - \beta(\theta)\), carries the exact
   positive-definite kinetic barrier
-
   \[\frac{1}{2\beta(\theta)(1 - \beta(\theta))} = \frac{2}{\sin^2\theta} \ge 2 \qquad (\text{uniquely minimized at } \theta = \tfrac{\pi}{2} \iff \beta = \tfrac{1}{2}),\]
-
   satisfies
   \(\partial_\theta V(\frac{1}{2}\cos\theta, \gamma) = -\frac{1}{2}\sin\theta\,\partial_\sigma V(\frac{1}{2}\cos\theta, \gamma)\),
   and yields an unconditional angular-descent reduction
@@ -2993,6 +2794,7 @@ Then in Lean 4 + Mathlib4
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Exact Schwarz Conjugation, Boundary Unitarity, \& Potential
   Duality --- \texttt{xiShiftE\_schwarz\_and\_boundary\_unitary}):} For
@@ -3000,7 +2802,6 @@ Then in Lean 4 + Mathlib4
   \(E_\alpha^{\#}(z) = \overline{E_\alpha(\bar{z})} = \xi(\frac{1}{2} - \alpha - iz)\),
   \(\|S_\alpha(\gamma)\| = 1\) identically on \(\mathbb{R}\) wherever
   \(E_\alpha(\gamma) \neq 0\), and at \(z = \gamma + i\sigma\):
-
   \[\|E_\alpha(\gamma + i\sigma)\|^2 = V(\alpha + \sigma, \gamma), \qquad \|E_\alpha^{\#}(\gamma + i\sigma)\|^2 = V(\alpha - \sigma, \gamma).\]
 \item
   \emph{(Exact Cayley--Schur Equivalence \& All-Order Pick--Schur
@@ -3012,9 +2813,7 @@ Then in Lean 4 + Mathlib4
   \(\|w\| < 1 \iff \operatorname{Im}\big(i\frac{1 - w}{1 + w}\big) > 0\).
   Moreover, for any \(n \in \mathbb{N}\) and
   \(\tilde{c}_j \triangleq c_j / (1 + S_j)\),
-
   \[\sum_{j,k=1}^n c_j\,\overline{c_k}\,\frac{M_j - \overline{M_k}}{z_j - \overline{z_k}} = 2\sum_{j,k=1}^n \tilde{c}_j\,\overline{\tilde{c}_k}\,\frac{1 - S_j\overline{S_k}}{-i(z_j - \overline{z_k})},\]
-
   proving that the \(n \times n\) Herglotz--Pick matrix of \(M_\alpha\)
   is positive semi-definite if and only if the \(n \times n\)
   Schur--Pick matrix of \(S_\alpha\) is positive semi-definite.
@@ -3070,12 +2869,12 @@ Mathlib4 (\texttt{HermiteBiehlerHomotopyAndWeilPick.lean}):}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Exact Laplace--Fourier \& Cross-Correlation Kernels ---
   \texttt{causalWavelet\_fourier\_eq\_resolvent\_kernel},
   \texttt{causalWavelet\_autocorrelation\_eq}):} For every
   \(z, z_1, z_2 \in \mathbb{H}\), \(t \in \mathbb{R}\), and \(u \ge 0\),
-
   \[\int_0^\infty g_z(u)\,e^{-itu}\,du = \frac{-i}{t - z}, \qquad \int_0^\infty \overline{g_{z_1}(v)}\,g_{z_2}(v + u)\,dv = \frac{i}{z_2 - \overline{z_1}}\,e^{iz_2 u}.\]
 \item
   \emph{(Exact Causal Wavelet Weil--Pick Unification Identity ---
@@ -3087,9 +2886,7 @@ Mathlib4 (\texttt{HermiteBiehlerHomotopyAndWeilPick.lean}):}
   \(g(u) = \sum_{j=1}^n c_j\,g_{z_j}(u)\) equals \textbf{identically}
   the Hermitian Pick--Nevanlinna quadratic form of the resolvent
   \(G(z) = \sum_{m \in I} \frac{w_m}{\gamma_m - z}\):
-
   \[\sum_{m \in I} w_m \left\|\sum_{j=1}^n c_j \int_0^\infty g_{z_j}(u)\,e^{-i\gamma_m u}\,du\right\|^2 = \operatorname{Re}\sum_{j,k=1}^n \overline{c_j}\,c_k\,\frac{G(z_k) - \overline{G(z_j)}}{z_k - \overline{z_j}}.\]
-
   Thus Route A (Weil positivity on compactly supported test functions)
   and Route B (Hermitian Pick--Nevanlinna positivity of the spectral
   resolvent) are exact restrictions of the same global quadratic form to
@@ -3107,6 +2904,7 @@ unconditionally:}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Exact Continuous Even--Odd Decoupling of \(W_{\text{total}}\)
   for ALL \(L > 0\) --- \texttt{weilTotal\_even\_odd\_decouple}):} For
@@ -3115,7 +2913,6 @@ unconditionally:}
   continuous odd \(g_o\) obeying Archimedean integrability, the pole,
   Archimedean, and prime-shift functionals all decouple orthogonally
   without remainder:
-
   \[W_{\text{total}}(L, g_e + g_o) = W_{\text{total}}(L, g_e) + W_{\text{total}}(L, g_o).\]
 \item
   \emph{(Sharp Parity Fourier Suppression \& Wider Zero-Discretization
@@ -3180,6 +2977,7 @@ Then unconditionally in Lean 4 + Mathlib4:}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Exact Bijection \& Derivatives --- \texttt{tanh\_abs\_lt\_one},
   \texttt{artanh\_tanh\_eq}, \texttt{tanh\_artanh\_eq},
@@ -3195,13 +2993,11 @@ Then unconditionally in Lean 4 + Mathlib4:}
   \texttt{artanh\_mul\_sub\_sq\_ge\_quartic},
   \texttt{binEntropy\_sub\_half\_sq\_ge\_quartic}):} For every
   \(x \in (-1, 1)\),
-
   \[x\operatorname{artanh}(x) - x^2 \ge \frac{x^4}{3}, \qquad \Phi_{\text{ent}}(x) - \frac{x^2}{2} \ge \frac{x^4}{12}.\]
 \item
   \emph{(Exact \(1\)-Strong Bregman Convexity ---
   \texttt{binEntropy\_bregman\_ge\_half\_sq}):} For every
   \(x, y \in (-1, 1)\),
-
   \[\Phi_{\text{ent}}(x) - \Phi_{\text{ent}}(y) - \operatorname{artanh}(y)(x - y) \ge \frac{1}{2}(x - y)^2. \quad \blacksquare\]
 \end{enumerate}
 
@@ -3217,15 +3013,14 @@ the following hold unconditionally in Lean 4 + Mathlib4:}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Exact Discrete Lyapunov Descent \& Period-2 Exclusion ---
   \texttt{universalSolver\_exact\_lyapunov\_descent}):} For every
   symmetric PSD coupling \(Q \succeq 0\) and every state
   \(s \in (-1, 1)^N\), one synchronous update \(s' = \tanh(Q s)\)
   satisfies
-
   \[\mathcal{L}_Q(s') + \frac{1}{2}(s' - s)^T Q(s' - s) + \frac{1}{2}\|s' - s\|_2^2 \le \mathcal{L}_Q(s).\]
-
   In particular, \(\mathcal{L}_Q\) decreases strictly along every
   non-stationary step and admits no period-\(2\) limit cycles.
 \item
@@ -3234,19 +3029,16 @@ the following hold unconditionally in Lean 4 + Mathlib4:}
   \texttt{universalSolver\_neg\_witness\_of\_nonzero\_fixedPoint},
   \texttt{universalSolver\_unique\_zero\_of\_psd}):} Every fixed point
   \(s = \tanh\big((I - \frac{1}{\mu}W)s\big)\) obeys
-
-  \[s^T W s \le -\frac{\mu}{3}\sum_{i=1}^N s_i^4.\]
-
-  Consequently, any non-zero fixed point (\(s \neq 0\)) certifies
-  \(s^T W s < 0\) with zero false positives, whereas \(W \succeq 0\)
-  forces \(\mathcal{L}_Q(s) \ge \frac{1}{12}\sum_{i=1}^N s_i^4 > 0\) on
+  \[s^T W s \le -\frac{\mu}{3}\sum_{i=1}^N s_i^4.\] Consequently, any
+  non-zero fixed point (\(s \neq 0\)) certifies \(s^T W s < 0\) with
+  zero false positives, whereas \(W \succeq 0\) forces
+  \(\mathcal{L}_Q(s) \ge \frac{1}{12}\sum_{i=1}^N s_i^4 > 0\) on
   \((-1, 1)^N \setminus \{0\}\) and makes \(s = 0\) the unique fixed
   point.
 \item
   \emph{(Exact Biconditional Phase-Transition Equivalence ---
   \texttt{universalSolver\_psd\_iff\_freeEnergy\_nonneg}):} For every
   matrix \(W\) and every \(\mu > 0\),
-
   \[\big(\forall v \in \mathbb{R}^N,\; v^T W v \ge 0\big) \iff \big(\forall s \in (-1, 1)^N,\; \mathcal{L}_{I - (1/\mu)W}(s) \ge 0\big).\]
 \item
   \emph{(Adaptive Resolvent--Universal Preconditioner ---
@@ -3264,9 +3056,7 @@ the following hold unconditionally in Lean 4 + Mathlib4:}
   \(s = \tanh(\delta u)\), the resolvent-mapped vector
   \(u = (W + \delta I)^{-1} s\) obeys the amplified strict negativity
   certificate
-
   \[u^T W u \le -\frac{1}{\delta}\|W u\|_2^2 - \frac{1}{3\delta}\sum_{i=1}^N s_i^4.\]
-
   Thus \(W \succeq 0\) enforces \(s = u = 0\) uniquely for every
   \(\delta > 0\), while any non-zero fixed point certifies
   \(u^T W u < 0\). \(\blacksquare\)
@@ -3281,6 +3071,7 @@ Equivalence)}{Theorem 6.25 (Exact All-Primes vonMangoldt Resolvent Identity and 
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Exact All-Primes \texttt{vonMangoldt} Resolvent Bridge on
   \(\operatorname{Im}(z) > 1/2\) ---
@@ -3291,7 +3082,6 @@ Equivalence)}{Theorem 6.25 (Exact All-Primes vonMangoldt Resolvent Identity and 
   \texttt{LSeries\ ↗ArithmeticFunction.vonMangoldt} and
   \texttt{Complex.digamma} connect all infinitely many primes directly
   to the spectral resolvent:
-
   \[\mathcal{R}_\xi(z) = i\left(\frac{1}{s} + \frac{1}{s - 1} - \frac{1}{2}\ln\pi + \frac{1}{2}\psi\!\left(\frac{s}{2}\right) - \sum_{n=1}^\infty \frac{\Lambda(n)}{n^s}\right).\]
 \item
   \emph{(Real-Lifted Hermitian Pick Equivalence ---
@@ -3304,9 +3094,7 @@ Equivalence)}{Theorem 6.25 (Exact All-Primes vonMangoldt Resolvent Identity and 
   \(\widetilde{P} = \begin{pmatrix} \operatorname{Re} P & -\operatorname{Im} P \\ \operatorname{Im} P & \operatorname{Re} P \end{pmatrix}\),
   the following three conditions are \textbf{100\% logically equivalent}
   for every \(\mu > 0\):
-
   \[P \succeq_{\text{Herm}} 0 \iff \widetilde{P} \succeq_{\mathbb{R}} 0 \iff \forall s \in (-1, 1)^{2n},\; \mathcal{L}_{I - (1/\mu)\widetilde{P}}(s) \ge 0.\]
-
   \emph{Epistemological boundary:} Theorems 6.23--6.25 establish an
   exact, non-perturbative, Lyapunov-monotone phase-transition oracle for
   \textbf{every} finite-dimensional Weil truncation \(W^{(L)}\) and
@@ -3347,6 +3135,7 @@ Necessity)}\label{theorem-6.26-route-a-global-archimedean-upper-bound-finite-pri
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Global Archimedean Upper Bound ---
   \texttt{archimedeanWeilConst\_gt\_four},
@@ -3354,7 +3143,6 @@ Necessity)}\label{theorem-6.26-route-a-global-archimedean-upper-bound-finite-pri
   \(4 < C_\infty = \gamma_{\text{E}} + \ln(8\pi) + \frac{\pi}{2}\), and
   the Archimedean spectral symbol satisfies the global quadratic
   envelope
-
   \[\psi_{\text{arch}}(t) = -C_\infty + \sum_{n=0}^\infty \frac{t^2/4}{(n + 1/4)\big((n + 1/4)^2 + t^2/4\big)} \le \frac{t^2}{2} \qquad (\forall t \in \mathbb{R}).\]
 \item
   \emph{(Exact Odd Dirichlet Mode Pole and Universal Archimedean Ceiling
@@ -3365,15 +3153,10 @@ Necessity)}\label{theorem-6.26-route-a-global-archimedean-upper-bound-finite-pri
   explicit continuous odd Dirichlet mode \(g_L(x) = \sin(2\pi x / L)\)
   on \([-L/2, L/2]\) satisfies \(\|g_L\|_{L^2}^2 = L/2\), has exact
   Fourier modulus
-
   \[\left|\widehat{g}_L(t)\right| = \left|\frac{4\pi L \sin(Lt/2)}{4\pi^2 - L^2 t^2}\right| \qquad \left(t \neq \pm \frac{2\pi}{L}\right),\]
-
   yields the exact exponentially negative pole quadratic form
-
   \[W_{\text{pole}}(L, g_L) = -\frac{32\pi^2 L^2}{(L^2/4 + 4\pi^2)^2}\sinh^2\!\left(\frac{L}{4}\right) < 0,\]
-
   and satisfies the universal vanishing-Rayleigh Archimedean ceiling
-
   \[W_\infty(L, g_L) = \frac{1}{2\pi}\int_{-\infty}^{\infty} \psi_{\text{arch}}(t)\left|\widehat{g}_L(t)\right|^2 dt \le \frac{90}{L} = \frac{180}{L^2}\,\|g_L\|_{L^2}^2.\]
 \item
   \emph{(Route A Finite-Prime Impossibility Wall ---
@@ -3386,9 +3169,7 @@ Necessity)}\label{theorem-6.26-route-a-global-archimedean-upper-bound-finite-pri
   \(L_0 = \max\!\big(100,\, M(N_{\max}) + 1000\big) > 0\) (where
   \(M(N_{\max}) = 2\sum_{n=2}^{N_{\max}} \Lambda(n)/\sqrt{n}\)) such
   that for \textbf{every} \(L \ge L_0\):
-
   \[W_{\text{pole}}(L, g_L) + W_\infty(L, g_L) - W_{\text{prime}, \le N_{\max}}(L, g_L) < 0.\]
-
   Hence \textbf{no} finite subset of primes and \textbf{no} bounded-norm
   perturbation of the Archimedean operator can ever sustain Weil
   positivity globally across all horizons \(L > 0\).
@@ -3399,9 +3180,7 @@ Necessity)}\label{theorem-6.26-route-a-global-archimedean-upper-bound-finite-pri
   functional \(W_{\text{total}}(L, g_L) \ge 0\) unconditionally forces
   the infinite \texttt{vonMangoldt} prime-shift operator to deliver
   exponentially growing negative cancellation compensating the pole:
-
   \[-\frac{W_{\text{prime}}(L, g_L)}{\|g_L\|_{L^2}^2} \ge \frac{64\pi^2 L}{(L^2/4 + 4\pi^2)^2}\sinh^2\!\left(\frac{L}{4}\right) - \frac{180}{L^2} \sim \frac{16\pi^2}{L^3}\,e^{L/2}.\]
-
   Analytically, this is the exact operator reflection of the Prime
   Number Theorem: the macro-term \(dx\) in
   \(d\psi(x) = dx + d(\psi(x) - x)\) cancels the pole density
@@ -3419,17 +3198,15 @@ Contraction)}\label{theorem-6.27-route-b-exact-schurpotential-modulus-biconditio
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Exact Hermite--Biehler Schur Modulus = Transverse Potential
   Ratio --- \texttt{xiSchur\_norm\_sq\_eq\_xiNormSq\_ratio}):} For every
   \(\alpha, \sigma, \gamma \in \mathbb{R}\), the shifted
   Hermite--Biehler pair \(E_\alpha(z) = \xi(1/2 + \alpha - iz)\) and
   \(E_\alpha^{\#}(z) = \xi(1/2 + \alpha + iz)\) satisfies identically
-
   \[\|E_\alpha^{\#}(\gamma + i\sigma)\|^2 = V(|\sigma - \alpha|,\, \gamma), \qquad \|E_\alpha(\gamma + i\sigma)\|^2 = V(\sigma + \alpha,\, \gamma),\]
-
   and hence whenever \(E_\alpha(\gamma + i\sigma) \neq 0\):
-
   \[\|S_\alpha(\gamma + i\sigma)\|^2 = \frac{V(|\sigma - \alpha|,\, \gamma)}{V(\sigma + \alpha,\, \gamma)}.\]
 \item
   \emph{(Exact Global Biconditional Equivalence ---
@@ -3441,7 +3218,6 @@ Contraction)}\label{theorem-6.27-route-b-exact-schurpotential-modulus-biconditio
   \(\gamma \in \mathbb{R}\) (with explicit midpoint inversion
   \(\alpha = (s_2 - s_1)/2\), \(\sigma = (s_2 + s_1)/2\)), and implies
   Mathlib4's official \texttt{RiemannHypothesis}:
-
   \[\Big(\forall \alpha > 0,\, \forall \sigma > 0,\, \forall \gamma \in \mathbb{R},\; \|E_\alpha^{\#}(\gamma + i\sigma)\| < \|E_\alpha(\gamma + i\sigma)\|\Big) \iff \Big(\forall \gamma \in \mathbb{R},\; \operatorname{StrictMonoOn}\big(V(\cdot, \gamma),\, [0, \infty)\big)\Big) \implies \mathrm{RH}.\]
 \item
   \emph{(Exact de Branges Boundary Phase-Velocity Closed Loop on
@@ -3456,7 +3232,6 @@ Contraction)}\label{theorem-6.27-route-b-exact-schurpotential-modulus-biconditio
   modulus, de Branges boundary phase velocity \(\phi_\alpha'(\gamma)\),
   spectral resolvent \(\mathcal{R}_\xi\), and integrated density of
   states):
-
   \[\operatorname{logDeriv} S_\alpha(\gamma) = i \cdot 2\operatorname{Im}\mathcal{R}_\xi(\gamma + i\alpha) = i\,\partial_\sigma\ln V(\alpha, \gamma).\]
 \item
   \emph{(Unconditional Constructive Corridor Herglotz Positivity, Schur
@@ -3489,69 +3264,49 @@ Theorem)}\label{theorem-6.28-route-b-exact-log-concave-decreasing-kernel-wall-no
 (\texttt{RouteABLimitBarriersAndDeBrangesSynthesis.lean}):}
 
 Consider the explicit elementary kernel
-
 \[K_{\text{wall}}(u) \triangleq (5 + 2u^2 + u^4)\,e^{-u^2} \qquad (u \in \mathbb{R}).\]
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\item
-  \emph{(Every Standard Analytic Kernel Property Holds Globally ---
-  \texttt{wallKernel\_pos\_even\_antitone\_logConcave},
-  \texttt{wallKernel\_hankel\_psd}):} \(K_{\text{wall}}\) is strictly
-  positive (\(K_{\text{wall}}(u) > 0\)), even
-  (\(K_{\text{wall}}(-u) = K_{\text{wall}}(u)\)), \(C^\infty\),
-  \textbf{strictly decreasing} on \([0, \infty)\)
-  (\(K_{\text{wall}}'(u) = -2u(3 + u^4)e^{-u^2} < 0\) for \(u > 0\)),
-  \textbf{strictly log-concave on ALL of \(\mathbb{R}\)}:
-
-  \[\frac{d^2}{du^2}\ln K_{\text{wall}}(u) = \frac{-28 - 2(1 - 3u^2)^2 - 14u^4 - 12u^6 - 2u^8}{(5 + 2u^2 + u^4)^2} \le -\frac{28}{(5 + 2u^2 + u^4)^2} < 0 \qquad (\forall u \in \mathbb{R}),\]
-
-  super-exponentially decaying (\(\mathcal{O}(u^4 e^{-u^2})\)), and
-  possesses \textbf{all-order positive semi-definite
-  Stieltjes--Hamburger Hankel matrices}
-  \(\sum_{i,j} c_i c_j \int_0^\infty u^{2(i+j)} K_{\text{wall}}(u)\,du \ge 0\)
-  for every \(N \in \mathbb{N}\) and every \(c \in \mathbb{R}^N\).
-\item
-  \emph{(Exact Closed-Form Fourier--Laplace Transform ---
-  \texttt{wallKernel\_fourierLaplace\_exact}):} For every
-  \(z \in \mathbb{C}\),
-
-  \[F_{\text{wall}}(z) \triangleq \int_{-\infty}^{\infty} K_{\text{wall}}(u)\,e^{izu}\,du = \sqrt{\pi}\,e^{-z^2/4}\!\left(\frac{z^4}{16} - \frac{5z^2}{4} + \frac{27}{4}\right).\]
-\item
-  \emph{(Strict Positivity on \(\mathbb{R}\), Explicit Off-Line Complex
-  Zero, and Exact Laguerre Violation ---
-  \texttt{wallKernel\_real\_pos\_yet\_offline\_zero\_and\_laguerre\_neg}):}
-  Despite possessing every smooth convexity and moment-positivity
-  property verified above, \(F_{\text{wall}}\):
-
-  \begin{itemize}
-  \item
-    is strictly positive on all of \(\mathbb{R}\)
-    (\(F_{\text{wall}}(x) \ge \frac{\sqrt{\pi}}{2}e^{-x^2/4} > 0\) for
-    all \(x \in \mathbb{R}\));
-  \item
-    possesses an \textbf{explicit strictly off-line complex zero}
-
-    \[z_* = \sqrt{5 + 3\sqrt{3}} + i\sqrt{3\sqrt{3} - 5}, \qquad \operatorname{Im}(z_*) = \sqrt{3\sqrt{3} - 5} \approx +0.442891 > 0, \qquad F_{\text{wall}}(z_*) = 0;\]
-  \item
-    and \textbf{strictly violates Laguerre's inequality at the integer
-    \(\gamma = 3\)}:
-
-    \[L_1(F_{\text{wall}})(3) = \big(F_{\text{wall}}'(3)\big)^2 - F_{\text{wall}}(3)\,F_{\text{wall}}''(3) = -\frac{95}{18}\,\big(F_{\text{wall}}(3)\big)^2 < 0.\]
-  \end{itemize}
-
-  \emph{Epistemological consequence:} Theorem 6.28 is strictly stronger
-  than the Schoenberg Complete-Monotonicity No-Go Theorem (Theorem
-  6.13): it proves unconditionally that \textbf{no} proof of RH along
-  Route B can proceed solely from positivity, evenness, smoothness,
-  monotonicity, strict global log-concavity, Gaussian/super-exponential
-  decay, or all-order Hankel positivity of the Fourier--Laplace kernel
-  \(\Phi(u)\). Any genuine closure of Route B must exploit a
-  \textbf{strictly deeper Pólya--Laguerre / Jacobi-theta modular
-  structure} specific to \(\Phi(u)\) (such as membership in the
-  Laguerre--Pólya class \(\mathcal{LP}\) via the full modular symmetry
-  of \(\theta\) and the arithmetic Euler product). \(\blacksquare\)
-\end{enumerate}
+1. \emph{(Every Standard Analytic Kernel Property Holds Globally ---
+\texttt{wallKernel\_pos\_even\_antitone\_logConcave},
+\texttt{wallKernel\_hankel\_psd}):} \(K_{\text{wall}}\) is strictly
+positive (\(K_{\text{wall}}(u) > 0\)), even
+(\(K_{\text{wall}}(-u) = K_{\text{wall}}(u)\)), \(C^\infty\),
+\textbf{strictly decreasing} on \([0, \infty)\)
+(\(K_{\text{wall}}'(u) = -2u(3 + u^4)e^{-u^2} < 0\) for \(u > 0\)),
+\textbf{strictly log-concave on ALL of \(\mathbb{R}\)}:
+\[\frac{d^2}{du^2}\ln K_{\text{wall}}(u) = \frac{-28 - 2(1 - 3u^2)^2 - 14u^4 - 12u^6 - 2u^8}{(5 + 2u^2 + u^4)^2} \le -\frac{28}{(5 + 2u^2 + u^4)^2} < 0 \qquad (\forall u \in \mathbb{R}),\]
+super-exponentially decaying (\(\mathcal{O}(u^4 e^{-u^2})\)), and
+possesses \textbf{all-order positive semi-definite Stieltjes--Hamburger
+Hankel matrices}
+\(\sum_{i,j} c_i c_j \int_0^\infty u^{2(i+j)} K_{\text{wall}}(u)\,du \ge 0\)
+for every \(N \in \mathbb{N}\) and every \(c \in \mathbb{R}^N\). 2.
+\emph{(Exact Closed-Form Fourier--Laplace Transform ---
+\texttt{wallKernel\_fourierLaplace\_exact}):} For every
+\(z \in \mathbb{C}\),
+\[F_{\text{wall}}(z) \triangleq \int_{-\infty}^{\infty} K_{\text{wall}}(u)\,e^{izu}\,du = \sqrt{\pi}\,e^{-z^2/4}\!\left(\frac{z^4}{16} - \frac{5z^2}{4} + \frac{27}{4}\right).\]
+3. \emph{(Strict Positivity on \(\mathbb{R}\), Explicit Off-Line Complex
+Zero, and Exact Laguerre Violation ---
+\texttt{wallKernel\_real\_pos\_yet\_offline\_zero\_and\_laguerre\_neg}):}
+Despite possessing every smooth convexity and moment-positivity property
+verified above, \(F_{\text{wall}}\): - is strictly positive on all of
+\(\mathbb{R}\)
+(\(F_{\text{wall}}(x) \ge \frac{\sqrt{\pi}}{2}e^{-x^2/4} > 0\) for all
+\(x \in \mathbb{R}\)); - possesses an \textbf{explicit strictly off-line
+complex zero}
+\[z_* = \sqrt{5 + 3\sqrt{3}} + i\sqrt{3\sqrt{3} - 5}, \qquad \operatorname{Im}(z_*) = \sqrt{3\sqrt{3} - 5} \approx +0.442891 > 0, \qquad F_{\text{wall}}(z_*) = 0;\]
+- and \textbf{strictly violates Laguerre's inequality at the integer
+\(\gamma = 3\)}:
+\[L_1(F_{\text{wall}})(3) = \big(F_{\text{wall}}'(3)\big)^2 - F_{\text{wall}}(3)\,F_{\text{wall}}''(3) = -\frac{95}{18}\,\big(F_{\text{wall}}(3)\big)^2 < 0.\]
+\emph{Epistemological consequence:} Theorem 6.28 is strictly stronger
+than the Schoenberg Complete-Monotonicity No-Go Theorem (Theorem 6.13):
+it proves unconditionally that \textbf{no} proof of RH along Route B can
+proceed solely from positivity, evenness, smoothness, monotonicity,
+strict global log-concavity, Gaussian/super-exponential decay, or
+all-order Hankel positivity of the Fourier--Laplace kernel \(\Phi(u)\).
+Any genuine closure of Route B must exploit a \textbf{strictly deeper
+Pólya--Laguerre / Jacobi-theta modular structure} specific to
+\(\Phi(u)\) (such as membership in the Laguerre--Pólya class
+\(\mathcal{LP}\) via the full modular symmetry of \(\theta\) and the
+arithmetic Euler product). \(\blacksquare\)
 
 \subsubsection{6.14 Route A Geodesic Compactification Invariance, UV/IR
 Jerk Separation, and Exact Weil--Chebyshev Renormalization; Route B
@@ -3573,10 +3328,10 @@ Route B, what concrete global positivity statements are unlocked by
 injecting properties \textbf{exclusive} to Jacobi's modular theta
 function (Jacobi, 1829) and the full Euler product, and how does
 symmetric Jacobi diagonal preconditioning
-(\(D^{-1/2} P D^{-1/2} = I - T_J\)) interact with Pick--Nevanlinna
-matrices and the Hopfield--Boltzmann Universal Solver? Module \#16
-(\texttt{GeodesicRenormalizationAndEulerJacobiPick.lean}, 2,160 lines,
-19 public theorems, axioms strictly
+(\texttt{D\^{}\{-1/2\}\ P\ D\^{}\{-1/2\}\ =\ I\ -\ T\_J}) interact with
+Pick--Nevanlinna matrices and the Hopfield--Boltzmann Universal Solver?
+Module \#16 (\texttt{GeodesicRenormalizationAndEulerJacobiPick.lean},
+2,160 lines, 19 public theorems, axioms strictly
 \texttt{{[}propext,\ Classical.choice,\ Quot.sound{]}}) resolves both
 questions rigorously.
 
@@ -3590,6 +3345,7 @@ Renormalization)}{Theorem 6.29 (Route A Geodesic Pullback Isometry, UV/IR Jerk S
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Geodesic Pullback \(L^2\)-Isometry \& Bijective Spectrum
   Invariance --- \texttt{geodesicPullback\_L2\_isometry},
@@ -3600,9 +3356,7 @@ Renormalization)}{Theorem 6.29 (Route A Geodesic Pullback Isometry, UV/IR Jerk S
   continuous \(g : \mathbb{R} \to \mathbb{C}\), the unitary pullback
   \((U_\tau g)(\theta) \triangleq g(\tau(\theta))\sqrt{\tau'(\theta)}\)
   is an exact \(L^2\) isometry:
-
   \[\int_a^b \big\|g(\tau(\theta))\sqrt{\tau'(\theta)}\big\|^2 d\theta = \int_{\tau(a)}^{\tau(b)} \|g(u)\|^2 du.\]
-
   In particular, stereographic compactification \(u = \tan\theta\)
   (\(\theta \in [-\arctan(L/2), \arctan(L/2)] \subset (-\pi/2, \pi/2)\))
   embedding \([-L/2, L/2]\) into
@@ -3622,9 +3376,7 @@ Renormalization)}{Theorem 6.29 (Route A Geodesic Pullback Isometry, UV/IR Jerk S
   \texttt{weilTruncated\_with\_jerk\_eventually\_neg}):} For every
   \(L > 0\) and every derivative order \(k \in \mathbb{N}\), the odd
   Dirichlet mode \(g_L(x) = \sin(2\pi x / L)\) satisfies identically
-
   \[\int_{-L/2}^{L/2} \Big(\frac{d^k}{dx^k}\sin\!\left(\frac{2\pi x}{L}\right)\Big)^2 dx = \left(\frac{2\pi}{L}\right)^{2k} \cdot \frac{L}{2}.\]
-
   Consequently, for \textbf{every} finite prime-power cutoff
   \(N_{\max} \in \mathbb{N}\), \textbf{every} hyperviscosity or Jerk
   regularization order \(k \ge 1\) (\(k = 1\) Navier--Stokes viscosity,
@@ -3633,9 +3385,7 @@ Renormalization)}{Theorem 6.29 (Route A Geodesic Pullback Isometry, UV/IR Jerk S
   \(\varepsilon > 0\), there exists an explicit threshold
   \(L_0 = \max\!\big(100,\, M(N_{\max}) + \varepsilon + 1000\big) > 0\)
   such that for \textbf{every} \(L \ge L_0\):
-
   \[W_{\text{pole}}(L, g_L) + W_\infty(L, g_L) + \varepsilon \int_{-L/2}^{L/2} \big(g_L^{(k)}(x)\big)^2 dx - W_{\text{prime}, \le N_{\max}}(L, g_L) < 0.\]
-
   \emph{Structural UV/IR separation:} Higher-order Navier--Stokes and
   Jerk operators regularize \textbf{ultraviolet} (\(\omega \to \infty\))
   blow-up singularities because their spectral weight \(\omega^{2k}\)
@@ -3656,16 +3406,12 @@ Renormalization)}{Theorem 6.29 (Route A Geodesic Pullback Isometry, UV/IR Jerk S
   logarithmic jump knots \(\ln(k+1)\), for \textbf{every} \(L > 0\) and
   \textbf{every} \(C^1\) function \(h\) on \([0, L]\) vanishing at the
   boundary (\(h(L) = 0\)):
-
   \[\int_0^L \frac{\psi(e^u)}{e^{u/2}}\left(h'(u) - \frac{1}{2}h(u)\right) du = -\sum_{n=2}^{\lfloor e^L \rfloor} \frac{\Lambda(n)}{\sqrt{n}}\,h(\ln n),\]
-
   and combining this identically with integration by parts of the
   macroscopic Prime Number Theorem density \(e^u\) yields the
   \textbf{Exact Weil--Chebyshev Renormalization Identity} for all
   \(L > 0\):
-
   \[2\int_0^L h(u)\big(e^{u/2} + e^{-u/2}\big)\,du - 2\sum_{n=2}^{\lfloor e^L \rfloor}\frac{\Lambda(n)}{\sqrt{n}}\,h(\ln n) = -2h(0) + 2\int_0^L h(u)\,e^{-u/2}\,du + 2\int_0^L \frac{\psi(e^u) - e^u}{e^{u/2}}\left(h'(u) - \frac{1}{2}h(u)\right) du.\]
-
   The exponentially diverging pole term \(2\int_0^L h(u)e^{u/2}\,du\)
   cancels \textbf{identically} against the smooth macroscopic prime
   density \(dx\) for every \(L > 0\), eliminating the
@@ -3690,6 +3436,7 @@ Positivity)}\label{theorem-6.30-route-b-jacobi-theta-modular-conservation-laws-c
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Exact Jacobi Theta Modular Conservation Laws of Orders 1 and 3
   and Genuine Smooth Origin Stationarity ---
@@ -3699,9 +3446,7 @@ Positivity)}\label{theorem-6.30-route-b-jacobi-theta-modular-conservation-laws-c
   three times on \((1/2, 2)\) and evaluating at the modular self-dual
   point \(t = 1\) establishes two exact arithmetic conservation laws
   exclusive to full modular invariance:
-
   \[4\psi'(1) + \psi(1) + \frac{1}{2} = 0, \qquad 32\psi'''(1) + 120\psi''(1) - 15\psi(1) - \frac{15}{2} = 0.\]
-
   Directly combining these two modular identities yields
   \(8\psi'''(1) + 30\psi''(1) + 15\psi'(1) = 0\), proving genuine smooth
   differentiability and vanishing derivative
@@ -3718,7 +3463,6 @@ Positivity)}\label{theorem-6.30-route-b-jacobi-theta-modular-conservation-laws-c
   monotone increasing on \((0, \infty)\), and for \textbf{every}
   \(x > 0\), \textbf{every} \(y \in \mathbb{R}\), and \textbf{every}
   \(K \in \mathbb{N}\):
-
   \[\operatorname{Re}\psi(x + iy) \ge \psi(x) + \sum_{k=0}^{K-1} \frac{y^2}{(x + k)\big((x + k)^2 + y^2\big)}.\]
 \item
   \emph{(Global Unconditional Euler Half-Plane Herglotz--Schur--de
@@ -3735,9 +3479,7 @@ Positivity)}\label{theorem-6.30-route-b-jacobi-theta-modular-conservation-laws-c
   ALL \(\gamma \in \mathbb{R}\)} (arbitrarily high ordinates to
   \(\pm\infty\)) and \textbf{every} \(\sigma \ge 15/2\)
   (\(\operatorname{Re}(s) \ge 8\)):
-
   \[\operatorname{Im}\mathcal{R}_\xi(\gamma + i\sigma) > 0, \qquad \partial_\sigma V(\sigma, \gamma) > 0, \qquad \partial_\sigma\ln V(\sigma, \gamma) > 0, \qquad \operatorname{Im}\big(\operatorname{logDeriv} S_\sigma(\gamma)\big) > 0,\]
-
   and strict Hermite--Biehler Schur contraction
   \(\|S_\alpha(\gamma + i\sigma)\| < 1\) for every
   \(\alpha, \sigma > 0\) with \(|\sigma - \alpha| \ge 15/2\).
@@ -3752,9 +3494,7 @@ Positivity)}\label{theorem-6.30-route-b-jacobi-theta-modular-conservation-laws-c
   \(\operatorname{Re}(s) = 1\)), there exists an explicit height
   threshold \(\Gamma(\sigma) > 0\) such that for \textbf{every}
   \(\gamma \in \mathbb{R}\) with \(|\gamma| \ge \Gamma(\sigma)\):
-
   \[\operatorname{Im}\mathcal{R}_\xi(\gamma + i\sigma) > 0, \qquad \partial_\sigma V(\sigma, \gamma) > 0, \qquad \operatorname{Im}\big(\operatorname{logDeriv} S_\sigma(\gamma)\big) > 0.\]
-
   \emph{Combined unconditional Route B coverage:} Together with Theorem
   6.27.4 (\(|\gamma| \le 2\) inside the critical strip), Route B now
   possesses unconditional machine-verified Herglotz--Schur--de Branges
@@ -3783,13 +3523,13 @@ diagonal, off-diagonal \(-\widehat{P}_{jk}\)). Unconditionally in Lean 4
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Exact Sylvester Congruence of Symmetric Jacobi Preconditioning
   --- \texttt{jacobiClipMatrix\_congruence\_hermitian\_psd}):}
   \(\widehat{P}\) is Hermitian with unit diagonal
   \(\widehat{P}_{jj} = 1\), and the following three conditions are
   \textbf{100\% logically equivalent}:
-
   \[P \succeq_{\text{Herm}} 0 \iff \widehat{P} \succeq_{\text{Herm}} 0 \iff \forall c \in \mathbb{C}^n,\; \operatorname{Re}\langle c, T_J c\rangle \le \sum_{j=1}^n \|c_j\|^2.\]
 \item
   \emph{(\(O(N^2)\) Gershgorin--Jacobi Sufficient Positivity Condition
@@ -3815,6 +3555,7 @@ diagonal, off-diagonal \(-\widehat{P}_{jk}\)). Unconditionally in Lean 4
   guarantees:
 
   \begin{itemize}
+  \tightlist
   \item
     \(Q\) is \textbf{unconditionally real PSD} (\(v^T Q v \ge 0\) for
     all \(v \in \mathbb{R}^{2n}\)), immediately invoking Theorem
@@ -3822,7 +3563,6 @@ diagonal, off-diagonal \(-\widehat{P}_{jk}\)). Unconditionally in Lean 4
     and \textbf{without any eigensolve};
   \item
     exact biconditional phase-transition equivalence:
-
     \[P \succeq_{\text{Herm}} 0 \iff \forall s \in (-1, 1)^{2n},\; \mathcal{L}_Q(s) \ge 0.\]
   \end{itemize}
 \item
@@ -3876,24 +3616,20 @@ Coherence)}{Theorem 6.32 (Route A All-Order Compact Moment Envelopes, First Prim
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(All-Order Alternating Taylor Remainders \& Compact-Support
   Moment Envelopes --- \texttt{cos\_sin\_sub\_taylor\_abs\_le},
   \texttt{compactFourier\_even\_moments\_norm\_sq\_le},
   \texttt{compactFourier\_all\_moments\_norm\_sq\_le}):} For every
   \(m \in \mathbb{N}\) and every \(x \in \mathbb{R}\),
-
   \[\left|\cos x - \sum_{k=0}^{m-1} (-1)^k \frac{x^{2k}}{(2k)!}\right| \le \frac{|x|^{2m}}{(2m)!}, \qquad \left|\sin x - \sum_{k=0}^{m-1} (-1)^k \frac{x^{2k+1}}{(2k+1)!}\right| \le \frac{|x|^{2m+1}}{(2m+1)!}.\]
-
   Consequently, for every continuous even function \(g\) on
   \([-L/2, L/2]\) obeying \(m\) vanishing even moments
   (\(\int_{-L/2}^{L/2} u^{2k} g(u)\,du = 0\), \(0 \le k < m\)),
-
   \[\|\widehat{g}(t)\|^2 \le \min\!\left(L,\; \frac{L^{4m+1} t^{4m}}{(4m+1)\cdot 2^{4m}\cdot ((2m)!)^2}\right) \int_{-L/2}^{L/2} \|g(u)\|^2\,du,\]
-
   and for any continuous \(g\) (without parity restriction) orthogonal
   to \(\{1, u, \dots, u^{2m-1}\}\),
-
   \[\|\widehat{g}(t)\|^2 \le L\left(\frac{(|t|L/2)^{2m}}{(2m)!} + \frac{(|t|L/2)^{2m+1}}{(2m+1)!}\right)^2 \int_{-L/2}^{L/2} \|g(u)\|^2\,du.\]
 \item
   \emph{(First Prime-Active Continuous Zero-Discretization Arithmetic
@@ -3909,7 +3645,6 @@ Coherence)}{Theorem 6.32 (Route A All-Order Compact Moment Envelopes, First Prim
   present in \texttt{weilPrime\ L\ g}) and every continuous even \(g\)
   on \([-L/2, L/2]\) orthogonal to \(\{1, u^2, u^4, u^6, u^8\}\) obeying
   Plancherel and Archimedean integrability:
-
   \[\frac{1}{20} \int_{-L/2}^{L/2} \|g(u)\|^2\,du \le W_{\text{total}}(L, g).\]
 \item
   \emph{(Universal Compactly Supported Finite-Codimension Positivity for
@@ -3927,9 +3662,7 @@ Coherence)}{Theorem 6.32 (Route A All-Order Compact Moment Envelopes, First Prim
   \(g \in C([-L/2, L/2])\) (no parity restriction) orthogonal to
   \(\operatorname{span}\{1, u, \dots, u^{2m-1}\}\) obeying Plancherel
   and Archimedean integrability:
-
   \[c \int_{-L/2}^{L/2} \|g(u)\|^2\,du \le W_{\text{total}}(L, g).\]
-
   Thus, for every \(L > 0\), the entire infinite-dimensional Route A
   Weil criterion on \(C([-L/2, L/2])\) reduces rigorously to a
   finite-dimensional (\(2m \times 2m\)) polynomial complement.
@@ -3939,9 +3672,7 @@ Coherence)}{Theorem 6.32 (Route A All-Order Compact Moment Envelopes, First Prim
   directly on Theorem 6.29.3, whenever the Chebyshev error obeys
   \(|\psi(e^u) - e^u| \le M\,e^{\Theta u}\) on \([0, L]\), the
   renormalized arithmetic fluctuation integral satisfies
-
   \[\left|2\int_0^L \frac{\psi(e^u) - e^u}{e^{u/2}}\left(h'(u) - \frac{1}{2}h(u)\right) du\right| \le 2M \int_0^L e^{(\Theta - 1/2)u}\left|h'(u) - \frac{1}{2}h(u)\right| du,\]
-
   identifying \(\Theta = 1/2\) uniquely as the exact critical exponent
   where the exponential factor \(e^{(\Theta - 1/2)u} \equiv 1\) vanishes
   identically and yields a horizon-uniform \(L^1\) transfer bound.
@@ -3972,6 +3703,7 @@ to \(\sigma \ge 7/2\)
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Tight Euler--Mascheroni Upper Bound \& Real Digamma Increment
   Series --- \texttt{eulerMascheroniConstant\_lt\_586\_div\_1000},
@@ -3980,12 +3712,9 @@ to \(\sigma \ge 7/2\)
   subtracting \(6\ln 2 \ge 6 \cdot \frac{69314}{100000}\) tightens
   Mathlib4's \texttt{eulerMascheroniConstant\_lt\_two\_thirds}
   (\(< 2/3\)) by \(> 8\times\) to
-
-  \[\gamma_{\text{E}} < \frac{586}{1000},\]
-
-  and directly from \texttt{Complex.GammaSeq\_tendsto\_Gamma}, every
-  \(0 < a \le b\) and every \(K \in \mathbb{N}\) obey
-
+  \[\gamma_{\text{E}} < \frac{586}{1000},\] and directly from
+  \texttt{Complex.GammaSeq\_tendsto\_Gamma}, every \(0 < a \le b\) and
+  every \(K \in \mathbb{N}\) obey
   \[\psi(a) + \sum_{k=0}^{K-1} \frac{b - a}{(a + k)(b + k)} \le \psi(b).\]
 \item
   \emph{(Sharp Uniform Euler-Product \texttt{vonMangoldt} Bounds at
@@ -3997,7 +3726,6 @@ to \(\sigma \ge 7/2\)
   via the exact telescoping series
   \(\sum_{n \ge 17} \frac{1}{17^{d-3}}(\frac{1}{n-1} - \frac{1}{n}) = \frac{1}{16 \cdot 17^{d-3}}\)
   yields uniformly for \textbf{all \(\gamma \in \mathbb{R}\)}:
-
   \[\|L(\Lambda, \beta - i\gamma)\| \le \frac{68}{1000} \;(\beta \ge 4), \qquad \|L(\Lambda, \beta - i\gamma)\| \le \frac{29}{1000} \;(\beta \ge 5), \qquad \|L(\Lambda, \beta - i\gamma)\| \le \frac{14}{1000} \;(\beta \ge 6).\]
 \item
   \emph{(\(2.14\times\) Global Unconditional Euler Half-Plane Descent
@@ -4013,9 +3741,7 @@ to \(\sigma \ge 7/2\)
   \textbf{unconditionally for ALL \(\gamma \in \mathbb{R}\)} (all
   heights to \(\pm\infty\)) and \textbf{every} \(\sigma \ge 7/2\)
   (\(\operatorname{Re}(s) \ge 4\)):
-
   \[\operatorname{Im}\mathcal{R}_\xi(\gamma + i\sigma) > 0, \qquad \partial_\sigma V(\sigma, \gamma) > 0, \qquad \partial_\sigma\ln V(\sigma, \gamma) > 0, \qquad \operatorname{Im}\big(\operatorname{logDeriv} S_\sigma(\gamma)\big) > 0,\]
-
   and strict Hermite--Biehler Schur contraction
   \(\|S_\alpha(\gamma + i\sigma)\| < 1\) for every
   \(\alpha, \sigma > 0\) with \(|\sigma - \alpha| \ge 7/2\).
@@ -4032,14 +3758,13 @@ Quantization)}{Theorem 6.34 (Route B Hopf--Bloch Sphere S\^{}3 \textbackslash to
 the Hopf--Bloch projection
 \((X_\alpha(z), Y_\alpha(z), Z_\alpha(z)) \in \mathbb{R}^3\) of the
 Hermite--Biehler pair \((E_\alpha(z), E_\alpha^{\#}(z))\) (Hopf, 1931):}
-
 \[X_\alpha(z) \triangleq \frac{2\operatorname{Re}\!\big(\overline{E_\alpha(z)}E_\alpha^{\#}(z)\big)}{\|E_\alpha(z)\|^2 + \|E_\alpha^{\#}(z)\|^2}, \qquad Y_\alpha(z) \triangleq \frac{2\operatorname{Im}\!\big(\overline{E_\alpha(z)}E_\alpha^{\#}(z)\big)}{\|E_\alpha(z)\|^2 + \|E_\alpha^{\#}(z)\|^2}, \qquad Z_\alpha(z) \triangleq \frac{\|E_\alpha(z)\|^2 - \|E_\alpha^{\#}(z)\|^2}{\|E_\alpha(z)\|^2 + \|E_\alpha^{\#}(z)\|^2}.\]
-
 \emph{Unconditionally in Lean 4 + Mathlib4
 (\texttt{CompactMomentWeilAndHopfBlochEulerDescent.lean}):}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Exact Unit Sphere \(S^2\) \& Real-Axis Equator Identity ---
   \texttt{hopfBloch\_unit\_sphere\_and\_equator}):} Wherever
@@ -4055,9 +3780,7 @@ Hermite--Biehler pair \((E_\alpha(z), E_\alpha^{\#}(z))\) (Hopf, 1931):}
   Contraction \(\iff\) Potential Gradient ---
   \texttt{hopfBloch\_northern\_hemisphere\_iff\_schur\_and\_potential}):}
   At every \(z = \gamma + i\sigma\) with \(E_\alpha(z) \neq 0\):
-
   \[Z_\alpha(z) = \frac{1 - \|S_\alpha(z)\|^2}{1 + \|S_\alpha(z)\|^2} = \frac{V(\alpha + \sigma, \gamma) - V(\alpha - \sigma, \gamma)}{V(\alpha + \sigma, \gamma) + V(\alpha - \sigma, \gamma)}, \qquad 0 < Z_\alpha(z) \iff \|S_\alpha(z)\| < 1 \iff V(\alpha - \sigma, \gamma) < V(\alpha + \sigma, \gamma),\]
-
   and whenever \(E_\alpha^{\#}(z) \neq 0\), the exact Cayley inverse
   ratio obeys
   \(\frac{1 + Z_\alpha(z)}{1 - Z_\alpha(z)} = \frac{V(\alpha + \sigma, \gamma)}{V(\alpha - \sigma, \gamma)}\).
@@ -4088,7 +3811,6 @@ Hermite--Biehler pair \((E_\alpha(z), E_\alpha^{\#}(z))\) (Hopf, 1931):}
   \(N \in \mathbb{N}\) upper half-plane zeros \(\gamma_j + i\eta_j\)
   (\(\eta_j > 0\)), the total normalized Poisson phase integral over
   \(\mathbb{R}\) is \textbf{exact integer-quantized} to the zero count:
-
   \[\frac{1}{\pi} \int_{-\infty}^{\infty} \left(\sum_{j=1}^N \frac{\eta_j}{(t - \gamma_j)^2 + \eta_j^2}\right) dt = N. \qquad \blacksquare\]
 \end{enumerate}
 
@@ -4137,6 +3859,7 @@ Decoherence)}{Theorem 6.35 (Route A Tightened Analytic Constants, Expanded Conti
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Tightened Analytic Constants ---
   \texttt{eulerMascheroniConstant\_lt\_5813\_div\_10000},
@@ -4144,7 +3867,6 @@ Decoherence)}{Theorem 6.35 (Route A Tightened Analytic Constants, Expanded Conti
   \texttt{harmonic\ 128} into eight 16-term rational blocks and
   subtracting \(7\ln 2 \ge 7 \cdot \frac{69314}{100000}\) sharpens
   Theorem 6.33.1 to
-
   \[\gamma_{\text{E}} < \frac{5813}{10000}, \qquad C_\infty = \ln(8\pi) + \gamma_{\text{E}} + \frac{\pi}{2} < \frac{5377}{1000}.\]
 \item
   \emph{(Expanded Zero-Discretization Continuous Weil Positivity Across
@@ -4187,9 +3909,7 @@ Decoherence)}{Theorem 6.35 (Route A Tightened Analytic Constants, Expanded Conti
   \texttt{ArithmeticFunction.vonMangoldt\ 3} live inside
   \texttt{weilPrime\ L\ g}) and every 20-moment-orthogonal continuous
   even \(g\) obeying Plancherel and Archimedean integrability:
-
   \[\frac{1}{20}\int_{-L/2}^{L/2} \|g(u)\|^2\,du \le W_{\text{total}}(L, g),\]
-
   nearly doubling Theorem 6.32.2's \(L \le 3/4\).
 \item
   \emph{(Exact Clifford-Torus / Bohr Ergodic Kuramoto Decoherence ---
@@ -4198,15 +3918,11 @@ Decoherence)}{Theorem 6.35 (Route A Tightened Analytic Constants, Expanded Conti
   For every horizon \(L \ge \ln 2\) and every \(T > 0\), expanding
   \(\|\mathcal{K}_L(t)\|^2\) yields the exact finite-horizon Bohr
   mean-square integral (Bohr, 1915):
-
   \[\frac{1}{2T}\int_{-T}^{T} \|\mathcal{K}_L(t)\|^2\,dt = D(L) + \sum_{\substack{m, n \in [2, \lfloor e^L \rfloor] \\ m \neq n}} \frac{\Lambda(m)\Lambda(n)}{\sqrt{mn}}\,\frac{\sin\!\big(T\ln(m/n)\big)}{T\ln(m/n)}, \qquad D(L) \triangleq \sum_{2 \le n \le \lfloor e^L \rfloor} \frac{\Lambda(n)^2}{n}.\]
-
   Since every off-diagonal term obeys \(\ln(m/n) \neq 0\) and decays as
   \(O(1/T)\), passing to the Bohr ergodic limit \(T \to \infty\) proves
   unconditionally:
-
   \[\lim_{T \to \infty} \frac{1}{2T}\int_{-T}^{T} r_L(t)^2\,dt = \frac{D(L)}{B_0(L)^2} \le \frac{2 / e}{B_0(L)} < \frac{3}{4\,B_0(L)}.\]
-
   Whereas \(t = 0\) exhibits perfect constructive phase alignment
   \(r_L(0) = 1\), the incommensurate prime-logarithm frequencies
   \(\{\ln p\}\) on the Clifford--Bohr torus enforce universal
@@ -4224,6 +3940,7 @@ Law)}\label{theorem-6.36-route-b-harmonic-minimum-principle-on-compact-rectangle
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Harmonic Minimum Principle for
   \(\operatorname{Im}\mathcal{R}_\xi\) on Compact Rectangles ---
@@ -4246,7 +3963,6 @@ Law)}\label{theorem-6.36-route-b-harmonic-minimum-principle-on-compact-rectangle
   Upgrading Theorem 6.30.2 via integral comparison of the remaining tail
   \(k \ge K\), for \textbf{every} \(x > 0\), \textbf{every}
   \(y \in \mathbb{R}\), and \textbf{every} \(K \in \mathbb{N}\):
-
   \[\operatorname{Re}\psi(x + iy) \ge \psi(x) + \sum_{k=0}^{K-1}\frac{y^2}{(x + k)\big((x + k)^2 + y^2\big)} + \frac{1}{2}\ln\!\left(1 + \frac{y^2}{(x + K)^2}\right).\]
 \item
   \emph{(Hadamard--de la Vallée Poussin 3-4-1 Clifford-Torus Harmonic
@@ -4257,9 +3973,7 @@ Law)}\label{theorem-6.36-route-b-harmonic-minimum-principle-on-compact-rectangle
   (Hadamard, 1896; de la Vallée Poussin, 1896) termwise on the von
   Mangoldt \(L\)-series, for \textbf{every} \(\beta > 1\) and
   \textbf{every} \(\gamma \in \mathbb{R}\):
-
   \[\operatorname{Re}\!\Big(3 L(\Lambda, \beta) + 4 L(\Lambda, \beta + i\gamma) + L(\Lambda, \beta + 2i\gamma)\Big) \ge 0,\]
-
   equivalently
   \(\operatorname{Re}\!\Big(-3\frac{\zeta'(\beta)}{\zeta(\beta)} - 4\frac{\zeta'(\beta + i\gamma)}{\zeta(\beta + i\gamma)} - \frac{\zeta'(\beta + 2i\gamma)}{\zeta(\beta + 2i\gamma)}\Big) \ge 0\).
   \(\blacksquare\)
@@ -4275,6 +3989,7 @@ All-\(\gamma\) Descent to \(\sigma \ge 2\),
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Exact Clifford-Torus Prime-Phase Euler Splitting \&
   \(6k \pm 1\) Telescoping Tail ---
@@ -4282,9 +3997,7 @@ All-\(\gamma\) Descent to \(\sigma \ge 2\),
   \(\beta > 1\) and every \(\gamma \in \mathbb{R}\), summing the
   geometric prime-power subseries for the four leading Clifford-torus
   primes \(p \in \{2, 3, 5, 7\}\) exactly gives
-
   \[\operatorname{Re} L(\Lambda, \beta - i\gamma) = \sum_{p \in \{2, 3, 5, 7\}} (\ln p)\,\frac{p^{-\beta}\cos(\gamma\ln p) - p^{-2\beta}}{1 - 2 p^{-\beta}\cos(\gamma\ln p) + p^{-2\beta}} + \operatorname{rem}(\beta, \gamma), \qquad |\operatorname{rem}(\beta, \gamma)| \le \sum_{\substack{n \ge 1 \\ n \notin \{2^k, 3^k, 5^k, 7^k\}}} \frac{\Lambda(n)}{n^\beta}.\]
-
   At \(\beta = 5/2\) (\(\sigma = 2\)), isolating the six primes
   \(\{11, 13, 17, 19, 23, 29\}\) below \(30\) and bounding every
   \(n \ge 30\) (nonzero only on residue classes \(6k + 1\) and
@@ -4309,9 +4022,7 @@ All-\(\gamma\) Descent to \(\sigma \ge 2\),
   Minimum Principle proves \textbf{unconditionally for ALL
   \(\gamma \in \mathbb{R}\)} and \textbf{every} \(\sigma \ge 2\)
   (\(\operatorname{Re}(s) \ge 5/2\)):
-
   \[\operatorname{Im}\mathcal{R}_\xi(\gamma + i\sigma) > 0, \qquad \partial_\sigma V(\sigma, \gamma) > 0, \qquad \partial_\sigma\ln V(\sigma, \gamma) > 0, \qquad \operatorname{Im}\big(\operatorname{logDeriv} S_\sigma(\gamma)\big) > 0,\]
-
   and strict Hermite--Biehler Schur contraction
   \(\|S_\alpha(\gamma + i\sigma)\| < 1\) for every
   \(\alpha, \sigma > 0\) with \(|\sigma - \alpha| \ge 2\)---smashing
@@ -4372,6 +4083,7 @@ Variance)}{Theorem 6.38 (Route A Tightened Analytic Constants, Elementary Stirli
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Tightened Constants \& Elementary Stirling Lower Bound ---
   \texttt{eulerMascheroniConstant\_lt\_5783\_div\_10000},
@@ -4380,7 +4092,6 @@ Variance)}{Theorem 6.38 (Route A Tightened Analytic Constants, Elementary Stirli
   \texttt{pow\_div\_272\_le\_factorial}):} Summing
   \texttt{harmonic\ 512} and subtracting \(9\ln 2\) sharpens Theorem
   6.35.1 to
-
   \[\gamma_{\text{E}} < \frac{5783}{10000}, \qquad C_\infty < \frac{5374}{1000}, \qquad e \le \frac{272}{100}, \qquad \forall n \in \mathbb{N},\; \left(\frac{100\,n}{272}\right)^n \le n!.\]
 \item
   \emph{(Stirling-Exponential NO-PARITY Continuous Weil Engine Crossing
@@ -4423,7 +4134,6 @@ Variance)}{Theorem 6.38 (Route A Tightened Analytic Constants, Elementary Stirli
   integers (\(\forall n \in S,\; 0 < n\)) and \textbf{every} complex
   coefficient family \(a : \mathbb{N} \to \mathbb{C}\), the exact Bohr
   mean-square limit holds unconditionally:
-
   \[\lim_{T \to \infty} \frac{1}{2T}\int_{-T}^{T} \left\|\sum_{n \in S} a(n)\,n^{-it}\right\|^2 dt = \sum_{n \in S} \|a(n)\|^2. \qquad \blacksquare\]
 \end{enumerate}
 
@@ -4510,6 +4220,7 @@ Descent to \(\sigma \ge 3/2\),
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Exact 15-Prime Clifford-Torus Euler Splitting \&
   \(30k \pm \{1, 7, 11, 13\}\) Tail ---
@@ -4519,7 +4230,6 @@ Descent to \(\sigma \ge 3/2\),
   sum at \(\beta = 2\) via coprime residue classes modulo \(30\)
   (\(\{1, 7, 11, 13, 17, 19, 23, 29\}\)) yields unconditionally for all
   \(\gamma \in \mathbb{R}\):
-
   \[\left|\operatorname{rem}_{15}(2, \gamma)\right| \le \frac{3}{125} = 0.024, \qquad \|L(\Lambda, 2 - i\gamma)\| \le \frac{1151}{2000} = 0.5755.\]
 \item
   \emph{(\(5\times\) Global Unconditional All-\(\gamma\) Descent to
@@ -4579,6 +4289,7 @@ Reduction)}{Theorem 6.41 (Route A Unconditional All-Horizon L \textbackslash in 
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Unconditional All-Horizon \(L \in (0, \infty)\) Continuous Weil
   Coercivity ---
@@ -4595,7 +4306,6 @@ Reduction)}{Theorem 6.41 (Route A Unconditional All-Horizon L \textbackslash in 
   \(g : \mathbb{R} \to \mathbb{C}\)} on \([-L/2, L/2]\) (\textbf{no
   parity restriction}) orthogonal to \(\{1, u, \dots, u^{2M-1}\}\)
   obeying Plancherel and Archimedean integrability:
-
   \[c \int_{-L/2}^{L/2} \|g(u)\|^2\,du \le W_{\text{total}}(L, g).\]
 \item
   \emph{(All-Horizon Finite Negative Obstruction ---
@@ -4620,9 +4330,7 @@ Reduction)}{Theorem 6.41 (Route A Unconditional All-Horizon L \textbackslash in 
   finite-dimensional Schur-penalized functional satisfies
   \(Q_{11}(v) - \beta(v)^2/\lambda_\perp > 0\) for all \(v \neq 0\), the
   full form obeys
-
   \[Q(v, w) > 0 \qquad \forall (v, w) \in V \times W \text{ with } v \neq 0 \text{ or } \|w\| > 0.\]
-
   Combined with Part 1, this unconditionally eliminates \textbf{100\% of
   the infinite-dimensional tail gap} at every horizon
   \(L \in (0, \infty)\), collapsing the global Route A Weil criterion at
@@ -4642,6 +4350,7 @@ Closure of the Entire Outer Half-Plane \(\operatorname{Re}(s) \ge 1\),
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Universal Vertical-Strip Gamma Lower Bound via Euler's
   Reflection Formula ---
@@ -4654,7 +4363,6 @@ Closure of the Entire Outer Half-Plane \(\operatorname{Re}(s) \ge 1\),
   integer shifts via \(\Gamma(w + 1) = w\Gamma(w)\) proves for
   \textbf{every} \(z \in \mathbb{C}\) with
   \(\operatorname{Re}(z) \ge 0\) and \(|\operatorname{Im}(z)| \ge 1\):
-
   \[\frac{\pi}{2}\,e^{-\pi|\operatorname{Im} z|} \le \|\Gamma(z)\|.\]
 \item
   \emph{(Uniform Möbius--Euler Zeta Lower Bound \& Uniform
@@ -4693,9 +4401,7 @@ Closure of the Entire Outer Half-Plane \(\operatorname{Re}(s) \ge 1\),
   (\texttt{Complex.norm\_eqOn\_of\_isPreconnected\_of\_isMaxOn}) proves
   unconditionally for \textbf{EVERY \(\alpha \ge 1/2\), EVERY
   \(\sigma > 0\), and EVERY \(\gamma \in \mathbb{R}\)}:
-
   \[\|S_\alpha(\gamma + i\sigma)\| < 1, \qquad 0 < Z_\alpha(\gamma + i\sigma), \qquad V(|\sigma - \alpha|, \gamma) < V(\sigma + \alpha, \gamma)\]
-
   (including at \(\alpha = \sigma = 1/2\), proving unconditionally
   \(\|\xi(1/2 + i\gamma)\| < \|\xi(3/2 + i\gamma)\|\) for \textbf{all}
   \(\gamma \in \mathbb{R}\)!).
@@ -4711,9 +4417,7 @@ Closure of the Entire Outer Half-Plane \(\operatorname{Re}(s) \ge 1\),
   \(d = \partial_\sigma|_{\sigma=0}\operatorname{Im} w(\gamma_0 + i\sigma)\),
   applying the Maximum Modulus Principle to the branch-cut-free,
   logarithm-free holomorphic barrier
-
   \[G(z) \triangleq \frac{\exp\!\big(i N w(z)\big)}{z - (\gamma_0 + i)}\]
-
   on the open annulus \(\frac{1}{2} < \|z - (\gamma_0 + i)\| < 1\) (with
   \(N \cdot \min_{\partial B(\gamma_0 + i, 1/2)} \operatorname{Im} w \ge 1\))
   yields
@@ -4736,9 +4440,7 @@ Closure of the Entire Outer Half-Plane \(\operatorname{Re}(s) \ge 1\),
   (\(\operatorname{Re}(s) \ge 1\), INCLUDING THE EXACT CRITICAL-STRIP
   EDGE \(\operatorname{Re}(s) = 1\)!)}, \textbf{EVERY
   \(\alpha \ge 1/2\)}, and \textbf{ALL \(\gamma \in \mathbb{R}\)}:
-
   \[\operatorname{Im}\mathcal{R}_\xi(\gamma + i\sigma) > 0, \qquad \partial_\sigma V(\sigma, \gamma) > 0, \qquad \partial_\sigma\ln V(\sigma, \gamma) > 0, \qquad \operatorname{Im}\big(\operatorname{logDeriv} S_\sigma(\gamma)\big) > 0,\]
-
   strict Schur contraction \(\|S_\alpha(\gamma + i\sigma)\| < 1\) and
   open Hopf--Bloch Northern Hemisphere confinement
   \(Z_\alpha(\gamma + i\sigma) > 0\) for every \(\sigma > 0\), and
@@ -4772,6 +4474,7 @@ Biconditional)}{Theorem 6.43 (Route A Exact Gram Factorization \& All-Horizon Po
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\tightlist
 \item
   \emph{(Route A Exact Global Gram Factorization Equivalence \&
   All-Horizon Polynomial Schur Reduction ---
@@ -4799,9 +4502,7 @@ Biconditional)}{Theorem 6.43 (Route A Exact Gram Factorization \& All-Horizon Po
   \(\sum_{k=0}^{2m+1} (-1)^k \frac{x^{2k}}{(2k)!} \le \cos x\).
   Consequently, for \textbf{every} \(m \in \mathbb{N}\) and
   \textbf{every} \((\sigma, \gamma) \in \mathbb{R}^2\),
-
   \[2\sum_{k=0}^{2m+1} (-1)^k \frac{\gamma^{2k}}{(2k)!}\,\mu_{2k}(\sigma) \le \partial_\sigma^2 V(\sigma, \gamma),\]
-
   formalizing the exact all-order engine behind the 220-digit 20-zero
   certificate: positivity of this degree-\((4m+2)\) polynomial on
   \([0, 1/2] \times [-\Gamma, \Gamma]\) unconditionally certifies both
@@ -5013,6 +4714,7 @@ Barrier)}{Theorem 6.45 (Weyl Prime-Downdate Gram Stability, North-Pole Compactif
   \texttt{GlobalGeodesicCompletenessAndAdelicMargin.lean}):}
 
   \begin{itemize}
+  \tightlist
   \item
     \textbf{Topological Closedness of the Gram/PSD Cone
     (\texttt{psd\_cone\_closed\_under\_quadratic\_limit}):} If
@@ -5038,15 +4740,11 @@ Barrier)}{Theorem 6.45 (Weyl Prime-Downdate Gram Stability, North-Pole Compactif
     derivative satisfies \textbf{either} \(\tilde{\mu}'(\theta) \ge -B\)
     with \(B\pi < \tilde{\mu}(0)\) \textbf{or} the relative
     exponential-logarithmic bound
-
     \[\tilde{\mu}'(\theta) \ge -C\,\tilde{\mu}(\theta) \quad \forall \theta \in (0, \pi)\]
-
     for \textbf{any} finite constant \(C \ge 0\), then
     \(e^{C\theta}\tilde{\mu}(\theta)\) is monotonically non-decreasing
     on \([0, \pi]\) and forces
-
     \[\tilde{\mu}(\theta) \ge \tilde{\mu}(0)\,e^{-C\pi} > 0 \quad \forall \theta \in [0, \pi],\]
-
     directly satisfying the North-Pole hypothesis of Theorem 6.45.2 and
     triggering global all-horizon Gram closure. \(\blacksquare\)
   \end{itemize}
@@ -6206,9 +5904,7 @@ Rigidity}{Route A: 65-Digit Compact-Support Adelic--Dipolar Weil Matrices W\^{}\
 
 Using the exact closed-form Weil--Guinand decomposition on
 \(f = g * \tilde{g}\) supported on \([-L, L]\),
-
 \[W(f) = \underbrace{\int_{-L}^L f(u)(e^{u/2} + e^{-u/2})\,du}_{W_{\text{pole}}(f)} + \underbrace{\int_0^L \frac{2e^{-u/2}}{1 - e^{-2u}}\big(f(0) - f(u)\big)\,du + f(0)\!\left[\ln\!\frac{1+e^{-L/2}}{1-e^{-L/2}} + 2\arctan(e^{-L/2}) - C_\infty\right]}_{W_\infty(f),\quad C_\infty = \gamma_{\text{E}} + \ln(8\pi) + \pi/2} - \underbrace{2\sum_{2 \le n \le e^L}\frac{\Lambda(n)}{\sqrt{n}}f(\ln n)}_{W_{\text{prime}}(f)},\]
-
 calibrated first to 15 digits against the zeros from \(\Phi(u)\) on
 \(f(u) = e^{-10 u^2}\) (discrepancy \(-5.15 \times 10^{-16}\), matching
 the sixth-zero tail), the exact \(6 \times 6\) Hermitian Weil--Adelic
@@ -9074,11 +8770,16 @@ architectural advantage:
   positivity) holds unconditionally as the exact structural law
   governing prime distribution and the zeros of \(\zeta(s)\).
 \item
-  \textbf{Local Reproducibility:} The 42-module (\texttt{43,906}-line,
-  including generated finite interval-certificate arithmetic) Lean 4 +
-  Mathlib4 suite compiles locally (\texttt{lake\ build}, \texttt{7,918}
-  jobs, exit code \texttt{0}) and is factored into explicit Layer I /
-  Layer II modules for independent inspection.
+  \textbf{Democratic Auditability (Standard PC, Human Mathematicians,
+  and AI Systems):} Complementing classical arithmetic criteria (such as
+  Robin's and Lagarias's inequalities) and contemporary large-scale
+  formalization projects, the 42-module (\texttt{43,906}-line) Lean 4 +
+  Mathlib4 suite compiles and verifies independently on \textbf{any
+  standard personal computer} (\texttt{lake\ build}, \texttt{7,918}
+  jobs, exit code \texttt{0}), is factored into transparent Layer I /
+  Layer II modules inspectable by \textbf{any mathematician}, and is
+  natively parseable without natural-language ambiguity by \textbf{any
+  AI or automated theorem-proving system}.
 \end{itemize}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}

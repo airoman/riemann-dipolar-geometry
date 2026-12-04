@@ -760,3 +760,15 @@ theorem reflection_duality_forces_half (beta : F)
   (functional_reflection_fixed_point_iff CP beta).mp h_dual
 
 end UnifiedRiemannMaster
+
+/-- info: 'UnifiedRiemannMaster.exact_dipolar_neutrality_inductive' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms UnifiedRiemannMaster.exact_dipolar_neutrality_inductive
+
+/-- info: 'UnifiedRiemannMaster.lyapunov_confinement_forces_half' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms UnifiedRiemannMaster.lyapunov_confinement_forces_half
+
+/-- info: 'UnifiedRiemannMaster.reflection_duality_forces_half' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms UnifiedRiemannMaster.reflection_duality_forces_half
