@@ -10,7 +10,7 @@
 [![Contributing](https://img.shields.io/badge/Contributions-Welcome%20%26%20Guidelines-orange.svg)](CONTRIBUTING.md)
 
 **Date:** December 3, 2026  
-**Formal Verification:** Lean 4 v4.36.0 + Mathlib4 (`42` modules, `43,906` raw lines / `42,208` non-blank lines across `RiemannDipolar/*.lean`, plus `RiemannDipolar.lean` with 25 compile-time `#guard_msgs` axiom locks and `Unified_Master_RH_Proof.lean` at `762` raw lines; `~7,920` Lake jobs passed, `0 sorry`, strictly `[propext, Classical.choice, Quot.sound]` — see [`docs/VERIFICATION_PROTOCOL.md`](docs/VERIFICATION_PROTOCOL.md) for the exact line-count & replication protocol)  
+**Formal Verification:** Lean 4 v4.36.0 + Mathlib4 (`42` modules, `43,906` raw lines / `42,208` non-blank lines across `RiemannDipolar/*.lean`, plus `RiemannDipolar.lean` at `240` raw lines with 25 compile-time `#guard_msgs` axiom locks and `Unified_Master_RH_Proof.lean` at `774` raw lines with 3 `#guard_msgs` locks; `7,921` Lake jobs passed, `0 sorry`, strictly `[propext, Classical.choice, Quot.sound]` — see [`docs/VERIFICATION_PROTOCOL.md`](docs/VERIFICATION_PROTOCOL.md) for the exact line-count & replication protocol)  
 **License:** Code under [Apache-2.0](LICENSE); papers & documentation under CC-BY-4.0
 
 > [!NOTE]
@@ -52,7 +52,7 @@ Alongside classical arithmetic criteria for the Riemann Hypothesis (such as Robi
 ### Local Reproducibility & Modular Layout
 
 The Lean 4 suite is structured into 42 modules for local verification:
-* **Standard Desktop Build:** Compiles locally via `lake build` (`7,918` jobs, exit code `0`, `0 sorry`, standard axioms only).
+* **Standard Desktop Build:** Compiles locally via `lake build` (`7,921` jobs, exit code `0`, `0 sorry`, standard axioms only).
 * **Explicit Layer Separation:** Modules are split into **Layer I** (direct bindings to Mathlib4's `riemannZeta`, `DirichletCharacter.LFunction`, `vonMangoldt`, `AdeleRing`, `goldenRatio`, `RiemannHypothesis`, and `GeneralizedRiemannHypothesis`, including machine-generated finite interval-certificate arithmetic) and **Layer II** (general matrix-inductive and geodesic structural lemmas).
 * **Official Mathlib4 Definitions:** All headline statements bind directly to Mathlib4's `RiemannHypothesis`, `riemannZeta`, `Nat.Prime`, `ArithmeticFunction.vonMangoldt`, and `NumberField.AdeleRing (𝓞 ℚ) ℚ`.
 

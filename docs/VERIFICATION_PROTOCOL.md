@@ -11,9 +11,9 @@ To prevent any discrepancy across line-counting tools (`wc -l`, `cloc`, PowerShe
 | File Scope | `.lean` Files | Raw Total Lines (`wc -l`) | Non-Blank Lines | Non-Blank, Non-`--` Comment Lines |
 | :--- | :-: | ---: | ---: | ---: |
 | **42 Mathlib4 Modules (`RiemannDipolar/*.lean`)** | `42` | **`43,906`** | **`42,208`** | `41,330` |
-| **Root Aggregator + `#guard_msgs` Axiom Locks (`RiemannDipolar.lean`)** | `1` | `~180` | `~155` | `~145` |
-| **Zero-Dependency Standalone Core (`Unified_Master_RH_Proof.lean`)** | `1` | `762` | `~635` | `~550` |
-| **Repository Total (`lean_mathlib4_project/`)** | **`44`** | **`~44,848`** | **`~42,998`** | **`~42,025`** |
+| **Root Aggregator + `#guard_msgs` Axiom Locks (`RiemannDipolar.lean`)** | `1` | `240` | `214` | `214` |
+| **Zero-Dependency Standalone Core (`Unified_Master_RH_Proof.lean`)** | `1` | `774` | `701` | `659` |
+| **Repository Total (`lean_mathlib4_project/`)** | **`44`** | **`44,920`** | **`43,123`** | **`42,203`** |
 
 *Note on Generated Certificate Arithmetic:* Approximately half of the raw line count (most notably `PhaseBarrierEulerDescentAndMultiPrimeWeil.lean` at `11,208` raw lines, `CliffordPhaseEulerDescentAndPrimeWeil.lean` at `3,564` lines, `WeilArchimedeanAndExplicitCorridor.lean` at `2,740` lines, and `CompactMomentWeilAndHopfBlochEulerDescent.lean` at `2,555` lines) consists of machine-checked rational interval enclosures (`norm_num` / `linarith` slab certificates) certifying continuous Weil positivity and zero-free strip rectangles over `ℚ` and `ℝ`.
 
@@ -29,7 +29,7 @@ cd lean_mathlib4_project
 lake exe cache get
 lake build
 ```
-* **Expected Result:** `Build completed successfully` (`~7,920` Lake jobs, exit code `0`, `0 sorry`, `0 custom axioms`).
+* **Expected Result:** `Build completed successfully` (`7,921` Lake jobs, exit code `0`, `0 sorry`, `0 custom axioms`).
 * **Windows Temporary Directory Note:** On Windows machines with limited `C:` space, redirect `TMP` and `TEMP` before building:
   ```powershell
   $env:TMP = "E:\tmp"; $env:TEMP = "E:\tmp"; lake build
