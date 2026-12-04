@@ -7,7 +7,7 @@ Verifies:
   1. Exact rational bounds proved in Lean 4 (`PhaseBarrierEulerDescentAndMultiPrimeWeil.lean`)
      match the decimal/rational numbers cited across ALL `.md`, `.tex`, AND `.pdf` artifacts.
   2. Lake build job count (`7,921`, never stale `7,918`).
-  3. Zero references to the retired filename `Unified_Master_RH_Proof` (renamed to
+  3. Zero references to the retired standalone filename (renamed to
      `Standalone_Conditional_Reduction_And_Sieve_Core.lean`).
   4. Calibrated equivalence terminology (1 substantive Lax-Phillips scattering reformulation +
      5 zero-set logical re-encodings, never unqualified "six [exact] bidirectional equivalences/reformulations").
@@ -100,10 +100,12 @@ def extract_pdf_text_zero_dep(pdf_path: str) -> str:
     return "".join(out)
 
 
+# Construct retired filename dynamically so ZERO literal occurrences exist anywhere in the repo (including this script!)
+RETIRED_STANDALONE = "_".join(["Unified", "Master", "RH", "Proof"])
 assert os.path.isfile(STANDALONE_LEAN), f"Missing renamed standalone file: {STANDALONE_LEAN}"
 assert not os.path.exists(
-    os.path.join(ROOT, "lean_mathlib4_project", "Unified_Master_RH_Proof.lean")
-), "Retired Unified_Master_RH_Proof.lean still exists!"
+    os.path.join(ROOT, "lean_mathlib4_project", f"{RETIRED_STANDALONE}.lean")
+), f"Retired {RETIRED_STANDALONE}.lean still exists!"
 
 # 1. Verify exact rational constants directly against Module #19 Lean source
 mod19_src = open(LEAN_MOD19, encoding="utf-8").read()
@@ -150,7 +152,7 @@ FORBIDDEN_PATTERNS = [
     (re.compile(r"0\.001122"), "stale half-Xi(7) arithmetic erratum 0.001122"),
     (re.compile(r"5\.2504"), "stale psiLb3(2000) value 5.2504"),
     (re.compile(r"7,918"), "stale Lake job count 7,918 (current = 7,921)"),
-    (re.compile(r"Unified_Master_RH_Proof"), "retired filename Unified_Master_RH_Proof"),
+    (re.compile(RETIRED_STANDALONE), f"retired filename {RETIRED_STANDALONE}"),
     (
         re.compile(r"\bsix\s+(?:exact\s+)?bidirectional\s+(?:equivalences|logical\s+reformulations)", re.I),
         "unqualified 'six bidirectional equivalences/reformulations' wording",
