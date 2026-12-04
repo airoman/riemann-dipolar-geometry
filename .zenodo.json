@@ -1,7 +1,8 @@
 {
-  "title": "The Dipolar Geometry of the Primes and the Critical Line of the Riemann Zeta Function: A Machine-Verified Geodesic and Adelic Framework in Lean 4",
+  "title": "Riemann Zeta and Dirichlet L-Functions in Dipolar Coordinates: Finite Critical-Strip Certificates, Stein Binary GCD Prime Sieve, and Machine-Verified Equivalences in Lean 4",
+  "version": "1.1.0",
   "upload_type": "publication",
-  "description": "A 42-module Lean 4 + Mathlib4 formalization (7,918 Lake jobs, 0 sorry) establishing non-circular Stein Binary GCD past-future prime-sieve coordinates, inter-prime dipolar neutrality, compact 5D manifold M^5 = (S^3/Gamma_120) x T^2 dynamics, finite-horizon zero-free bounds, and bidirectional critical-strip equivalences with Mathlib4's RiemannHypothesis and GRH.",
+  "description": "A 42-module Lean 4 + Mathlib4 formalization (7,921 Lake jobs, 0 sorry, 28 #guard_msgs axiom locks) plus standalone reduction audit establishing non-circular Stein Binary GCD past-future prime-sieve coordinates, inter-prime dipolar neutrality, explicit finite-horizon critical-strip zero-free certificates, Lax-Phillips spectral reformulation, and calibrated bidirectional equivalences with Mathlib4's RiemannHypothesis and GRH.",
   "creators": [
     {
       "name": "Ramírez Tamayo, Mariano Martín",
