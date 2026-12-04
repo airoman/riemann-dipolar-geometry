@@ -28,7 +28,7 @@ Thank you for your interest in auditing, reviewing, and extending this work. We 
 git clone https://github.com/airoman/riemann-dipolar-geometry.git
 cd riemann-dipolar-geometry
 
-# Build and verify all 42 Mathlib4 modules (7,918 jobs, 0 sorry)
+# Build and verify all 42 Mathlib4 modules (7,921 jobs, 0 sorry)
 cd lean_mathlib4_project
 lake exe cache get
 lake build

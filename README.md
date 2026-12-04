@@ -195,7 +195,7 @@ Beyond classical `RiemannHypothesis` for $`\zeta(s)`$, Modules **#34–#42** (`G
 │   └── animations/                            # 5 HD animations (.mp4 & .gif) of T^2, M^5 & sieve
 ├── lean_mathlib4_project/                     # 42-module Lean 4 + Mathlib4 project (43,906 lines)
 │   ├── lakefile.toml, lean-toolchain, lake-manifest.json
-│   ├── RiemannDipolar.lean & RiemannDipolar/  # Modules #1–#42 (7,918 Lake jobs passed)
+│   ├── RiemannDipolar.lean & RiemannDipolar/  # Modules #1–#42 (7,921 Lake jobs passed)
 │   └── Unified_Master_RH_Proof.lean           # Standalone zero-dependency Lean 4 core (762 lines)
 └── scripts/                                   # Interactive 3D explorer, C99 & 65–220 digit Python labs
     ├── interactive_clifford_torus_app.py      # Zero-dependency 3D Clifford Torus & live Stein sieve app
@@ -211,7 +211,7 @@ Beyond classical `RiemannHypothesis` for $`\zeta(s)`$, Modules **#34–#42** (`G
 | [`papers/ON_THE_UNIFIED_GEODESIC_DIPOLAR_FRAMEWORK_AND_RIEMANN_ZETA.pdf`](papers/ON_THE_UNIFIED_GEODESIC_DIPOLAR_FRAMEWORK_AND_RIEMANN_ZETA.pdf) / [`.tex`](papers/ON_THE_UNIFIED_GEODESIC_DIPOLAR_FRAMEWORK_AND_RIEMANN_ZETA.tex) / [Web Index & 15 Chapters](papers/ON_THE_UNIFIED_GEODESIC_DIPOLAR_FRAMEWORK_AND_RIEMANN_ZETA.md) | Extended complete edition (English, 68 pp., 61 references, `pdflatex` `.tex`, full vector math PDF, plus a 15-chapter GitHub MathJax-optimized web edition in [`papers/chapters/`](papers/chapters/)). | Extended Preprint (68 pp.) |
 | [`papers/SOBRE_EL_MARCO_GEODESICO_DIPOLAR_UNIFICADO_Y_LA_FUNCION_ZETA_DE_RIEMANN_ES.pdf`](papers/SOBRE_EL_MARCO_GEODESICO_DIPOLAR_UNIFICADO_Y_LA_FUNCION_ZETA_DE_RIEMANN_ES.pdf) / [`.md`](papers/SOBRE_EL_MARCO_GEODESICO_DIPOLAR_UNIFICADO_Y_LA_FUNCION_ZETA_DE_RIEMANN_ES.md) | Synchronized Spanish academic edition (14 pp., 42 modules, RH + GRH, 61 references). | Spanish Preprint (14 pp.) |
 | [`docs/LEAN4_MODULES_ARCHITECTURE.md`](docs/LEAN4_MODULES_ARCHITECTURE.md) | Technical specification for human referees and AI auditors: module-by-module index, Layer I/II stratification, exact `#print axioms` transcript, and verification commands. | Audit-ready |
-| [`lean_mathlib4_project/`](lean_mathlib4_project/) | Self-contained 42-module Lean 4 v4.36.0 + Mathlib4 Lake project (`43,906` lines across `RiemannDipolar/*.lean`) plus standalone [`Unified_Master_RH_Proof.lean`](lean_mathlib4_project/Unified_Master_RH_Proof.lean) (`762` lines). | **7,918 Lake Jobs Passed** |
+| [`lean_mathlib4_project/`](lean_mathlib4_project/) | Self-contained 42-module Lean 4 v4.36.0 + Mathlib4 Lake project (`43,906` lines across `RiemannDipolar/*.lean`) plus standalone [`Unified_Master_RH_Proof.lean`](lean_mathlib4_project/Unified_Master_RH_Proof.lean) (`774` lines). | **7,921 Lake Jobs Passed** |
 | [`scripts/`](scripts/) (`verify_unified_solver.c`, `verify_unified_solver.py`, & 12 `verify_*.py` labs) | Zero-dependency C99 and 65-to-220-digit arbitrary-precision Python laboratories (Hilbert–Schur crossing $`p^k = 9`$ at $`L = 2.22 > \ln 9`$, 220-digit convexity crossing $`\gamma_1 \dots \gamma_{20}`$ at order 642, $`\mathrm{Re}(s)=1`$ verification, Weil–Chebyshev renormalization to $`5\times 10^{-70}`$). | Verified (IEEE 754 & 65–220 digits) |
 | [`CITATION.cff`](CITATION.cff) & [`LICENSE`](LICENSE) | Machine-readable academic citation metadata (GitHub/Zenodo DOI + ORCID `0009-0005-6194-1845`) and dual Apache-2.0 / CC-BY-4.0 license. | Standard-compliant |
 

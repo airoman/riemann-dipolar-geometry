@@ -172,7 +172,7 @@ computational scripts, and assist in constructing and verifying the Lean
 4 + Mathlib4 formal proofs. \textbf{Zero mathematical trust is placed in
 AI output:} every formal theorem is deterministically verified by the
 Lean 4 v4.36.0 kernel (\texttt{42} modules, \texttt{43,906} lines,
-\texttt{7,918} Lake jobs, \texttt{0\ sorry}, axioms strictly
+\texttt{7,921} Lake jobs, \texttt{0\ sorry}, axioms strictly
 \texttt{{[}propext,\ Classical.choice,\ Quot.sound{]}}).
 
 \subsubsection{1.1 Intuitive Overview: Past and Future in the Complex
@@ -4783,12 +4783,12 @@ The complete architecture of this paper has been formalized and
 machine-checked directly by the \textbf{Lean 4 interactive theorem
 prover (version 4.36.0)} across the standalone zero-\texttt{sorry},
 zero-hidden-axiom file \texttt{Unified\_Master\_RH\_Proof.lean} (14
-parts, \texttt{762} lines, exit code \texttt{0}) and the self-contained
+parts, \texttt{774} lines, exit code \texttt{0}) and the self-contained
 \textbf{42-module Mathlib4 Lake project}
 \texttt{lean\_mathlib4\_project} (\texttt{AnalyticReduction.lean}
 through \texttt{SteinBinaryGCDWorkedTableAndDirichletChi5.lean};
-\textbf{\texttt{43,906} module lines / \texttt{44,710} total Lean 4
-lines across the forty-two modules and entry files, \texttt{7,918} Lake
+\textbf{\texttt{43,906} module lines / \texttt{44,920} total Lean 4
+lines across the forty-two modules and entry files, \texttt{7,921} Lake
 build jobs passed with exit code \texttt{0}}, \texttt{\#print\ axioms}
 strictly \texttt{{[}propext,\ Classical.choice,\ Quot.sound{]}}):
 
@@ -5620,7 +5620,7 @@ theorems over arbitrary symmetric matrices
 \(S \in \operatorname{Sym}_n(\mathbb{R})\) and continuous functions
 \(\tilde{\mu} : [0, \pi] \to \mathbb{R}\). All 42 Lean 4 modules
 (\texttt{43,906} lines), the standalone zero-dependency file
-\texttt{Unified\_Master\_RH\_Proof.lean} (\texttt{762} lines, exit code
+\texttt{Unified\_Master\_RH\_Proof.lean} (\texttt{774} lines, exit code
 \texttt{0}), the complete module-by-module specification and
 \texttt{\#print\ axioms} audit
 (\texttt{LEAN4\_MODULES\_ARCHITECTURE.md}), and all twelve
@@ -8754,11 +8754,12 @@ architectural advantage:
   (\(\mathrm{RH} \Rightarrow A\)):} Establishing that
   \texttt{RiemannHypothesis} is true does \emph{not} automatically
   validate unrelated unverified prose manuscripts (whose internal steps
-  must still pass independent peer review). By contrast, because our six
-  bidirectional equivalences (\texttt{A\ ↔\ RiemannHypothesis}) are
-  machine-checked with zero gaps, \emph{Modus Ponens} applies
-  immediately and automatically to this paper: any independently audited
-  unconditional proof of \texttt{RiemannHypothesis}---in particular the
+  must still pass independent peer review). By contrast, because our the
+  scattering reformulation and five zero-set re-encodings
+  (\texttt{A\ ↔\ RiemannHypothesis}) are machine-checked with zero gaps,
+  \emph{Modus Ponens} applies immediately and automatically to this
+  paper: any independently audited unconditional proof of
+  \texttt{RiemannHypothesis}---in particular the
   \textasciitilde17-million-line Lean formalization of GRH announced on
   November 20, 2026 by Alpöge {[}59{]} (once community definition audits
   confirm completeness), or any subsequently ratified proof (including
@@ -8775,7 +8776,7 @@ architectural advantage:
   Robin's and Lagarias's inequalities) and contemporary large-scale
   formalization projects, the 42-module (\texttt{43,906}-line) Lean 4 +
   Mathlib4 suite compiles and verifies independently on \textbf{any
-  standard personal computer} (\texttt{lake\ build}, \texttt{7,918}
+  standard personal computer} (\texttt{lake\ build}, \texttt{7,921}
   jobs, exit code \texttt{0}), is factored into transparent Layer I /
   Layer II modules inspectable by \textbf{any mathematician}, and is
   natively parseable without natural-language ambiguity by \textbf{any
@@ -8962,7 +8963,7 @@ quotient manifold
 Torus \(\mathbb{T}^\infty\), and the rational Adele Ring
 \(\mathbb{A}_\mathbb{Q}\). Across \textbf{42 self-contained Lean 4
 (v4.36.0) + Mathlib4 modules} (\texttt{43,906} module lines /
-\texttt{44,710} total Lean 4 lines, \texttt{7,918} Lake build jobs
+\texttt{44,920} total Lean 4 lines, \texttt{7,921} Lake build jobs
 passed, \texttt{0\ sorry}, axioms strictly
 \texttt{{[}propext,\ Classical.choice,\ Quot.sound{]}}, zero custom
 surrogates for \texttt{riemannZeta},
