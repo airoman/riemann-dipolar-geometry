@@ -1,6 +1,6 @@
 name = "RiemannDipolar"
 version = "0.1.0"
-defaultTargets = ["RiemannDipolar", "Unified_Master_RH_Proof"]
+defaultTargets = ["RiemannDipolar", "Standalone_Conditional_Reduction_And_Sieve_Core"]
 
 [[require]]
 name = "mathlib"
@@ -11,4 +11,4 @@ rev = "v4.36.0"
 name = "RiemannDipolar"
 
 [[lean_lib]]
-name = "Unified_Master_RH_Proof"
+name = "Standalone_Conditional_Reduction_And_Sieve_Core"

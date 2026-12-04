@@ -1,5 +1,5 @@
-# The Dipolar Geometry of the Primes and the Critical Line of $`\zeta(s)`$ and $`L(s, \chi)`$
-### *A Machine-Verified Geodesic and Adelic Framework in Lean 4 (RH & GRH)*
+# Dipolar Prime-Gap Sieves, Finite Critical-Strip Certificates, and Formally Verified Zero-Set Re-Encodings & Scattering Reformulation in Lean 4 (`ζ(s)` & `L(s, χ)`)
+### *42 Mathlib4 Modules: Unconditional `Re(s) ≥ 1` & `(0,1)×[-4,4]` Bounds, Lax–Phillips Scattering Equivalence, and Conditional Reductions (`0 sorry`, Not a Proof of RH)*
 
 [![Lean 4 CI](https://img.shields.io/badge/Lean%204-v4.36.0%20%2B%20Mathlib4-blue.svg)](.github/workflows/lean_ci.yml)
 [![Modules Verified](https://img.shields.io/badge/Modules-42%20Verified%20(0%20sorry)-brightgreen.svg)](docs/LEAN4_MODULES_ARCHITECTURE.md)
@@ -10,11 +10,11 @@
 [![Contributing](https://img.shields.io/badge/Contributions-Welcome%20%26%20Guidelines-orange.svg)](CONTRIBUTING.md)
 
 **Date:** December 3, 2026  
-**Formal Verification:** Lean 4 v4.36.0 + Mathlib4 (`42` modules, `43,906` raw lines / `42,208` non-blank lines across `RiemannDipolar/*.lean`, plus `RiemannDipolar.lean` at `240` raw lines with 25 compile-time `#guard_msgs` axiom locks and `Unified_Master_RH_Proof.lean` at `774` raw lines with 3 `#guard_msgs` locks; `7,921` Lake jobs passed, `0 sorry`, strictly `[propext, Classical.choice, Quot.sound]` — see [`docs/VERIFICATION_PROTOCOL.md`](docs/VERIFICATION_PROTOCOL.md) for the exact line-count & replication protocol)  
+**Formal Verification:** Lean 4 v4.36.0 + Mathlib4 (`42` modules, `43,906` raw lines / `42,208` non-blank lines across `RiemannDipolar/*.lean`, plus `RiemannDipolar.lean` at `240` raw lines with 25 compile-time `#guard_msgs` axiom locks and `Standalone_Conditional_Reduction_And_Sieve_Core.lean` at `774` raw lines with 3 `#guard_msgs` locks; `7,921` Lake jobs passed, `0 sorry`, strictly `[propext, Classical.choice, Quot.sound]` — see [`docs/VERIFICATION_PROTOCOL.md`](docs/VERIFICATION_PROTOCOL.md) for the exact line-count & replication protocol)  
 **License:** Code under [Apache-2.0](LICENSE); papers & documentation under CC-BY-4.0
 
 > [!NOTE]
-> **Formal Scope:** All 42 Lean 4 + Mathlib4 modules and the standalone `Unified_Master_RH_Proof.lean` compile unconditionally via `lake build` (`0 sorry`, strictly `[propext, Classical.choice, Quot.sound]`, zero custom axioms). They separate cleanly into three deductive categories: **(a) Unconditional finite & half-plane theorems**—closure of $`\mathrm{Re}(s) \ge 1`$, an explicit zero-free strip rectangle $`(0,1)\times[-4,4]`$ via 51-slab rational interval certificates, finite-support continuous Weil positivity across the first 7 prime powers $`\{2,3,4,5,7,8,9\}`$ ($`L \le 11/5 > \ln 9`$), inter-prime dipolar neutrality, and structural no-go walls; **(b) Substantive analytic equivalences & conditional reductions**—notably `ModularScatteringPoleFree ↔ RiemannHypothesis` (combining the functional equation with outer half-plane zero-freeness) and the preconditioned North-Pole Gronwall gate (`Module #39`); and **(c) Zero-set logical re-encodings** (`AdelicDipolarWeilPositivity`, `CliffordTorusEquatorialZeroTarget`, `GlobalUniformCollarTarget`, etc.), which quantify directly over non-trivial zeros using kernels/energies constructed to vanish or attain `1` at $`\beta = 1/2`$. An unconditional proof of RH/GRH lies outside the scope of these modules.
+> **Formal Scope:** All 42 Lean 4 + Mathlib4 modules and the standalone `Standalone_Conditional_Reduction_And_Sieve_Core.lean` compile unconditionally via `lake build` (`0 sorry`, strictly `[propext, Classical.choice, Quot.sound]`, zero custom axioms). They separate cleanly into three deductive categories: **(a) Unconditional finite & half-plane theorems**—closure of $`\mathrm{Re}(s) \ge 1`$, an explicit zero-free strip rectangle $`(0,1)\times[-4,4]`$ via 51-slab rational interval certificates, finite-support continuous Weil positivity across the first 7 prime powers $`\{2,3,4,5,7,8,9\}`$ ($`L \le 11/5 > \ln 9`$), inter-prime dipolar neutrality, and structural no-go walls; **(b) Substantive analytic equivalences & conditional reductions**—notably `ModularScatteringPoleFree ↔ RiemannHypothesis` (combining the functional equation with outer half-plane zero-freeness) and the preconditioned North-Pole Gronwall gate (`Module #39`); and **(c) Zero-set logical re-encodings** (`AdelicDipolarWeilPositivity`, `CliffordTorusEquatorialZeroTarget`, `GlobalUniformCollarTarget`, etc.), which quantify directly over non-trivial zeros using kernels/energies constructed to vanish or attain `1` at $`\beta = 1/2`$. An unconditional proof of RH/GRH lies outside the scope of these modules.
 
 ### Claim Classification Audit Table (Unconditional vs. Substantive Reformulation vs. Zero-Set Re-Encoding)
 
@@ -27,7 +27,7 @@
 | `SpectralBridgeTarget ↔ RiemannHypothesis` (`Modules #4–#5`) | **Generic divergence equivalence** | Coherent phase-window divergence (`g ≥ 0` and `g ≥ 2` on composites for `β ≠ 1/2`) paired with bridge target |
 | `AdelicDipolarWeilPositivity ↔ RiemannHypothesis` (`Module #5`) | **Zero-set logical re-encoding** | Quantifies over non-trivial zeros using a dipolar kernel constructed to vanish on $`\beta = 1/2`$ |
 | `CliffordTorusEquatorialZeroTarget ↔ RiemannHypothesis` (`Module #22`) | **Zero-set logical re-encoding** | Phase energy $`\mathcal{E}(\beta,\tau) = \cosh(2(\beta-1/2)\tau)`$ equals `1` if and only if $`\mathrm{Re}(s) = 1/2`$ |
-| `Unified_Master_RH_Proof.lean` (Part III) | **Conditional implication** | Abstract ordered-field deduction `(SpectralBridge ∧ MonopolarOmegaDivergence) → β = 1/2` (`0` axioms) |
+| `Standalone_Conditional_Reduction_And_Sieve_Core.lean` (Part III) | **Conditional implication** | Abstract ordered-field deduction `(SpectralBridge ∧ MonopolarOmegaDivergence) → β = 1/2` (`0` axioms) |
 
 ---
 
@@ -196,7 +196,7 @@ Beyond classical `RiemannHypothesis` for $`\zeta(s)`$, Modules **#34–#42** (`G
 ├── lean_mathlib4_project/                     # 42-module Lean 4 + Mathlib4 project (43,906 lines)
 │   ├── lakefile.toml, lean-toolchain, lake-manifest.json
 │   ├── RiemannDipolar.lean & RiemannDipolar/  # Modules #1–#42 (7,921 Lake jobs passed)
-│   └── Unified_Master_RH_Proof.lean           # Standalone zero-dependency Lean 4 core (762 lines)
+│   └── Standalone_Conditional_Reduction_And_Sieve_Core.lean           # Standalone zero-dependency Lean 4 core (762 lines)
 └── scripts/                                   # Interactive 3D explorer, C99 & 65–220 digit Python labs
     ├── interactive_clifford_torus_app.py      # Zero-dependency 3D Clifford Torus & live Stein sieve app
     ├── generate_animations.py                 # Pure-Python HD frame & MP4/GIF animation generator
@@ -206,12 +206,12 @@ Beyond classical `RiemannHypothesis` for $`\zeta(s)`$, Modules **#34–#42** (`G
 
 | Directory / Artifact | Purpose | Status |
 | :--- | :--- | :--- |
-| [`.github/workflows/lean_ci.yml`](.github/workflows/lean_ci.yml) | Automated public CI verifying `lean Unified_Master_RH_Proof.lean`, `lake build` (42 modules), zero forbidden tokens, canonical `#print axioms`, and C99/Python checks on every push. | **CI-ready** |
+| [`.github/workflows/lean_ci.yml`](.github/workflows/lean_ci.yml) | Automated public CI verifying `lean Standalone_Conditional_Reduction_And_Sieve_Core.lean`, `lake build` (42 modules), zero forbidden tokens, canonical `#print axioms`, and C99/Python checks on every push. | **CI-ready** |
 | [`papers/PAPER_COMPACT_FORMAL_VERIFICATION_AND_DIPOLAR_SIEVE.pdf`](papers/PAPER_COMPACT_FORMAL_VERIFICATION_AND_DIPOLAR_SIEVE.pdf) / [`.tex`](papers/PAPER_COMPACT_FORMAL_VERIFICATION_AND_DIPOLAR_SIEVE.tex) / [`.md`](papers/PAPER_COMPACT_FORMAL_VERIFICATION_AND_DIPOLAR_SIEVE.md) | Focused preprint manuscript (17 pp.) presenting the core theoretical framework (RH + GRH), formal Lean 4 architecture, and computational highlights. | Preprint (PDF / TeX / MD) |
 | [`papers/ON_THE_UNIFIED_GEODESIC_DIPOLAR_FRAMEWORK_AND_RIEMANN_ZETA.pdf`](papers/ON_THE_UNIFIED_GEODESIC_DIPOLAR_FRAMEWORK_AND_RIEMANN_ZETA.pdf) / [`.tex`](papers/ON_THE_UNIFIED_GEODESIC_DIPOLAR_FRAMEWORK_AND_RIEMANN_ZETA.tex) / [Web Index & 15 Chapters](papers/ON_THE_UNIFIED_GEODESIC_DIPOLAR_FRAMEWORK_AND_RIEMANN_ZETA.md) | Extended complete edition (English, 68 pp., 61 references, `pdflatex` `.tex`, full vector math PDF, plus a 15-chapter GitHub MathJax-optimized web edition in [`papers/chapters/`](papers/chapters/)). | Extended Preprint (68 pp.) |
 | [`papers/SOBRE_EL_MARCO_GEODESICO_DIPOLAR_UNIFICADO_Y_LA_FUNCION_ZETA_DE_RIEMANN_ES.pdf`](papers/SOBRE_EL_MARCO_GEODESICO_DIPOLAR_UNIFICADO_Y_LA_FUNCION_ZETA_DE_RIEMANN_ES.pdf) / [`.md`](papers/SOBRE_EL_MARCO_GEODESICO_DIPOLAR_UNIFICADO_Y_LA_FUNCION_ZETA_DE_RIEMANN_ES.md) | Synchronized Spanish academic edition (14 pp., 42 modules, RH + GRH, 61 references). | Spanish Preprint (14 pp.) |
 | [`docs/LEAN4_MODULES_ARCHITECTURE.md`](docs/LEAN4_MODULES_ARCHITECTURE.md) | Technical specification for human referees and AI auditors: module-by-module index, Layer I/II stratification, exact `#print axioms` transcript, and verification commands. | Audit-ready |
-| [`lean_mathlib4_project/`](lean_mathlib4_project/) | Self-contained 42-module Lean 4 v4.36.0 + Mathlib4 Lake project (`43,906` lines across `RiemannDipolar/*.lean`) plus standalone [`Unified_Master_RH_Proof.lean`](lean_mathlib4_project/Unified_Master_RH_Proof.lean) (`774` lines). | **7,921 Lake Jobs Passed** |
+| [`lean_mathlib4_project/`](lean_mathlib4_project/) | Self-contained 42-module Lean 4 v4.36.0 + Mathlib4 Lake project (`43,906` lines across `RiemannDipolar/*.lean`) plus standalone [`Standalone_Conditional_Reduction_And_Sieve_Core.lean`](lean_mathlib4_project/Standalone_Conditional_Reduction_And_Sieve_Core.lean) (`774` lines). | **7,921 Lake Jobs Passed** |
 | [`scripts/`](scripts/) (`verify_unified_solver.c`, `verify_unified_solver.py`, & 12 `verify_*.py` labs) | Zero-dependency C99 and 65-to-220-digit arbitrary-precision Python laboratories (Hilbert–Schur crossing $`p^k = 9`$ at $`L = 2.22 > \ln 9`$, 220-digit convexity crossing $`\gamma_1 \dots \gamma_{20}`$ at order 642, $`\mathrm{Re}(s)=1`$ verification, Weil–Chebyshev renormalization to $`5\times 10^{-70}`$). | Verified (IEEE 754 & 65–220 digits) |
 | [`CITATION.cff`](CITATION.cff) & [`LICENSE`](LICENSE) | Machine-readable academic citation metadata (GitHub/Zenodo DOI + ORCID `0009-0005-6194-1845`) and dual Apache-2.0 / CC-BY-4.0 license. | Standard-compliant |
 
@@ -222,7 +222,7 @@ Beyond classical `RiemannHypothesis` for $`\zeta(s)`$, Modules **#34–#42** (`G
 ### 1. Standalone Zero-Dependency Lean 4 Check
 
 ```bash
-lean lean_mathlib4_project/Unified_Master_RH_Proof.lean
+lean lean_mathlib4_project/Standalone_Conditional_Reduction_And_Sieve_Core.lean
 ```
 
 ### 2. Full 42-Module Mathlib4 Verification (`lake build`)

@@ -1,8 +1,10 @@
 /-
   ==============================================================================
-  UNIFIED MASTER FORMAL VERIFICATION IN LEAN 4 (v4.36.0)
-  Title: The Dipolar Geometry of the Primes and the Critical Line Re(s) = 1/2
-         (A Zero-Dependency Standalone Lean 4 Formalization)
+  STANDALONE ZERO-DEPENDENCY SIEVE INVARIANTS & CONDITIONAL REDUCTION IN LEAN 4 (v4.36.0)
+  File : Standalone_Conditional_Reduction_And_Sieve_Core.lean
+  Scope: Unconditional discrete dipolar prime-gap identities (Parts I–II, IV–XIV)
+         and the conditional ordered-field deduction `(A ∧ B) → β = 1/2` (Part III).
+         (Does NOT claim an unconditional proof of the Riemann Hypothesis.)
   Author: Mariano Martín Ramírez Tamayo (Independent Researcher, ORCID: 0009-0005-6194-1845)
   Date: November 21, 2026
 

@@ -1,4 +1,4 @@
-# The Dipolar Geometry of the Primes: Geodesic Confinement, Adelic Sieves, and Machine-Verified Equivalences to RH and GRH
+# Dipolar Prime-Gap Sieves, Finite Critical-Strip Certificates, and Formally Verified Lax–Phillips Scattering Reformulation & Zero-Set Re-Encodings in Lean 4
 
 **Author:** Mariano Martín Ramírez Tamayo · **ORCID:** [0009-0005-6194-1845](https://orcid.org/0009-0005-6194-1845)  
 **Affiliation:** Independent Researcher (Computer Engineering studies, Universidad Autónoma Metropolitana (UAM) Azcapotzalco, Mexico)  

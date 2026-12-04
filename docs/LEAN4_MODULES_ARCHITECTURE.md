@@ -76,7 +76,7 @@ Running `lake env lean` on the headline theorems produces strictly the three sta
 'SteinBinaryGCDWorkedTableAndDirichletChi5.chi5_LFunction_one_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-*(Repository Lean 4 totals: `43,906` lines across the 42 Mathlib4 modules + `240` lines in `RiemannDipolar.lean` + `774` lines in standalone `lean_mathlib4_project/Unified_Master_RH_Proof.lean` = `44,920` net Lean 4 lines across 44 `.lean` files.)*
+*(Repository Lean 4 totals: `43,906` lines across the 42 Mathlib4 modules + `240` lines in `RiemannDipolar.lean` + `774` lines in standalone `lean_mathlib4_project/Standalone_Conditional_Reduction_And_Sieve_Core.lean` = `44,920` net Lean 4 lines across 44 `.lean` files.)*
 
 ---
 
@@ -133,7 +133,7 @@ Running `lake env lean` on the headline theorems produces strictly the three sta
 
 ```bash
 # 1. Verify standalone zero-dependency Lean 4 file (14 parts)
-lean lean_mathlib4_project/Unified_Master_RH_Proof.lean
+lean lean_mathlib4_project/Standalone_Conditional_Reduction_And_Sieve_Core.lean
 
 # 2. Verify all 42 Mathlib4 modules (RH + GRH)
 cd lean_mathlib4_project

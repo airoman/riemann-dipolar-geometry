@@ -12,7 +12,7 @@ To prevent any discrepancy across line-counting tools (`wc -l`, `cloc`, PowerShe
 | :--- | :-: | ---: | ---: | ---: |
 | **42 Mathlib4 Modules (`RiemannDipolar/*.lean`)** | `42` | **`43,906`** | **`42,208`** | `41,330` |
 | **Root Aggregator + `#guard_msgs` Axiom Locks (`RiemannDipolar.lean`)** | `1` | `240` | `214` | `214` |
-| **Zero-Dependency Standalone Core (`Unified_Master_RH_Proof.lean`)** | `1` | `774` | `701` | `659` |
+| **Zero-Dependency Standalone Core (`Standalone_Conditional_Reduction_And_Sieve_Core.lean`)** | `1` | `774` | `701` | `659` |
 | **Repository Total (`lean_mathlib4_project/`)** | **`44`** | **`44,920`** | **`43,123`** | **`42,203`** |
 
 *Note on Generated Certificate Arithmetic:* Approximately half of the raw line count (most notably `PhaseBarrierEulerDescentAndMultiPrimeWeil.lean` at `11,208` raw lines, `CliffordPhaseEulerDescentAndPrimeWeil.lean` at `3,564` lines, `WeilArchimedeanAndExplicitCorridor.lean` at `2,740` lines, and `CompactMomentWeilAndHopfBlochEulerDescent.lean` at `2,555` lines) consists of machine-checked rational interval enclosures (`norm_num` / `linarith` slab certificates) certifying continuous Weil positivity and zero-free strip rectangles over `ℚ` and `ℝ`.
@@ -22,7 +22,7 @@ To prevent any discrepancy across line-counting tools (`wc -l`, `cloc`, PowerShe
 ## 2. Step-by-Step Formal Verification in Lean 4 (`lake build`)
 
 ### 2.1 Build All 42 Mathlib4 Modules + Standalone Proof Together
-Both `RiemannDipolar` (all 42 Mathlib4 modules, including compile-time `#guard_msgs in #print axioms` locks on all 25 headline theorems) and `Unified_Master_RH_Proof` (standalone zero-dependency core) are registered in `defaultTargets` inside `lean_mathlib4_project/lakefile.toml`:
+Both `RiemannDipolar` (all 42 Mathlib4 modules, including compile-time `#guard_msgs in #print axioms` locks on all 25 headline theorems) and `Standalone_Conditional_Reduction_And_Sieve_Core` (standalone zero-dependency core) are registered in `defaultTargets` inside `lean_mathlib4_project/lakefile.toml`:
 
 ```bash
 cd lean_mathlib4_project
@@ -36,17 +36,17 @@ lake build
   ```
 
 ### 2.2 Direct Zero-Dependency Check of the Standalone Proof
-`Unified_Master_RH_Proof.lean` imports **zero** external libraries (not even Mathlib4) and can also be verified directly by the bare Lean 4 kernel in `< 2 seconds`:
+`Standalone_Conditional_Reduction_And_Sieve_Core.lean` imports **zero** external libraries (not even Mathlib4) and can also be verified directly by the bare Lean 4 kernel in `< 2 seconds`:
 
 ```bash
 cd lean_mathlib4_project
-lean Unified_Master_RH_Proof.lean
+lean Standalone_Conditional_Reduction_And_Sieve_Core.lean
 ```
-*(Note: Parts I–II and IV–XIV of `Unified_Master_RH_Proof.lean` prove unconditional discrete arithmetic, Abel summation, self-adjoint eigenvalue reality, and algebraic `T² ⊂ S³` invariants; Part III proves the conditional implication `(SpectralBridge ∧ MonopolarOmegaDivergence) → β = 1/2`.)*
+*(Note: Parts I–II and IV–XIV of `Standalone_Conditional_Reduction_And_Sieve_Core.lean` prove unconditional discrete arithmetic, Abel summation, self-adjoint eigenvalue reality, and algebraic `T² ⊂ S³` invariants; Part III proves the conditional implication `(SpectralBridge ∧ MonopolarOmegaDivergence) → β = 1/2`.)*
 
 ### 2.3 Automated Forbidden-Token & Axiom Footprint Audit
 ```bash
-grep -En "^\s*(sorry|admit\b|axiom |native_decide)" lean_mathlib4_project/RiemannDipolar/*.lean lean_mathlib4_project/Unified_Master_RH_Proof.lean
+grep -En "^\s*(sorry|admit\b|axiom |native_decide)" lean_mathlib4_project/RiemannDipolar/*.lean lean_mathlib4_project/Standalone_Conditional_Reduction_And_Sieve_Core.lean
 ```
 * **Expected Result:** Empty (`0` matches). Every headline theorem is additionally locked at compile time in `lean_mathlib4_project/RiemannDipolar.lean` via `#guard_msgs in #print axioms ...` to `[propext, Classical.choice, Quot.sound]`.
 

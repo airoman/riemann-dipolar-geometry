@@ -35,7 +35,7 @@ lake build
 cd ..
 
 # Test the zero-dependency standalone proof (runs in ~2 seconds)
-lean lean_mathlib4_project/Unified_Master_RH_Proof.lean
+lean lean_mathlib4_project/Standalone_Conditional_Reduction_And_Sieve_Core.lean
 
 # Run the independent multi-precision verification scripts (Python / C99)
 python scripts/verify_unified_solver.py

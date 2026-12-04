@@ -9,7 +9,7 @@ on:
 
 jobs:
   verify-lean4:
-    name: Build & Audit 42 Lean 4 Modules + Standalone Proof
+    name: Build & Audit 42 Lean 4 Modules + Standalone Conditional Reduction Core
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -20,10 +20,10 @@ jobs:
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
 
-      - name: Verify standalone zero-dependency Lean 4 proof
+      - name: Verify standalone zero-dependency sieve & conditional reduction core
         working-directory: lean_mathlib4_project
         run: |
-          lean Unified_Master_RH_Proof.lean
+          lean Standalone_Conditional_Reduction_And_Sieve_Core.lean
 
       - name: Fetch Mathlib4 prebuilt oleans cache
         working-directory: lean_mathlib4_project
@@ -38,7 +38,7 @@ jobs:
       - name: Audit zero sorry / admit / custom axioms / native_decide
         working-directory: lean_mathlib4_project
         run: |
-          if grep -En "^\s*(sorry|admit\b|axiom |native_decide)" RiemannDipolar/*.lean Unified_Master_RH_Proof.lean; then
+          if grep -En "^\s*(sorry|admit\b|axiom |native_decide)" RiemannDipolar/*.lean Standalone_Conditional_Reduction_And_Sieve_Core.lean; then
             echo "ERROR: Forbidden token detected!"
             exit 1
           fi
@@ -109,3 +109,8 @@ jobs:
         working-directory: scripts
         run: |
           python3 verify_unified_solver.py
+
+      - name: Audit manuscript (.md/.tex/.pdf) vs. Lean 4 numerical & claim consistency
+        run: |
+          sudo apt-get update && sudo apt-get install -y poppler-utils
+          python3 scripts/verify_manuscript_consistency.py
